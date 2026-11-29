@@ -15,14 +15,14 @@ import {
 
 export const metadata: Metadata = {
   title: '虫歯の治療方法 | コンポジットレジン・インレー・クラウン・根管治療 | Fデンタルオフィス 豊洲プライムスクエア院',
-  description: '豊洲の歯医者 Fデンタルオフィス 豊洲プライムスクエア院が虫歯の進行度に応じた治療方法を詳しく解説。コンポジットレジン、インレー、クラウン、根管治療など、それぞれの特徴、メリット・デメリット、費用について。',
+  description: '豊洲の歯医者 Fデンタルオフィス 豊洲プライムスクエア院が虫歯の進行度に応じた治療方法を詳しく解説。コンポジットレジン、インレー、クラウン、根管治療など、それぞれの特徴、メリット・デメリットについて。',
   keywords: '虫歯治療,コンポジットレジン,インレー,クラウン,根管治療,詰め物,被せ物,保険治療,自費治療,豊洲,歯医者',
   alternates: {
     canonical: 'https://fshika.com/cavity/treatment-methods',
   },
   openGraph: {
     title: '虫歯の治療方法 | コンポジットレジン・インレー・クラウン・根管治療 | Fデンタルオフィス 豊洲プライムスクエア院',
-    description: '虫歯の進行度に応じた治療方法を詳しく解説。コンポジットレジン、インレー、クラウン、根管治療の特徴・メリット・費用について。',
+    description: '虫歯の進行度に応じた治療方法を詳しく解説。コンポジットレジン、インレー、クラウン、根管治療の特徴・メリットについて。',
     type: 'website',
     locale: 'ja_JP',
     url: 'https://fshika.com/cavity/treatment-methods',
@@ -533,7 +533,6 @@ export default function TreatmentMethodsPage() {
                             <span className="text-sm">MTAセメントで封鎖性を高め再発を防ぐ</span>
                           </div>
                         </div>
-                        <p className="text-xs text-[#8D8070] mt-3">費用目安：約50,000〜100,000円（歯の種類により異なる）</p>
                       </div>
                     </div>
 

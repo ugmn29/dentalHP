@@ -35,7 +35,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // 根管治療（トピッククラスター）
     { url: '/root-canal', priority: 0.9, changeFrequency: 'weekly' as const },
     { url: '/root-canal/types', priority: 0.8, changeFrequency: 'monthly' as const },
-    { url: '/root-canal/cost', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/root-canal/pain', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/root-canal/duration', priority: 0.8, changeFrequency: 'monthly' as const },
 

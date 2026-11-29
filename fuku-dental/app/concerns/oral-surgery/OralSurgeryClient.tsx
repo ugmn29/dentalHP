@@ -138,7 +138,7 @@ export default function OralSurgeryPage() {
                             <h2 className="text-3xl md:text-4xl font-bold text-[#5A4D41] font-serif">対応する疾患</h2>
                         </div>
 
-                        <div className="grid md:grid-cols-3 gap-8">
+                        <div className="grid md:grid-cols-2 gap-8">
                             {[
                                 {
                                     title: "Area.01",
@@ -147,11 +147,6 @@ export default function OralSurgeryPage() {
                                 },
                                 {
                                     title: "Area.02",
-                                    desc: "良性腫瘍・嚢胞：お口の中のできものや膿の袋を、日帰り手術で安全に摘出します。",
-                                    imageId: "area2"
-                                },
-                                {
-                                    title: "Area.03",
                                     desc: "唾液腺疾患：食事の時に顎の下が腫れる、唾液が出にくいなどの症状に対応します。",
                                     imageId: "area3"
                                 }
@@ -196,9 +191,8 @@ export default function OralSurgeryPage() {
                     pagePath="/concerns/oral-surgery"
                     features={[
                         { id: "01", title: "Pathology", highlight: "粘膜疾患の診断", summary: "口内炎やできものなど、お口の粘膜の病気を専門的に診断します。", details: ["なかなか治らない口内炎の鑑別診断", "口腔がんの早期発見・早期対応"], imageId: "feature1" },
-                        { id: "02", title: "Minor Surgery", highlight: "良性腫瘍・嚢胞の摘出", summary: "お口の中のできものや膿の袋を、日帰り手術で摘出します。", details: ["局所麻酔下での安全な手術", "術後の痛みや腫れに配慮した丁寧な処置"], imageId: "feature2" },
-                        { id: "03", title: "Hospital Link", highlight: "高次医療機関との連携", summary: "大学病院レベルの治療が必要な場合は、速やかに専門機関を紹介します。", details: ["重篤な疾患が疑われる場合の連携体制", "紹介状の作成とスムーズな予約手配"], imageId: "feature3" },
-                        { id: "04", title: "Second Opinion", highlight: "セカンドオピニオン対応", summary: "他院での診断や治療方針について、専門的な立場からアドバイスします。", details: ["抜歯が必要と言われたが残したいなどのご相談", "現在の治療方針に不安がある方の相談"], imageId: "feature4" },
+                        { id: "02", title: "Hospital Link", highlight: "高次医療機関との連携", summary: "大学病院レベルの治療が必要な場合は、速やかに専門機関を紹介します。", details: ["重篤な疾患が疑われる場合の連携体制", "紹介状の作成とスムーズな予約手配"], imageId: "feature3" },
+                        { id: "03", title: "Second Opinion", highlight: "セカンドオピニオン対応", summary: "他院での診断や治療方針について、専門的な立場からアドバイスします。", details: ["抜歯が必要と言われたが残したいなどのご相談", "現在の治療方針に不安がある方の相談"], imageId: "feature4" },
                     ]}
                 />
 
@@ -254,15 +248,6 @@ export default function OralSurgeryPage() {
                                         早期発見により、重大な病気の進行を防ぐことができます。
                                     </p>
                                 </div>
-                                {/* 良性腫瘍・嚢胞 */}
-                                <div>
-                                    <h4 className="text-xl font-bold text-[#5A4D41] font-serif bg-[#FAF8F5] border-[#C5A572] py-3 px-4 mb-4">良性腫瘍・嚢胞</h4>
-                                    <p className="text-[#5A4D41] leading-loose">
-                                        お口の中にできる<span className="font-bold bg-yellow-100">できもの（腫瘍）や膿の袋（嚢胞）</span>を摘出します。
-                                        <span className="text-[#2E8B57] font-bold">当院では局所麻酔下での日帰り手術が可能</span>で、摘出した組織は病理検査に出し、確定診断を行います。
-                                        入院が必要な大きな手術の場合は、大学病院をご紹介します。
-                                    </p>
-                                </div>
                                 {/* 唾液腺疾患 */}
                                 <div>
                                     <h4 className="text-xl font-bold text-[#5A4D41] font-serif bg-[#FAF8F5] border-[#C5A572] py-3 px-4 mb-4">唾液腺疾患</h4>
@@ -304,13 +289,13 @@ export default function OralSurgeryPage() {
                                     {
                                         num: "04",
                                         title: "治療・処置",
-                                        desc: "投薬治療、切開排膿、摘出術など、病状に合わせた治療を行います。手術が必要な場合は、局所麻酔下で日帰り手術を行います。",
+                                        desc: "投薬治療、切開排膿など、病状に合わせた治療を行います。手術が必要な場合は、局所麻酔下で日帰り手術を行います。",
                                         imageId: "flow4"
                                     },
                                     {
                                         num: "05",
                                         title: "経過観察・病理検査",
-                                        desc: "術後の経過を確認します。摘出した組織は、必要に応じて病理検査（顕微鏡での検査）に出し、確定診断を行います。",
+                                        desc: "治療後の経過を確認します。",
                                         imageId: "flow5"
                                     }
                                 ].map((step, index) => (

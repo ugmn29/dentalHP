@@ -226,7 +226,6 @@ export const pageImageSlots: CategoryConfig[] = [
           'step1', 'step2', 'step3', 'step4', 'step5',
         ],
       },
-      { path: '/root-canal/cost', label: '根管治療の費用', slots: ['hero'] },
       { path: '/root-canal/duration', label: '根管治療の期間', slots: ['hero'] },
       { path: '/root-canal/pain', label: '根管治療の痛み', slots: ['hero'] },
       { path: '/root-canal/types', label: '根管治療の種類', slots: ['hero'] },

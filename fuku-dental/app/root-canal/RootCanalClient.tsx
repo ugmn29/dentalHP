@@ -227,22 +227,6 @@ export default function RootCanalPage() {
                                 </div>
                             </div>
 
-                            {/* 費用について */}
-                            <div>
-                                <div className="text-center mb-8">
-                                    <h3 className="text-2xl md:text-3xl font-bold text-[#5A4D41] font-serif inline-block">費用について</h3>
-                                    <div className="w-16 h-0.5 bg-[#C5A572] mx-auto mt-4"></div>
-                                </div>
-                                <p className="text-[#5A4D41] leading-loose mb-6">
-                                    根管治療は<span className="font-bold bg-yellow-100">保険診療と自費診療</span>から選択できます。保険診療は費用を抑えられますが、使用できる器具や材料に制限があります。一方、<span className="font-bold bg-yellow-100">自費診療ではマイクロスコープやニッケルチタンファイル</span>などの最新機器を使用し、より精密で成功率の高い治療が可能です。当院では、患者様のご希望やお口の状態に応じて最適なプランをご提案します。
-                                </p>
-                                <div className="text-center mt-6">
-                                    <a href="/root-canal/cost" className="inline-flex items-center gap-2 text-[#C5A572] hover:text-[#B59562] transition-colors border-b border-[#C5A572] pb-1 font-medium">
-                                        費用について詳しく見る <ArrowRight size={16} />
-                                    </a>
-                                </div>
-                            </div>
-
                             {/* 痛みについて */}
                             <div>
                                 <div className="text-center mb-8">
