@@ -258,7 +258,7 @@ export default function CavityStagesPage() {
                   </div>
                   <div className="bg-red-50 p-4 rounded-xl border border-red-200">
                     <p className="text-sm">
-                      <strong>根管治療が必要：</strong>感染した神経を取り除き、根管内を消毒・洗浄してから薬を詰める治療が必要です。治療期間が長く（数週間〜数ヶ月）、費用も高額になります。
+                      <strong>根管治療が必要：</strong>感染した神経を取り除き、根管内を消毒・洗浄してから薬を詰める治療が必要です。治療には数週間〜数ヶ月かかる場合があります。
                     </p>
                   </div>
                 </div>

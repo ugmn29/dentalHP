@@ -15,7 +15,7 @@ import {
 
 export const metadata: Metadata = {
   title: '虫歯治療の費用 | 保険診療・自費診療の料金目安 | Fデンタルオフィス 豊洲プライムスクエア院',
-  description: '豊洲の歯医者 Fデンタルオフィス 豊洲プライムスクエア院が虫歯治療にかかる費用を詳しく解説。保険適用の治療費、自費診療の料金、医療費控除について。コンポジットレジン、インレー、クラウン、根管治療の費用目安をご紹介します。',
+  description: '豊洲の歯医者 Fデンタルオフィス 豊洲プライムスクエア院が虫歯治療にかかる費用を詳しく解説。保険適用の治療費、自費診療の料金、医療費控除について。コンポジットレジン、インレー、クラウンの費用目安をご紹介します。',
   keywords: '虫歯治療,費用,料金,保険診療,自費診療,医療費控除,セラミック,銀歯,詰め物,被せ物',
   alternates: {
     canonical: 'https://fshika.com/cavity/cost',
@@ -200,35 +200,6 @@ export default function CostPage() {
                         <div className="bg-green-50 p-4 rounded-lg border border-green-200">
                           <p className="text-sm text-[#5A4D41]">
                             <strong>治療期間：</strong>3〜5回の通院が必要（形成→型取り→仮歯→装着→調整）
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* 根管治療 */}
-                    <div className="bg-[#FDFBF7] p-6 rounded-xl border border-[#E5E5E5]">
-                      <h4 className="text-xl font-bold text-[#5A4D41] font-serif mb-4 pb-2 border-b-2 border-[#C5A572]">
-                        根管治療（神経の治療）
-                      </h4>
-                      <div className="space-y-3">
-                        <div className="flex justify-between items-center p-4 bg-white rounded-lg border border-[#E5E5E5]">
-                          <div>
-                            <p className="font-bold text-[#5A4D41]">前歯の根管治療（1回あたり）</p>
-                            <p className="text-sm text-[#8D8070]">神経の除去・根管充填</p>
-                          </div>
-                          <p className="text-2xl font-bold text-[#C5A572]">約2,000〜3,000円</p>
-                        </div>
-                        <div className="flex justify-between items-center p-4 bg-white rounded-lg border border-[#E5E5E5]">
-                          <div>
-                            <p className="font-bold text-[#5A4D41]">奥歯の根管治療（1回あたり）</p>
-                            <p className="text-sm text-[#8D8070]">根管が複雑なため費用が高め</p>
-                          </div>
-                          <p className="text-2xl font-bold text-[#C5A572]">約3,000〜4,000円</p>
-                        </div>
-                        <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
-                          <p className="text-sm text-[#5A4D41]">
-                            <strong>注意：</strong>根管治療は複数回の通院が必要です（3〜6回程度）。
-                            治療後にクラウンを装着するため、別途被せ物の費用がかかります。
                           </p>
                         </div>
                       </div>
@@ -519,7 +490,6 @@ export default function CostPage() {
                           <ul className="space-y-2 text-sm text-[#5A4D41]">
                             <li>• 虫歯治療費（保険・自費とも）</li>
                             <li>• インレー、クラウンの費用</li>
-                            <li>• 根管治療の費用</li>
                             <li>• 治療のための通院交通費（公共交通機関）</li>
                             <li>• 子どもの治療の付き添い交通費</li>
                           </ul>

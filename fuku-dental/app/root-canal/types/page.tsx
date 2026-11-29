@@ -346,7 +346,7 @@ export default function RootCanalTypesPage() {
               <div className="bg-white rounded-2xl p-8 shadow-md border border-[#C5A572]/10">
                 <h4 className="text-xl font-bold mb-4 text-[#5A4D41]">丁寧な説明</h4>
                 <p className="text-[#5A4D41] leading-relaxed mb-4">
-                  <span className="font-bold bg-yellow-100">治療内容・期間・費用</span>を事前に詳しくご説明します。
+                  <span className="font-bold bg-yellow-100">治療内容・期間</span>を事前に詳しくご説明します。
                 </p>
                 <ul className="space-y-2 text-sm text-[#5A4D41]">
                   <li className="flex items-start gap-2">
@@ -450,23 +450,6 @@ export default function RootCanalTypesPage() {
                 </div>
               </div>
 
-              {/* Q4 */}
-              <div className="bg-white rounded-xl shadow-md border border-gray-200 p-6">
-                <div className="mb-4">
-                  <div className="flex items-center gap-3 mb-3">
-                    <span className="w-8 h-8 bg-[#C5A572] rounded-full flex items-center justify-center text-white text-sm flex-shrink-0">Q4</span>
-                    <h3 className="font-bold text-[#5A4D41] text-lg">根管治療の種類によって費用は変わりますか？</h3>
-                  </div>
-                </div>
-                <div className="text-[#8D8070] leading-relaxed">
-                  <p className="mb-3">
-                    <strong className="text-[#C5A572]">A.</strong> 保険診療の場合、治療の種類や歯の部位（前歯・小臼歯・大臼歯）によって費用が異なります。
-                  </p>
-                  <p className="text-sm bg-[#E8F2ED] p-4 rounded-lg">
-                    自費診療の場合、マイクロスコープを使用した精密治療やMTAセメントなどの特殊材料を使用することで、より高い成功率が期待できます。詳しくは費用ページをご覧ください。
-                  </p>
-                </div>
-              </div>
             </div>
           </div>
         </div>

@@ -106,11 +106,6 @@ export const rootCanalRelatedPages: RelatedPageItem[] = [
     href: '/root-canal/types',
   },
   {
-    title: '根管治療の費用',
-    description: '保険診療・自費診療の費用について',
-    href: '/root-canal/cost',
-  },
-  {
     title: '根管治療の痛み',
     description: '治療中・治療後の痛みと対処法',
     href: '/root-canal/pain',

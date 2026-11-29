@@ -92,15 +92,6 @@ export const priceCategories: PriceCategory[] = [
     ],
   },
   {
-    id: 'root-canal',
-    title: '精密根管治療',
-    items: [
-      { name: '前歯', price: '¥22,000' },
-      { name: '小臼歯', price: '¥22,000' },
-      { name: '大臼歯', price: '¥22,000' },
-    ],
-  },
-  {
     id: 'surgery',
     title: '歯を残す治療',
     items: [
