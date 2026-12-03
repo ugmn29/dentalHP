@@ -1,3 +1,4 @@
+import { RelatedKidsArticles } from '@/components/kids-articles/RelatedKidsArticles';
 import React from 'react';
 import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
@@ -539,6 +540,7 @@ export default function KidsOrthoAppliancesPage() {
                     </div>
                 </section>
 
+<RelatedKidsArticles id="in-appliances" />
                 {/* 当院で使用する矯正装置 */}
                 <section className="py-6 md:py-6 bg-[#FDFBF7]">
                     <div className="container mx-auto px-4">

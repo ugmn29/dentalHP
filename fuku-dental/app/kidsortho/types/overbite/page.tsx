@@ -1,3 +1,4 @@
+import { RelatedKidsArticles } from '@/components/kids-articles/RelatedKidsArticles';
 import { Metadata } from 'next';
 import { AlertCircle, CheckCircle, ArrowRight, Users, Clock, TrendingUp, Shield, Calendar, Phone, ChevronRight, Home } from 'lucide-react';
 import { Header } from '@/components/Header';
@@ -608,7 +609,8 @@ export default function OverbiteDetailPage() {
 
 
           {/* Related Links */}
-          <RelatedPagesSection
+          <RelatedKidsArticles id="in-overbite" />
+<RelatedPagesSection
             title="関連ページ"
             items={kidsOrthoRelatedPages}
             currentPath="/kidsortho/types/overbite"

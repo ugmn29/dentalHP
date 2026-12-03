@@ -1,3 +1,4 @@
+import { RelatedKidsArticles } from '@/components/kids-articles/RelatedKidsArticles';
 import { Metadata } from 'next';
 import { ArrowRight, ChevronRight, Home, Calendar, Phone } from 'lucide-react';
 import { Header } from '@/components/Header';
@@ -632,7 +633,8 @@ export default function UnderbiteDetailPage() {
 
 
             {/* Related Links */}
-            <RelatedPagesSection
+            <RelatedKidsArticles id="in-underbite" />
+<RelatedPagesSection
               title="関連ページ"
               items={kidsOrthoRelatedPages}
               currentPath="/kidsortho/types/underbite"

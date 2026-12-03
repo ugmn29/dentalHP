@@ -1,4 +1,5 @@
 "use client";
+import { RelatedKidsArticles } from '@/components/kids-articles/RelatedKidsArticles';
 
 import React, { useState } from 'react';
 import { Header } from '../../components/Header';
@@ -964,7 +965,8 @@ export default function KidsOrthoPage() {
                 </section>
 
                 {/* --- Price Section --- */}
-                <section className="py-8 md:py-12 bg-[#FDFBF7]">
+                <RelatedKidsArticles id="in-top" />
+<section className="py-8 md:py-12 bg-[#FDFBF7]">
                     <div className="container mx-auto px-4 max-w-4xl">
                         {/* Title */}
                         <div className="mb-12 text-center">
