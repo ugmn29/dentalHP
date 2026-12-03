@@ -74,6 +74,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/kidsortho/duration', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/kidsortho/cost', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/kidsortho/appliances', priority: 0.8, changeFrequency: 'monthly' as const },
+    { url: '/kidsortho/appliances/efline', priority: 0.7, changeFrequency: 'monthly' as const },
+    { url: '/kidsortho/appliances/preortho', priority: 0.7, changeFrequency: 'monthly' as const },
+    { url: '/kidsortho/appliances/myobrace', priority: 0.7, changeFrequency: 'monthly' as const },
+    { url: '/kidsortho/early-treatment', priority: 0.7, changeFrequency: 'monthly' as const },
     { url: '/kidsortho/appliances/expander', priority: 0.7, changeFrequency: 'monthly' as const },
 
     // むし歯治療

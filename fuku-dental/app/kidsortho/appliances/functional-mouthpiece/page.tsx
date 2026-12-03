@@ -1,3 +1,4 @@
+import { RelatedKidsArticles } from '@/components/kids-articles/RelatedKidsArticles';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -107,6 +108,7 @@ export default function FunctionalMouthpiecePage() {
                 </div>
               </div>
             </section>
+<RelatedKidsArticles id="in-compare" />
             <section id="choice" className="scroll-mt-28">
               <h2 className={heading}>装置を選ぶ前に確認すること</h2>
               <p>機能的マウスピースは、歯並び・噛み合わせに加えて、舌や唇などの働きにも配慮した装置です。診察では次の点を確認し、何を目指す治療なのかを共有します。</p>

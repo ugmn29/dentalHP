@@ -1,0 +1,122 @@
+[
+  {
+    "id": "in-compare",
+    "body": "毎日の使い方や装置ごとの注意点を知りたい方へ。各装置の特徴を詳しくご紹介します。",
+    "links": [
+      {
+        "label": "EFラインの特徴・使い方・費用",
+        "path": "/kidsortho/appliances/efline"
+      },
+      {
+        "label": "プレオルソの舌を支える構造・使い方・FAQ",
+        "path": "/kidsortho/appliances/preortho"
+      },
+      {
+        "label": "マイオブレースのアクティビティと装置",
+        "path": "/kidsortho/appliances/myobrace"
+      }
+    ]
+  },
+  {
+    "id": "in-top",
+    "body": "受け口、噛むときの顎のずれ、噛みにくさなど、相談のきっかけになる5つの噛み合わせをイラストでご紹介します。",
+    "links": [
+      {
+        "label": "早めに相談したい子どもの噛み合わせ",
+        "path": "/kidsortho/early-treatment"
+      }
+    ]
+  },
+  {
+    "id": "in-appliances",
+    "body": "機能的マウスピースには、形や使い方の異なる装置があります。まず違いを確認し、気になる装置の説明へお進みください。",
+    "links": [
+      {
+        "label": "3つの装置の違いと選び方",
+        "path": "/kidsortho/appliances/functional-mouthpiece"
+      },
+      {
+        "label": "EFラインを詳しく知る",
+        "path": "/kidsortho/appliances/efline"
+      },
+      {
+        "label": "プレオルソを詳しく知る",
+        "path": "/kidsortho/appliances/preortho"
+      }
+    ]
+  },
+  {
+    "id": "in-timing",
+    "body": "年齢にかかわらず、顎のずれや歯ぐきの傷などがあれば早めにご相談ください。確認したいサインをイラストでまとめています。",
+    "links": [
+      {
+        "label": "早めに相談したい5つの噛み合わせ",
+        "path": "/kidsortho/early-treatment"
+      }
+    ]
+  },
+  {
+    "id": "in-mft",
+    "body": "当院では、プレオルソとEFラインを採用しています。装置を使う目的と必要な練習を確認し、取り組み方をお伝えします。",
+    "links": [
+      {
+        "label": "プレオルソの特徴と家庭での取り組み",
+        "path": "/kidsortho/appliances/preortho"
+      },
+      {
+        "label": "EFラインの特徴とお口の練習",
+        "path": "/kidsortho/appliances/efline"
+      }
+    ]
+  },
+  {
+    "id": "in-underbite",
+    "body": "早めに確認したい状態や、相談の目安をイラストでご紹介します。",
+    "links": [
+      {
+        "label": "早めに相談したい受け口・反対咬合のサイン",
+        "path": "/kidsortho/early-treatment#bite-underbite"
+      }
+    ]
+  },
+  {
+    "id": "in-crossbite",
+    "body": "早めに確認したい状態や、相談の目安をイラストでご紹介します。",
+    "links": [
+      {
+        "label": "早めに相談したい交叉咬合のサイン",
+        "path": "/kidsortho/early-treatment#bite-crossbite"
+      }
+    ]
+  },
+  {
+    "id": "in-deepbite",
+    "body": "早めに確認したい状態や、相談の目安をイラストでご紹介します。",
+    "links": [
+      {
+        "label": "早めに相談したい過蓋咬合のサイン",
+        "path": "/kidsortho/early-treatment#bite-deepbite"
+      }
+    ]
+  },
+  {
+    "id": "in-openbite",
+    "body": "早めに確認したい状態や、相談の目安をイラストでご紹介します。",
+    "links": [
+      {
+        "label": "早めに相談したい開咬のサイン",
+        "path": "/kidsortho/early-treatment#bite-openbite"
+      }
+    ]
+  },
+  {
+    "id": "in-overbite",
+    "body": "早めに確認したい状態や、相談の目安をイラストでご紹介します。",
+    "links": [
+      {
+        "label": "早めに相談したい出っ歯・上顎前突のサイン",
+        "path": "/kidsortho/early-treatment#bite-overjet"
+      }
+    ]
+  }
+]
