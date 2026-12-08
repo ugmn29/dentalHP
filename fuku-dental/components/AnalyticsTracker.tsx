@@ -4,50 +4,24 @@ import { Suspense, useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { trackContactClick, trackPageView } from '@/lib/analytics';
 import {
-  ATTRIBUTION_STORAGE_KEY,
+  analyticsUrl,
   decorateHubDentReservationUrl,
-  extractAttributionParams,
-  hasAttributionParams,
   isHubDentReservationUrl,
-  parseStoredAttribution,
-  type AttributionParams,
 } from '@/lib/reservation-attribution';
 
-function readStoredAttribution(): AttributionParams {
-  try {
-    return parseStoredAttribution(window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY));
-  } catch {
-    return {};
-  }
-}
-
-function captureAttribution(search: string): AttributionParams {
-  const incoming = extractAttributionParams(search);
-
-  if (!hasAttributionParams(incoming)) {
-    return readStoredAttribution();
-  }
-
-  try {
-    window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(incoming));
-  } catch {
-    // Storage can be unavailable in private browsing; links still work for this page.
-  }
-
-  return incoming;
-}
-
-function decorateReservationAnchors(attribution: AttributionParams) {
+function decorateReservationAnchors() {
+  window.hubdentAttribution?.refresh();
   document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach((anchor) => {
     const href = anchor.href;
     if (!isHubDentReservationUrl(href)) {
       return;
     }
 
-    const decoratedHref = decorateHubDentReservationUrl(href, attribution);
+    const decoratedHref = decorateHubDentReservationUrl(href);
     if (decoratedHref !== href) {
       anchor.href = decoratedHref;
     }
+    anchor.relList.add('noreferrer', 'noopener');
   });
 }
 
@@ -55,7 +29,7 @@ function normalizeLabel(anchor: HTMLAnchorElement) {
   const ariaLabel = anchor.getAttribute('aria-label');
   const visibleText = anchor.textContent?.replace(/\s+/g, ' ').trim();
 
-  return (ariaLabel || visibleText || anchor.href).slice(0, 120);
+  return (ariaLabel || visibleText || analyticsUrl(anchor.href)).slice(0, 120);
 }
 
 function inferCtaLocation(anchor: HTMLAnchorElement) {
@@ -77,6 +51,7 @@ function inferCtaLocation(anchor: HTMLAnchorElement) {
 function ContactClickTracker() {
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
+      if (event.type === 'auxclick' && event.button !== 1) return;
       if (!(event.target instanceof Element)) {
         return;
       }
@@ -90,21 +65,20 @@ function ContactClickTracker() {
       const rawHref = anchor.getAttribute('href') || '';
       let resolvedHref = anchor.href || rawHref;
       const isPhone = rawHref.startsWith('tel:') || resolvedHref.startsWith('tel:');
-      const isWebReservation =
-        rawHref.includes('hubdent.net/web-booking') || resolvedHref.includes('hubdent.net/web-booking');
+      const isWebReservation = isHubDentReservationUrl(resolvedHref);
 
       if (!isPhone && !isWebReservation) {
         return;
       }
 
       if (isWebReservation) {
-        const attribution = captureAttribution(window.location.search);
-        const decoratedHref = decorateHubDentReservationUrl(resolvedHref, attribution);
+        const decoratedHref = decorateHubDentReservationUrl(resolvedHref);
 
         if (decoratedHref !== resolvedHref) {
           anchor.href = decoratedHref;
           resolvedHref = decoratedHref;
         }
+        anchor.relList.add('noreferrer', 'noopener');
       }
 
       trackContactClick({
@@ -116,9 +90,13 @@ function ContactClickTracker() {
     };
 
     document.addEventListener('click', handleClick, true);
+    document.addEventListener('auxclick', handleClick, true);
+    document.addEventListener('contextmenu', decorateReservationAnchors, true);
 
     return () => {
       document.removeEventListener('click', handleClick, true);
+      document.removeEventListener('auxclick', handleClick, true);
+      document.removeEventListener('contextmenu', decorateReservationAnchors, true);
     };
   }, []);
 
@@ -130,13 +108,10 @@ function ReservationAttributionTracker() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    const search = searchParams.toString();
-    const attribution = captureAttribution(search ? `?${search}` : '');
-
-    decorateReservationAnchors(attribution);
+    decorateReservationAnchors();
 
     const observer = new MutationObserver(() => {
-      decorateReservationAnchors(attribution);
+      decorateReservationAnchors();
     });
 
     observer.observe(document.body, {

@@ -30,6 +30,8 @@ jobs:
         run: npm ci
       - name: Lint
         run: npm run lint
+      - name: Test booking attribution
+        run: npm run test:attribution
       - name: Build static site
         run: npm run build
       - name: Verify deployment metadata

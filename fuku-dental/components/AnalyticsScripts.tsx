@@ -1,6 +1,7 @@
 'use client';
 
 import Script from 'next/script';
+import { CLICK_IDS_ENABLED } from '@/lib/reservation-attribution';
 
 const GA_MEASUREMENT_ID = 'G-Z0SLHGM3JF';
 const CLARITY_PROJECT_ID = 'va333eq6a7';
@@ -10,31 +11,35 @@ export function AnalyticsScripts() {
     <>
       <Script id="ga4-config" strategy="afterInteractive">
         {`
+          if (window.hubdentAttribution?.analyticsReady()) {
           window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
-          gtag('consent', 'default', {
+          window.gtag = function(){window.dataLayer.push(arguments);};
+          window.gtag('consent', 'default', {
             analytics_storage: 'denied',
             ad_storage: 'denied',
             ad_user_data: 'denied',
             ad_personalization: 'denied',
             wait_for_update: 500
           });
-          gtag('set', 'ads_data_redaction', true);
-          gtag('js', new Date());
-          gtag('config', '${GA_MEASUREMENT_ID}', {
+          window.gtag('set', 'ads_data_redaction', true);
+          window.gtag('js', new Date());
+          window.gtag('config', '${GA_MEASUREMENT_ID}', {
+            page_location: window.hubdentAttribution.analyticsUrl(window.location.href),
+            page_referrer: document.referrer ? window.hubdentAttribution.analyticsUrl(document.referrer) : '',
             allow_google_signals: false,
             allow_ad_personalization_signals: false
           });
+          var loader = document.createElement('script');
+          loader.async = true;
+          loader.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';
+          document.head.appendChild(loader);
+          }
         `}
       </Script>
-      <Script
-        id="ga4-loader"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-        strategy="afterInteractive"
-      />
-      <Script id="microsoft-clarity" strategy="afterInteractive">
+      {/* Clarity captures clicked URLs; strict text masking does not redact them. */}
+      {!CLICK_IDS_ENABLED && <Script id="microsoft-clarity" strategy="afterInteractive">
         {`
-          if (!['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)) {
+          if (window.hubdentAttribution?.analyticsReady() && !['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)) {
             (function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
               c[a]('consentv2', {
@@ -46,7 +51,7 @@ export function AnalyticsScripts() {
             })(window, document, "clarity", "script", "${CLARITY_PROJECT_ID}");
           }
         `}
-      </Script>
+      </Script>}
     </>
   );
 }

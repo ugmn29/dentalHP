@@ -1,107 +1,29 @@
-export const ATTRIBUTION_STORAGE_KEY = 'f_dental_attribution_v1';
+// The first-party runtime executes before hydration/analytics and owns capture,
+// expiry and URL cleanup. React only decorates the links it renders.
+export const CLICK_IDS_ENABLED = process.env.NEXT_PUBLIC_HUBDENT_CLICK_IDS_ENABLED === 'true';
 
-export const ATTRIBUTION_PARAM_KEYS = [
-  'utm_source',
-  'utm_medium',
-  'utm_campaign',
-  'utm_content',
-  'utm_term',
-] as const;
-
-export type AttributionParamKey = (typeof ATTRIBUTION_PARAM_KEYS)[number];
-export type AttributionParams = Partial<Record<AttributionParamKey, string>>;
-
-const MAX_ATTRIBUTION_VALUE_LENGTH = 200;
-const HUBDENT_HOSTNAME = 'hubdent.net';
-const HUBDENT_BOOKING_PATH = '/web-booking';
-
-function sanitizeValue(value: unknown): string | null {
-  if (typeof value !== 'string') {
-    return null;
-  }
-
-  const trimmed = value.trim();
-  if (!trimmed) {
-    return null;
-  }
-
-  return trimmed.slice(0, MAX_ATTRIBUTION_VALUE_LENGTH);
-}
-
-export function sanitizeAttributionParams(value: unknown): AttributionParams {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    return {};
-  }
-
-  const source = value as Record<string, unknown>;
-  const result: AttributionParams = {};
-
-  for (const key of ATTRIBUTION_PARAM_KEYS) {
-    const sanitized = sanitizeValue(source[key]);
-    if (sanitized) {
-      result[key] = sanitized;
-    }
-  }
-
-  return result;
-}
-
-export function extractAttributionParams(search: string): AttributionParams {
-  const searchParams = new URLSearchParams(search);
-  const result: AttributionParams = {};
-
-  for (const key of ATTRIBUTION_PARAM_KEYS) {
-    const sanitized = sanitizeValue(searchParams.get(key));
-    if (sanitized) {
-      result[key] = sanitized;
-    }
-  }
-
-  return result;
-}
-
-export function parseStoredAttribution(serialized: string | null): AttributionParams {
-  if (!serialized) {
-    return {};
-  }
-
-  try {
-    return sanitizeAttributionParams(JSON.parse(serialized));
-  } catch {
-    return {};
+declare global {
+  interface Window {
+    hubdentAttribution?: {
+      refresh: () => void;
+      decorate: (href: string) => string;
+      isBookingUrl: (href: string) => boolean;
+      analyticsUrl: (href: string) => string;
+      analyticsReady: () => boolean;
+      clickIdsEnabled: boolean;
+    };
   }
 }
 
-export function hasAttributionParams(params: AttributionParams): boolean {
-  return ATTRIBUTION_PARAM_KEYS.some((key) => Boolean(params[key]));
+export function analyticsUrl(href: string): string {
+  if (typeof window === 'undefined') return '';
+  return window.hubdentAttribution?.analyticsUrl(href) ?? '';
 }
 
 export function isHubDentReservationUrl(href: string): boolean {
-  try {
-    const url = new URL(href);
-    return url.hostname === HUBDENT_HOSTNAME && url.pathname.replace(/\/+$/, '') === HUBDENT_BOOKING_PATH;
-  } catch {
-    return false;
-  }
+  return typeof window !== 'undefined' && !!window.hubdentAttribution?.isBookingUrl(href);
 }
 
-export function decorateHubDentReservationUrl(
-  href: string,
-  attribution: AttributionParams,
-): string {
-  if (!isHubDentReservationUrl(href)) {
-    return href;
-  }
-
-  const url = new URL(href);
-
-  for (const key of ATTRIBUTION_PARAM_KEYS) {
-    url.searchParams.delete(key);
-    const value = attribution[key];
-    if (value) {
-      url.searchParams.set(key, value);
-    }
-  }
-
-  return url.toString();
+export function decorateHubDentReservationUrl(href: string): string {
+  return typeof window === 'undefined' ? href : window.hubdentAttribution?.decorate(href) ?? href;
 }
