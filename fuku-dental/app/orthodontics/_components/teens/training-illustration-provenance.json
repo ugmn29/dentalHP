@@ -1,0 +1,15 @@
+{
+  "asset": "public/images/pages/orthodontics/teens/appliances-and-habits-v1.webp",
+  "tool": "built-in image_gen",
+  "mode": "generate",
+  "use_case": "illustration-story",
+  "purpose": "装置による歯の位置の調整と、毎日のお口の習慣づくりを並べて伝えるイラスト。個別のトレーニング方法や治療効果を示す症例図ではない。",
+  "prompt": "Use case: illustration-story\nAsset type: An explanatory illustration for a Japanese teenage orthodontics webpage, placed below the heading about combining orthodontic appliances and oral habit training.\nPrimary request: Two balanced, related vignettes on a single wide ivory-white canvas, illustrating orthodontic appliances on the left and everyday mouth-habit awareness on the right.\nStyle: Mature hand-drawn health editorial illustration, fine warm-gray pencil linework with restrained matte watercolor washes, anatomically believable and gentle. Not photorealism, not glossy CGI, not emoji, not a cartoon mascot. Off-white paper, muted sage green clothing, pale warm skin and dusty rose lips, no busy background.\nLeft vignette: A softly drawn close crop of the lower half of a teenager's face, only nose tip to chin visible. A relaxed small smile shows the upper row of teeth with a continuous thin orthodontic wire passing through small metal brackets bonded to the front of the teeth. Plausible small natural tooth proportions, not giant teeth. No gum cutaway, no detached dental model. The smile is understated, no glowing whiteness or exaggerated cosmetic perfection.\nRight vignette: A Japanese teenager with short dark hair and a sage green casual top, upper body in a three-quarter side view, calmly holding one small round hand mirror at a natural distance to observe their gently closed lips. Natural posture, relaxed cheeks, one anatomically correct visible hand. This represents learning everyday mouth habits, not a strenuous exercise or a prescribed technique.\nComposition: Landscape 3:2 aspect ratio. Two similarly sized subjects with a generous empty gap in the center and clear white margins. Each vignette fills most of its half, with roughly matched visual weight. No dividing frame and no written labels; text labels will be added in HTML below. Friendly clinical leaflet quality, clean enough to read on a phone.\nAvoid: Text, numbers, symbols, plus signs, arrows, logos, watermarks, medical tools, blood, exposed roots, before/after comparisons, exaggerated facial change, extra fingers, shiny 3D, anime eyes or AI-looking excessive detail.",
+  "original": "/Users/fukunagashindai/.codex/generated_images/01a255fc-43d8-7312-a2ce-98f5e8e20c96/exec-d8996654-81a7-493b-8e85-d1ff3156cfed.png",
+  "width": 1536,
+  "height": 1024,
+  "bytes": 181518,
+  "clinical_reference": "https://www.aapd.org/media/Policies_Guidelines/BP_DevelopDentition.pdf",
+  "clinical_reference_note": "2024 revision, p500–501: resting lip, cheek and tongue pressure relates to tooth position; habit-management options include counseling, behavior modification and myofunctional therapy. Copy presents clinic treatment goals and retains the need for orthodontic appliances and retention.",
+  "preview_asset": "public/images/design-review/teens-orthodontics/appliances-and-habits-v1.webp"
+}

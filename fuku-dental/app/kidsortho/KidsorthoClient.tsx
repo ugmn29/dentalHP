@@ -10,6 +10,7 @@ import { PageImage } from '@/components/PageImage';
 import { ClinicHoursTable } from '@/components/ClinicHoursTable';
 import { GoogleMapEmbed } from '@/components/GoogleMapEmbed';
 import { getPriceCategory } from '@/data/price-list';
+import { ORTHODONTIC_FEES } from '@/data/orthodontics-fees';
 import { FaqSection } from '@/components/FaqSection';
 import { WEB_RESERVATION_URL } from '@/lib/reservation';
 
@@ -31,8 +32,7 @@ const kidsOrthoPriceDescriptions: Record<string, string> = {
     '拡大床': '顎を広げて歯が並ぶスペースを作る装置です。',
     'マウスピース矯正（混合歯列期）': '乳歯と永久歯が混在する時期に使用するマウスピース型の装置です。',
     'ワイヤー矯正（混合歯列期）': '乳歯と永久歯が混在する時期の固定式ワイヤー矯正です。',
-    'ワイヤー矯正（永久歯列・6歳臼歯まで）': '6歳臼歯までを対象とする固定式ワイヤー矯正です。',
-    'ワイヤー矯正（永久歯列・7歳臼歯まで）': '7歳臼歯までを対象とする固定式ワイヤー矯正です。',
+    'ワイヤー矯正（永久歯列）': '永久歯列を対象とする固定式ワイヤー矯正です。歯の生え方や治療範囲に応じて計画します。',
 };
 
 export default function KidsOrthoPage() {
@@ -117,7 +117,7 @@ export default function KidsOrthoPage() {
             q: "費用はどのくらいかかりますか？",
             a: (
                 <>
-                    こども矯正の費用は<span className="border-b-2 border-[#FFD700]">¥132,000〜¥880,000</span>です。詳しくは料金表をご覧ください。<span className="border-b-2 border-[#FFD700]">デンタルローンもご利用いただけます</span>。
+                    こども矯正の費用は<span className="border-b-2 border-[#FFD700]">¥132,000〜¥990,000</span>です。詳しくは料金表をご覧ください。<span className="border-b-2 border-[#FFD700]">デンタルローンもご利用いただけます</span>。
                 </>
             )
         },
@@ -1288,7 +1288,7 @@ export default function KidsOrthoPage() {
                                 <div>
                                     <h4 className="text-xl font-bold text-[#5A4D41] font-serif bg-[#FAF8F5] border-[#C5A572] py-3 px-4 mb-4">2期治療（仕上げの矯正）</h4>
                                     <p className="text-[#5A4D41] leading-loose mb-3">
-                                        全ての歯を動かす治療へ移行する場合は、<span className="font-bold bg-yellow-100">ワイヤー矯正（6歳臼歯まで） ¥770,000、ワイヤー矯正（7歳臼歯まで） ¥880,000、マウスピース矯正（混合歯列期） ¥660,000</span>です。
+                                        全ての歯を動かす治療へ移行する場合は、<span className="font-bold bg-yellow-100">ワイヤー矯正（永久歯列） {ORTHODONTIC_FEES.permanentWire}、マウスピース矯正（混合歯列期） ¥660,000</span>です。
                                         装置の種類により費用が異なります。デンタルローンもご利用いただけます。
                                     </p>
                                     <a href="/kidsortho/cost" className="text-[#C5A572] font-bold hover:underline inline-flex items-center gap-1 text-sm">

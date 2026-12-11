@@ -147,6 +147,11 @@ export const preventiveRelatedPages: RelatedPageItem[] = [
 
 export const kidsOrthoRelatedPages: RelatedPageItem[] = [
   {
+    title: '中学生・高校生の矯正歯科',
+    description: '健康な永久歯を残し、お口の習慣も整える治療',
+    href: '/orthodontics/teens',
+  },
+  {
     title: 'こども矯正TOP',
     description: 'こども矯正の概要と当院の特徴',
     href: '/kidsortho',
@@ -207,6 +212,11 @@ export const oralEducationRelatedPages: RelatedPageItem[] = [
 ];
 
 export const orthodonticsRelatedPages: RelatedPageItem[] = [
+  {
+    title: '中学生・高校生の矯正歯科',
+    description: '健康な永久歯を残し、お口の習慣も整える治療',
+    href: '/orthodontics/teens',
+  },
   {
     title: '矯正歯科TOP',
     description: '矯正歯科の概要と当院の特徴',

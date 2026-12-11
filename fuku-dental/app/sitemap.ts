@@ -31,6 +31,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/orthodontics/cost', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/orthodontics/adult', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/orthodontics/non-extraction', priority: 0.8, changeFrequency: 'monthly' as const },
+    { url: '/orthodontics/teens', priority: 0.8, changeFrequency: 'monthly' as const },
 
     // 根管治療（トピッククラスター）
     { url: '/root-canal', priority: 0.9, changeFrequency: 'weekly' as const },

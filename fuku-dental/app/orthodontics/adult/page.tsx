@@ -1,4 +1,5 @@
 import React from 'react';
+import { ORTHODONTIC_FEES } from '@/data/orthodontics-fees';
 import Link from 'next/link';
 import { Metadata } from 'next';
 import { Header } from '@/components/Header';
@@ -330,7 +331,7 @@ export default function OrthodonticsAdultPage() {
                   <div className="bg-green-50 rounded-xl p-4">
                     <div className="flex justify-between items-center mb-2">
                       <span className="text-sm text-gray-600">費用</span>
-                      <span className="font-bold text-gray-900">¥440,000〜¥880,000</span>
+                      <span className="font-bold text-gray-900">{ORTHODONTIC_FEES.adultAligner}</span>
                     </div>
                     <p className="text-right text-xs text-gray-500">調整料込みの総額です</p>
                     <div className="flex justify-between items-center">
