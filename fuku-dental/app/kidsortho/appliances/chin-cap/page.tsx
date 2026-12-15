@@ -222,11 +222,6 @@ export default function ChinCapPage() {
                                                 <span className="text-2xl font-bold text-green-700">¥0</span>
                                             </div>
                                             <p className="text-sm text-gray-600 font-sans">初回検査は無料です</p>
-                                            <div className="flex justify-between items-center pt-3 border-t border-green-200">
-                                                <span className="text-[#5A4D41] font-sans">結果説明</span>
-                                                <span className="text-2xl font-bold text-[#C5A572]">¥11,000</span>
-                                            </div>
-                                            <p className="text-sm text-gray-600 font-sans">検査結果の詳しい説明とカウンセリング</p>
                                         </div>
                                     </div>
 
