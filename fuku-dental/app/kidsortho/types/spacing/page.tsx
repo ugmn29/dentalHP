@@ -233,7 +233,9 @@ export default function SpacingDetailPage() {
                   </p>
                   <p>
                     透明なマウスピースで隙間を閉じる治療を行います。
-
+                    <span className="text-[#395b45] font-bold">鼻呼吸の確立と舌位置の改善が重要です</span>。
+                    上唇小帯が太く隙間が閉じない場合は、切除を検討します。
+                  </p>
                   {/* 治療装置の画像 */}
                   <div className="my-6">
                     <KidsOrthoImage
@@ -243,10 +245,6 @@ export default function SpacingDetailPage() {
                       className="max-w-xl mx-auto"
                     />
                   </div>
-
-                    <span className="text-[#395b45] font-bold">鼻呼吸の確立と舌位置の改善が重要です</span>。
-                    上唇小帯が太く隙間が閉じない場合は、切除を検討します。
-                  </p>
                   <p>
                     <span className="font-bold bg-yellow-100">1期治療の目標は、舌の位置を改善し、隙間が自然に埋まるのを促す、または隙間が広がるのを防ぐことです</span>。
                   </p>

@@ -14,6 +14,8 @@ export function KidsOrthoImage({ name, alt, category, className = '', priority =
   // フリー素材で画像が用意されているカテゴリかどうかを判定
   const downloadedCategories = ['training', 'info', 'guide'];
   const imageExists = downloadedCategories.includes(category);
+  // Only the local editor needs the filename and the upload destination.
+  if (!imageExists && process.env.NODE_ENV !== 'development') return null;
 
   return (
     <div className={`relative w-full ${className}`}>

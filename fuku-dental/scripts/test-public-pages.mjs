@@ -24,6 +24,8 @@ const checked = new Set();
 for (const path of publicPages) {
   const html = read(path === '/' ? 'index.html' : path.slice(1) + '.html');
   assert.doesNotMatch(html, /分割払い|デンタルローン|頭金なし|月々13,750/, path);
+  assert(!html.includes('配置先: /public/images/'), path + ' contains an editor placeholder');
+  assert.doesNotMatch(html, /<p\b[^>]*>(?:(?!<\/p>).)*?<div\b/s, path + ' invalid paragraph');
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1, path);
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   assert(canonical?.startsWith(clinic.url) && sitePath(canonical) === path, path);
