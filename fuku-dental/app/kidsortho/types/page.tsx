@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
@@ -71,6 +72,7 @@ export default function KidsOrthoTypesPage() {
                         </div>
                     </div>
                 </section>
+                <TreatmentAnswer path="/kidsortho/types" />
 
                 {/* Main Content */}
 

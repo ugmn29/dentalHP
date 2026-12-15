@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { RelatedKidsArticles } from '@/components/kids-articles/RelatedKidsArticles';
 import React from 'react';
 import type { Metadata } from 'next';
@@ -396,6 +397,7 @@ export default function KidsOrthoAppliancesPage() {
                         </div>
                     </div>
                 </section>
+                <TreatmentAnswer path="/kidsortho/appliances" />
 
                 {/* 装置選択の3つのポイント */}
                 <section id="appliance-list" className="py-6 md:py-6 bg-[#FDFBF7]">

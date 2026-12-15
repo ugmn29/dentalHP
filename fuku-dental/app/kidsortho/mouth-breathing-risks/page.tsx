@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -76,6 +77,7 @@ export default function MouthBreathingRisksPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/kidsortho/mouth-breathing-risks" />
 
         {/* Main Content */}
         <section className="pt-8 pb-2 bg-[#FDFBF7]">
@@ -202,7 +204,7 @@ export default function MouthBreathingRisksPage() {
               </div>
 
               <KidsOrthoImage
-                name="/images/kidsortho/info/mouth-breathing-risks-content"
+                name="mouth-breathing-risks-content"
                 alt="口呼吸の8つの病気リスク"
                 category="info"
               />
@@ -401,7 +403,7 @@ export default function MouthBreathingRisksPage() {
               </div>
 
               <KidsOrthoImage
-                name="/images/kidsortho/info/mouth-breathing-risks-solution"
+                name="mouth-breathing-risks-solution"
                 alt="口呼吸の対策方法"
                 category="info"
               />

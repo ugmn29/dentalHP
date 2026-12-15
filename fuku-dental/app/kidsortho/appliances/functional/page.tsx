@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -66,6 +67,7 @@ export default function FunctionalAppliancePage() {
                     ]}
                     point="下顎の位置や口まわりの筋肉の力を利用し、顎の成長方向をコントロールします。"
                 />
+                <TreatmentAnswer path="/kidsortho/appliances/functional" />
 
                 {/* 機能的矯正装置とは */}
                 <section className="py-2 bg-[#FDFBF7]">

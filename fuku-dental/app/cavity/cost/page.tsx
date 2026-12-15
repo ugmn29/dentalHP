@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -76,6 +77,7 @@ export default function CostPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/cavity/cost" />
 
         {/* 結論 Section */}
         <section className="py-2 bg-gradient-to-br from-[#C5A572]/5 to-white">
@@ -609,7 +611,7 @@ export default function CostPage() {
                     <div>
                       <h3 className="text-lg font-bold text-[#5A4D41] mb-2">各種お支払い方法対応</h3>
                       <p className="text-sm text-[#5A4D41] leading-relaxed">
-                        現金のほか、クレジットカード、デンタルローンなど、各種お支払い方法に対応しています。
+                        現金またはクレジットカードでお支払いいただけます。
                       </p>
                     </div>
                   </div>
@@ -645,26 +647,6 @@ export default function CostPage() {
                     </p>
                   </div>
                 </div>
-
-                <div className="bg-[#FDFBF7] p-6 rounded-xl border border-[#E5E5E5]">
-                  <div className="flex items-start mb-3">
-                    <div className="w-8 h-8 rounded-full bg-[#C5A572] text-white flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                      Q
-                    </div>
-                    <p className="text-lg font-bold text-[#5A4D41] mt-0.5">
-                      分割払いはできますか?
-                    </p>
-                  </div>
-                  <div className="flex items-start ml-12">
-                    <div className="w-8 h-8 rounded-full bg-[#8D8070] text-white flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                      A
-                    </div>
-                    <p className="text-[#5A4D41] leading-relaxed mt-0.5">
-                      はい、可能です。クレジットカードでの分割払いや、デンタルローンをご利用いただけます。デンタルローンは月々の支払額を抑えられるため、高額な自費診療でも無理なくお支払いいただけます。詳しくは受付スタッフにお尋ねください。
-                    </p>
-                  </div>
-                </div>
-
                 <div className="bg-[#FDFBF7] p-6 rounded-xl border border-[#E5E5E5]">
                   <div className="flex items-start mb-3">
                     <div className="w-8 h-8 rounded-full bg-[#C5A572] text-white flex items-center justify-center font-bold mr-4 flex-shrink-0">

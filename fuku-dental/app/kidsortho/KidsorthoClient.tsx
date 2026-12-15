@@ -1,4 +1,7 @@
 "use client";
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
+import { KidsOrthoDecisions } from '@/components/KidsOrthoDecisions';
+import { careerItems, clinic, tel, address } from '@/data/clinic';
 import { RelatedKidsArticles } from '@/components/kids-articles/RelatedKidsArticles';
 
 import React, { useState } from 'react';
@@ -98,14 +101,6 @@ export default function KidsOrthoPage() {
 
     const faqs = [
         {
-            q: "いつから始めるのが良いですか？",
-            a: (
-                <>
-                    <span className="border-b-2 border-[#FFD700]">今すぐ始めた方がいいです</span>。ただ、この「今すぐ」というのは装置を開始するということよりは、<span className="border-b-2 border-[#FFD700]">お子様には必ず何かしらの悪い習慣があるからです</span>。歯並びが悪い場合には、そういった意味で<span className="border-b-2 border-[#FFD700]">日ごろの習慣を改善させる</span>という一種の矯正を行うのも良いと思います。
-                </>
-            )
-        },
-        {
             q: "痛みはありますか？",
             a: (
                 <>
@@ -117,7 +112,7 @@ export default function KidsOrthoPage() {
             q: "費用はどのくらいかかりますか？",
             a: (
                 <>
-                    こども矯正の費用は<span className="border-b-2 border-[#FFD700]">¥132,000〜¥990,000</span>です。詳しくは料金表をご覧ください。<span className="border-b-2 border-[#FFD700]">デンタルローンもご利用いただけます</span>。
+                    こども矯正の費用は<span className="border-b-2 border-[#FFD700]">¥132,000〜¥990,000</span>です。詳しくは料金表をご覧ください。
                 </>
             )
         },
@@ -176,7 +171,7 @@ export default function KidsOrthoPage() {
                                         <ChevronRight size={20} className="transition-transform group-hover:translate-x-1" />
                                     </a>
                                     <a
-                                        href="tel:03-6204-2876"
+                                        href={tel}
                                         className="inline-flex min-h-14 items-center justify-center gap-3 rounded-full border border-[#C5A572]/45 bg-white/88 px-7 py-4 text-[#5A4D41] shadow-sm backdrop-blur transition-colors hover:bg-white md:min-h-16"
                                     >
                                         <Phone size={21} className="flex-shrink-0 text-[#C5A572]" />
@@ -220,9 +215,12 @@ export default function KidsOrthoPage() {
                         </div>
                     </div>
                 </section>
+                <TreatmentAnswer path="/kidsortho" />
 
                 {/* Spacer for overlapping CTA */}
                 <div className="pt-0 bg-white"></div>
+
+                <KidsOrthoDecisions />
 
                 {/* --- Information Section --- */}
                 <section className="py-4 md:py-6 bg-white">
@@ -347,7 +345,7 @@ export default function KidsOrthoPage() {
                         <div className="flex items-center justify-center mb-8 gap-1 sm:gap-2 md:gap-4 px-2">
                             <div className="text-2xl sm:text-3xl md:text-5xl text-[#C5A572] font-bold flex-shrink-0">【</div>
                             <h3 className="text-[13px] sm:text-base md:text-2xl font-bold text-[#C5A572] text-center break-keep">
-                                Fデンタルオフィス 豊洲プライムスクエア院
+                                {clinic.name}
                             </h3>
                             <div className="text-2xl sm:text-3xl md:text-5xl text-[#C5A572] font-bold flex-shrink-0">】</div>
                         </div>
@@ -376,8 +374,8 @@ export default function KidsOrthoPage() {
                                 <div className="flex-1 border-t-2 border-dotted border-[#C5A572]"></div>
                             </div>
                             <div className="space-y-3 text-[#5A4D41]">
-                                <p className="text-base md:text-lg">〒135-0061</p>
-                                <p className="text-base md:text-lg">東京都江東区豊洲5-6-36 豊洲プライムスクエア1階</p>
+                                <p className="text-base md:text-lg">〒{clinic.postalCode}</p>
+                                <p className="text-base md:text-lg">{address} {clinic.building}</p>
                                 <div className="flex flex-wrap gap-4 mt-4">
                                     <div className="flex items-center gap-2">
                                         <span className="bg-[#8B6F47] text-white px-3 py-1 rounded font-bold text-sm">豊洲駅6a出口から</span>
@@ -752,13 +750,13 @@ export default function KidsOrthoPage() {
                                     <PageImage
                                         path="/homepage"
                                         imageId="doctor"
-                                        alt="院長 福永真大"
+                                        alt={'院長 ' + clinic.director}
                                         className="w-full h-full object-cover"
                                     />
                                 </div>
                                 <p className="text-center mt-4 text-sm text-[#8D8070]">
                                     <span className="block text-xs mb-1">院長</span>
-                                    <span className="font-serif text-lg text-[#5A4D41]">福永 真大</span>
+                                    <span className="font-serif text-lg text-[#5A4D41]">{clinic.director}</span>
                                 </p>
                             </div>
 
@@ -766,10 +764,10 @@ export default function KidsOrthoPage() {
                                 <div className="mb-7 pb-6 border-b border-[#E6E0D6]">
                                     <p className="text-xs tracking-[0.22em] mb-2 text-[#8D8070]">DIRECTOR / DENTIST</p>
                                     <h3 className="font-serif text-2xl md:text-3xl text-[#5A4D41]">
-                                        福永 真大
+                                        {clinic.director}
                                     </h3>
                                     <p className="text-xs md:text-sm mt-2 text-[#8D8070]">
-                                        Masahiro Fukunaga / 院長・歯科医師
+                                        {clinic.directorEnglish} / 院長・歯科医師
                                     </p>
                                 </div>
 
@@ -777,14 +775,7 @@ export default function KidsOrthoPage() {
                                     <div className="rounded-2xl p-5 md:p-6 bg-white border border-[#E6E0D6]">
                                         <p className="text-xs tracking-[0.22em] font-medium mb-4 text-[#C5A572]">CAREER</p>
                                         <ul className="space-y-2.5 text-sm md:text-[15px] leading-[1.9] text-[#6B6258]">
-                                            {[
-                                                '大阪大学歯学部 卒業',
-                                                '医療法人同仁会ワタナベ歯科医院にて研修医指導医・診療主任を歴任',
-                                                '駒沢公園通り西垣歯科・矯正歯科 副院長',
-                                                '小児歯科部門の立ち上げ',
-                                                'Fデンタルオフィス 豊洲プライムスクエア院 開業',
-                                                '咬合育成研究会監修 生活習慣改善アプリの開発',
-                                            ].map((item) => (
+                                            {careerItems.map((item) => (
                                                 <li key={item} className="flex gap-2.5">
                                                     <span className="mt-[0.7em] h-1.5 w-1.5 rounded-full flex-shrink-0 bg-[#C5A572]" />
                                                     <span>{item}</span>
@@ -1056,10 +1047,9 @@ export default function KidsOrthoPage() {
                             </div>
                             <div className="space-y-8">
                                 <div>
-                                    <h4 className="text-xl font-bold text-[#5A4D41] font-serif bg-[#FAF8F5] border-[#C5A572] py-3 px-4 mb-4">こども矯正はいつから？3〜7歳が最適な開始時期｜「様子を見ましょう」のリスク</h4>
+                                    <h4 className="text-xl font-bold text-[#5A4D41] font-serif bg-[#FAF8F5] border-[#C5A572] py-3 px-4 mb-4">こども矯正はいつから？相談と治療開始の目安</h4>
                                     <p className="text-[#5A4D41] leading-loose mb-3">
-                                        <span className="font-bold bg-yellow-100">受け口は3歳から、デコボコは6歳から</span>。最適な開始時期は3〜7歳（混合歯列期）です。
-                                        早期治療により<span className="text-[#C5A572] font-bold">2期治療が不要になる可能性</span>が高まります。
+                                        <span className="font-bold bg-yellow-100">できれば4歳頃までに一度</span>、歯並びと噛み合わせをご相談ください。装置を使い始める時期は、歯の生え替わりや顎の動きによって異なります。
                                     </p>
                                     <a href="/kidsortho/timing" className="text-[#C5A572] font-bold hover:underline inline-flex items-center gap-1 text-sm">
                                         詳しくはこちら →
@@ -1289,7 +1279,7 @@ export default function KidsOrthoPage() {
                                     <h4 className="text-xl font-bold text-[#5A4D41] font-serif bg-[#FAF8F5] border-[#C5A572] py-3 px-4 mb-4">2期治療（仕上げの矯正）</h4>
                                     <p className="text-[#5A4D41] leading-loose mb-3">
                                         全ての歯を動かす治療へ移行する場合は、<span className="font-bold bg-yellow-100">ワイヤー矯正（永久歯列） {ORTHODONTIC_FEES.permanentWire}、マウスピース矯正（混合歯列期） ¥660,000</span>です。
-                                        装置の種類により費用が異なります。デンタルローンもご利用いただけます。
+                                        装置の種類により費用が異なります。
                                     </p>
                                     <a href="/kidsortho/cost" className="text-[#C5A572] font-bold hover:underline inline-flex items-center gap-1 text-sm">
                                         詳しくはこちら →

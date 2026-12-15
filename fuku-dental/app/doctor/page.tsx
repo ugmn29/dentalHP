@@ -1,3 +1,4 @@
+import { careerItems, clinic } from '@/data/clinic';
 import type { Metadata } from 'next';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
@@ -13,21 +14,12 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'ja_JP',
     url: 'https://fshika.com/doctor',
-    siteName: 'Fデンタルオフィス 豊洲プライムスクエア院',
+    siteName: clinic.name,
   },
   alternates: {
     canonical: 'https://fshika.com/doctor',
   },
 };
-
-const careerItems = [
-  '大阪大学歯学部 卒業',
-  '医療法人同仁会ワタナベ歯科医院にて研修医指導医・診療主任を歴任',
-  '駒沢公園通り西垣歯科・矯正歯科 副院長',
-  '小児歯科部門の立ち上げ',
-  'Fデンタルオフィス 豊洲プライムスクエア院 開業',
-  '咬合育成研究会監修 生活習慣改善アプリの開発',
-] as const;
 
 const profileCards = [
   {
@@ -59,7 +51,7 @@ export default function DoctorPage() {
       <Header />
 
       <main>
-        <section className="px-5 py-20 md:py-28">
+        <section id="director" className="px-5 py-20 md:py-28">
           <div className="mx-auto max-w-6xl">
             <div className="mb-14 text-center">
               <p className="mb-4 text-[11px] tracking-[0.3em] text-[#0a8a85]">DOCTOR</p>
@@ -74,15 +66,15 @@ export default function DoctorPage() {
                   <PageImage
                     path="/homepage"
                     imageId="doctor"
-                    alt="院長 福永真大"
+                    alt={'院長 ' + clinic.director}
                     className="aspect-[3/4] w-full object-cover"
                     priority
                   />
                 </div>
                 <div className="mt-5 text-center">
                   <p className="text-xs tracking-[0.22em] text-[#6B6B68]">DIRECTOR / DENTIST</p>
-                  <p className="mt-2 font-serif text-2xl text-[#2C2C2A]">福永 真大</p>
-                  <p className="mt-1 text-sm text-[#6B6B68]">Masahiro Fukunaga</p>
+                  <p className="mt-2 font-serif text-2xl text-[#2C2C2A]">{clinic.director}</p>
+                  <p className="mt-1 text-sm text-[#6B6B68]">{clinic.directorEnglish}</p>
                 </div>
               </div>
 

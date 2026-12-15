@@ -1,5 +1,6 @@
 'use client';
 
+import { tel } from '@/data/clinic';
 import { WEB_RESERVATION_URL } from '@/lib/reservation';
 
 type MobileTreatmentHeroProps = {
@@ -44,7 +45,7 @@ export function MobileTreatmentHero({
             <span className="sr-only">ネット予約をする</span>
           </a>
           <a
-            href="tel:03-6204-2876"
+            href={tel}
             className="block h-14 rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-[#C5A572]/40 md:h-16 lg:h-20"
             aria-label={`${title}を電話で相談`}
           >

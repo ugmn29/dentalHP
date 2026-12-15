@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import { Metadata } from 'next';
 import { Header } from '../../../components/Header';
@@ -50,6 +51,7 @@ export default function BadAlignmentPage() {
                         </div>
                     </div>
                 </section>
+                <TreatmentAnswer path="/oral-education/bad-alignment" />
 
                 {/* 結論セクション */}
                 <section className="py-2 bg-white">

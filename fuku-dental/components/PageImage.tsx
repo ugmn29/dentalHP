@@ -4,6 +4,10 @@ import { useState, useCallback, useEffect } from 'react';
 const IMAGE_SERVER = 'http://localhost:3002';
 const isDev = process.env.NODE_ENV === 'development';
 
+// Production exports omit optional photo slots with no file, as onError would
+// otherwise do only after a broken request. Development keeps its upload UI.
+const pageImages = new Set<string>(JSON.parse(process.env.PAGE_IMAGE_JPGS || '[]'));
+
 const fallbackImages: Record<string, string> = {
   '/homepage/feature1': '/images/pages/homepage/カウンセリングで医師と患者が話している場面.jpg',
   '/homepage/feature2': '/images/pages/kidsortho/親子が歯科医師と相談している場面.jpg',
@@ -146,6 +150,8 @@ export function PageImage({ path, imageId = 'hero', alt, className = '', priorit
       </div>
     );
   }
+
+  if (!isDev && !fallbackSrc && !pageImages.has(src.normalize('NFC'))) return null;
 
   // 画像が存在する場合
   if ((!hasError || fallbackSrc) && !uploaded) {

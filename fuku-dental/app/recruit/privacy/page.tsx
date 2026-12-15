@@ -1,5 +1,6 @@
 "use client";
 
+import { clinic, tel, address } from '@/data/clinic';
 import React from 'react';
 import { Header } from '../../../components/Header';
 import { Footer } from '../../../components/Footer';
@@ -76,9 +77,9 @@ export default function RecruitPrivacyPage() {
             </h2>
             <div className="bg-[#FAFAFA] p-6 rounded-lg border border-[#0a8a85]/20">
               <div className="space-y-2 text-gray-700">
-                <p className="font-semibold text-[#0a8a85]">Fデンタルオフィス 豊洲プライムスクエア院</p>
-                <p>住所: 〒135-0061 東京都江東区豊洲5-6-36 豊洲プライムスクエア1階</p>
-                <p>電話: <a href="tel:03-6204-2876" className="text-[#0a8a85] underline">03-6204-2876</a></p>
+                <p className="font-semibold text-[#0a8a85]">{clinic.name}</p>
+                <p>住所: 〒{clinic.postalCode} {address} {clinic.building}</p>
+                <p>電話: <a href={tel} className="text-[#0a8a85] underline">{clinic.phone}</a></p>
                 <p>メール: <a href="mailto:recruit@fshika.com" className="text-[#0a8a85] underline">recruit@fshika.com</a></p>
               </div>
             </div>

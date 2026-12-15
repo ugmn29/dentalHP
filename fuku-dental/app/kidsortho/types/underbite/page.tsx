@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { RelatedKidsArticles } from '@/components/kids-articles/RelatedKidsArticles';
 import { Metadata } from 'next';
 import { ArrowRight, ChevronRight, Home, Calendar, Phone } from 'lucide-react';
@@ -69,6 +70,7 @@ export default function UnderbiteDetailPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/kidsortho/types/underbite" />
 
         {/* Main Content */}
         <div className="container mx-auto px-4 py-2 pb-16">

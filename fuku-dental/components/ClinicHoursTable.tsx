@@ -1,4 +1,5 @@
 "use client";
+import { hours, sessionText, closedDay, hoursText } from '@/data/clinic';
 
 const ACCENT_DARK = '#0a8a85';
 const SURFACE = '#FFFFFF';
@@ -18,6 +19,7 @@ export const ClinicHoursTable = ({ className = '' }: ClinicHoursTableProps) => {
     >
       <h3 className="font-serif text-xl mb-6 text-center" style={{ color: TEXT }}>診療時間</h3>
       <table className="w-full table-fixed border-collapse text-center text-sm">
+        <caption className="sr-only">{hoursText}</caption>
         <thead>
           <tr style={{ borderBottom: `1px solid ${LINE}` }}>
             <th className="w-[28%] px-1 py-3 text-[10px] font-normal sm:text-xs" style={{ color: TEXT_MUTED }}>診療時間</th>
@@ -31,31 +33,19 @@ export const ClinicHoursTable = ({ className = '' }: ClinicHoursTableProps) => {
           </tr>
         </thead>
         <tbody className="text-sm sm:text-base">
-          <tr style={{ borderBottom: `1px solid ${LINE}` }}>
-            <td className="whitespace-nowrap px-1 py-4 text-[10px] sm:text-xs" style={{ color: TEXT_MUTED }}>10:00–13:00</td>
-            <td>●</td>
-            <td style={{ opacity: 0.2 }}>−</td>
-            <td>●</td>
-            <td>●</td>
-            <td>●</td>
-            <td className="text-xs sm:text-sm" style={{ color: ACCENT_DARK }}>★</td>
-            <td className="text-xs sm:text-sm" style={{ color: ACCENT_DARK }}>★</td>
-          </tr>
-          <tr>
-            <td className="whitespace-nowrap px-1 py-4 text-[10px] sm:text-xs" style={{ color: TEXT_MUTED }}>14:00–19:00</td>
-            <td>●</td>
-            <td style={{ opacity: 0.2 }}>−</td>
-            <td>●</td>
-            <td>●</td>
-            <td>●</td>
-            <td className="text-xs sm:text-sm" style={{ color: ACCENT_DARK }}>★</td>
-            <td className="text-xs sm:text-sm" style={{ color: ACCENT_DARK }}>★</td>
-          </tr>
+          {hours[0].sessions.map(([start, end], index) => (
+            <tr key={start} style={index === 0 ? { borderBottom: '1px solid ' + LINE } : undefined}>
+              <td className="whitespace-nowrap px-1 py-4 text-[10px] sm:text-xs" style={{ color: TEXT_MUTED }}>{start}–{end}</td>
+              <td>●</td><td style={{ opacity: 0.4 }}>−</td><td>●</td><td>●</td><td>●</td>
+              <td className="text-xs sm:text-sm" style={{ color: ACCENT_DARK }}>★</td>
+              <td className="text-xs sm:text-sm" style={{ color: ACCENT_DARK }}>★</td>
+            </tr>
+          ))}
         </tbody>
       </table>
       <div className="mt-5 space-y-1 text-center text-xs" style={{ color: TEXT_MUTED }}>
-        <p>★ 土日：9:00–12:00 / 13:00–17:00</p>
-        <p style={{ color: ACCENT_DARK, fontWeight: 600 }}>休診日：火曜日</p>
+        <p>★ 土日：{sessionText(hours[1])}</p>
+        <p style={{ color: ACCENT_DARK, fontWeight: 600 }}>休診日：{closedDay}</p>
       </div>
     </div>
   );

@@ -1,4 +1,8 @@
-import { ORTHODONTIC_FEES } from './orthodontics-fees';
+import { ORTHODONTIC_FEES, kidsFees } from './orthodontics-fees';
+
+export const warrantyTerms = '保証の対象・適用条件は、治療開始前に書面で個別にご案内します。';
+export const implantWarranty = { name: '10年保証', price: '¥33,000', note: warrantyTerms };
+export const warrantyText = 'インプラントの10年保証は33,000円（税込）です。' + warrantyTerms;
 
 export type PriceItem = {
   name: string;
@@ -59,8 +63,8 @@ export const priceCategories: PriceCategory[] = [
       { name: '検査', price: '¥0' },
       { name: '相談', price: '¥0' },
       { name: '調整料', price: '¥0' },
-      { name: 'プレオルソ+付加装置', price: '¥132,000' },
-      { name: '拡大床', price: '¥495,000' },
+      { name: 'プレオルソ+付加装置', price: '¥' + kidsFees.preortho.toLocaleString('ja-JP') },
+      { name: '拡大床', price: '¥' + kidsFees.expander.toLocaleString('ja-JP') },
       { name: 'マウスピース矯正（混合歯列期）', price: '¥660,000' },
       { name: 'ワイヤー矯正（混合歯列期）', price: '¥660,000' },
       { name: 'ワイヤー矯正（永久歯列）', price: ORTHODONTIC_FEES.permanentWire, note: '歯の生え方や治療範囲によって異なります。' },
@@ -86,7 +90,7 @@ export const priceCategories: PriceCategory[] = [
     items: [
       { name: '簡単', price: '¥495,000' },
       { name: '難症例', price: '¥595,000' },
-      { name: '10年保証', price: '¥33,000' },
+      implantWarranty,
     ],
   },
   {

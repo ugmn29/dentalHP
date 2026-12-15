@@ -1,5 +1,7 @@
 "use client";
 
+import { clinic } from '@/data/clinic';
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import { Header } from './Header';
 import { Footer } from './Footer';
@@ -58,9 +60,8 @@ interface TreatmentLayoutProps {
 }
 
 const CATEGORY_LABELS: Record<string, { name: string; path: string }> = {
-    general: { name: '一般歯科', path: '/general' },
     periodontal: { name: '歯周病治療', path: '/periodontal' },
-    surgery: { name: '口腔外科', path: '/surgery' },
+    surgery: { name: '口腔外科', path: '/concerns/oral-surgery' },
     _implant: { name: 'インプラント', path: '/_implant' },
 };
 
@@ -81,7 +82,7 @@ export const TreatmentLayout: React.FC<TreatmentLayoutProps> = ({
     children,
     pagePath
 }) => {
-    const BASE_URL = 'https://fshika.com';
+    const BASE_URL = clinic.url;
 
     const breadcrumbItems: { name: string; item: string }[] = [
         { name: 'ホーム', item: BASE_URL },
@@ -215,6 +216,8 @@ export const TreatmentLayout: React.FC<TreatmentLayoutProps> = ({
                         <WaveBottom color="fill-[#FDFBF7]" />
                     </section>
                 )}
+
+                {pagePath && <TreatmentAnswer path={pagePath} heading={showImplantHero ? undefined : title} />}
 
                 {/* Lead Section */}
                 <section className="py-16 md:py-24">

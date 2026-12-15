@@ -1,5 +1,6 @@
 "use client";
 
+import { clinic, tel } from '@/data/clinic';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Phone, Calendar, Menu, X, ChevronRight, ChevronUp, ChevronDown } from 'lucide-react';
@@ -182,9 +183,9 @@ export const Header = () => {
                         >
                             <Calendar size={22} /> ネット予約をする
                         </a>
-                        <button className="w-full bg-white border-2 border-[#395b45] text-[#395b45] py-4 rounded-full font-bold shadow-sm flex justify-center items-center gap-2 text-lg">
-                            <Phone size={22} /> 03-6204-2876
-                        </button>
+                        <a href={tel} className="w-full bg-white border-2 border-[#395b45] text-[#395b45] py-4 rounded-full font-bold shadow-sm flex justify-center items-center gap-2 text-lg">
+                            <Phone size={22} /> {clinic.phone}
+                        </a>
                     </div>
                 </div>
             )}

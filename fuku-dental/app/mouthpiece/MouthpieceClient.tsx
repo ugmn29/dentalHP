@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { AuthorBio } from '@/components/AuthorBio';
@@ -24,6 +25,7 @@ export default function MouthpiecePage() {
                     title="マウスピース矯正"
                     alt="目立ちにくく、見た目と噛み合わせを整える マウスピース矯正"
                 />
+                <TreatmentAnswer path="/mouthpiece" />
 
                 {/* Concept Message Section */}
                 <section className="pt-6 md:pt-2 pb-2 md:pb-2 bg-[#FDFBF7] relative overflow-hidden">

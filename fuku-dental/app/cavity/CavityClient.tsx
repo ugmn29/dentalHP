@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { AuthorBio } from '@/components/AuthorBio';
@@ -24,6 +25,7 @@ export default function CavityPage() {
                     title="むしば治療"
                     alt="痛みに配慮して、できるだけ削らない むしば治療"
                 />
+                <TreatmentAnswer path="/cavity" />
 
                 {/* Concept Message Section */}
                 <section className="pt-6 md:pt-2 pb-2 md:pb-2 bg-[#FDFBF7] relative overflow-hidden">

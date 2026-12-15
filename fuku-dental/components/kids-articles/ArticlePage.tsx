@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { createElement, type ReactNode, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ChevronRight, List, ArrowUpRight } from 'lucide-react';
@@ -136,13 +137,14 @@ export function ArticlePage({ article }: { article: Article }) {
           <h1>{titleParts[0]}{titleParts[1] && <span>{titleParts.slice(1).join(' ')}</span>}</h1>
           <div className={styles.goldRule} />
           <p className={styles.heroSummary}>{meta.summary}</p>
-          <p className={styles.clinic}>編集・発信：{siteName}　｜　更新日：<time dateTime="2026-12-03">2026年12月3日</time></p>
+          <p className={styles.clinic}>編集・発信：{siteName}　｜　更新日：<time dateTime="2026-12-15">2026年12月15日</time></p>
         </div>
       </div>
 
       <div className={styles.contentGrid}>
         <article className={styles.article} id="article-body" aria-label={article.title}>
           <div className={styles.intro}><Content nodes={article.intro} references={references} /></div>
+          <TreatmentAnswer path={articleInfo[article.slug].path} article />
           <details className={styles.mobileContents}>
             <summary><List size={17} aria-hidden="true" />この記事の目次<span aria-hidden="true">＋</span></summary>
             <Contents article={article} />

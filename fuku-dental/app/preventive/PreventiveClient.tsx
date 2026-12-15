@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
 import { AuthorBio } from '../../components/AuthorBio';
@@ -29,6 +30,7 @@ export default function GeneralPreventivePage() {
                     title="予防歯科"
                     alt="治す前に、守る。予防歯科"
                 />
+                <TreatmentAnswer path="/preventive" />
 
                 {/* Concept Message */}
                 <section className="pt-6 md:pt-2 pb-2 md:pb-2 bg-[#FDFBF7] relative overflow-hidden">

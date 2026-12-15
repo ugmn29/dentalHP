@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -54,6 +55,7 @@ export default function TMJPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/concerns/tmj" />
 
         {/* Quick Navigation */}
         <section id="quick-nav" className="py-2 bg-gradient-to-b from-gray-50 to-white">

@@ -1,3 +1,5 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
+import { warrantyText } from '@/data/price-list';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -83,6 +85,7 @@ export default function ImplantSafetyPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/implant/safety" />
 
         {/* Main Content */}
         <section className="pt-8 pb-2 bg-[#FDFBF7]">
@@ -101,7 +104,7 @@ export default function ImplantSafetyPage() {
                   また、<span className="text-[#395b45] font-bold">徹底した滅菌・感染対策</span>と<span className="text-[#395b45] font-bold">静脈内鎮静法による痛み・不安の軽減</span>により、患者様が安心して治療を受けられる環境を整えています。
                 </p>
                 <p>
-                  万が一のトラブルにも<span className="font-bold">10年保証と24時間緊急対応体制</span>で対応し、長期的に安心してインプラントをお使いいただけます。
+                  当院には24時間緊急対応体制があります。{warrantyText}
                 </p>
               </div>
             </div>

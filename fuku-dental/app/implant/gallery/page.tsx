@@ -5,6 +5,7 @@ import fs from 'fs';
 import path from 'path';
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: 'インプラント症例ギャラリー｜Fデンタルオフィス 豊洲プライムスクエア院',
   description: '豊洲のFデンタルオフィス 豊洲プライムスクエア院のインプラント治療症例ギャラリー。実際の治療結果をご覧いただけます。豊富な症例実績で安心のインプラント治療を提供しています。',
   keywords: 'インプラント 症例,インプラント ギャラリー,インプラント ビフォーアフター,豊洲 インプラント 実績',

@@ -1,3 +1,4 @@
+import { clinic } from '@/data/clinic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
@@ -39,7 +40,7 @@ export default function DoctorIntroduction({
           </div>
           <figcaption className={styles.identity}>
             <p className={styles.role}>院長・歯科医師</p>
-            <p className={styles.name}>福永 真大</p>
+            <p className={styles.name}>{clinic.director}</p>
             <p className={styles.nameEnglish}>Masahiro Fukunaga</p>
           </figcaption>
         </figure>

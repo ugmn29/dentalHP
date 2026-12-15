@@ -1,3 +1,5 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
+import { warrantyText } from '@/data/price-list';
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -11,7 +13,6 @@ import { implantRelatedPages } from '@/data/related-pages';
 import {
   CreditCard,
   Calculator,
-  ShieldCheck,
   FileText,
   Banknote,
   CheckCircle2,
@@ -24,16 +25,14 @@ import {
 export const metadata: Metadata = {
   title: 'インプラントの費用・料金｜明確な料金体系で安心｜Fデンタルオフィス 豊洲プライムスクエア院',
   description:
-    'インプラント治療の費用・料金一覧ページです。簡単なケースは¥495,000、難症例は¥595,000。医療費控除の対象。クレジットカード・デンタルローン対応。',
+    'インプラント治療の費用・料金一覧ページです。簡単なケースは¥495,000、難症例は¥595,000。医療費控除の対象。10年保証の条件は書面で個別にご案内します。',
   keywords: [
     'インプラント 費用',
     'インプラント 料金',
     'インプラント 値段',
     'インプラント 価格',
     'インプラント 医療費控除',
-    'インプラント デンタルローン',
     'インプラント 保証',
-    'インプラント 分割払い',
   ],
   alternates: {
     canonical: 'https://fshika.com/implant/cost',
@@ -79,11 +78,6 @@ const paymentMethods = [
     title: 'クレジットカード',
     description: '各種クレジットカードに対応しております。VISA・Mastercard・JCB・AMEX など。',
   },
-  {
-    icon: Calculator,
-    title: 'デンタルローン',
-    description: '月々¥10,000〜の分割払いが可能です。最大84回までの分割に対応しております。',
-  },
 ];
 
 export default function ImplantCostPage() {
@@ -127,6 +121,7 @@ export default function ImplantCostPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/implant/cost" />
 
         {/* Main Content */}
         <section className="pt-8 pb-2 bg-[#FDFBF7]">
@@ -143,10 +138,9 @@ export default function ImplantCostPage() {
                 </p>
                 <p>
                   自費診療のため保険は適用されませんが、<span className="text-[#395b45] font-bold">医療費控除の対象</span>となり、確定申告で税金の一部が還付されます。
-                  また、月々1万円からのデンタルローンもご利用いただけます。
                 </p>
                 <p>
-                  当院では<span className="font-bold">カウンセリング無料・10年保証制度</span>を設けており、明確な料金体系で安心して治療を始めていただけます。
+                  {warrantyText}
                 </p>
               </div>
             </div>
@@ -262,7 +256,7 @@ export default function ImplantCostPage() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-2 gap-6">
               {paymentMethods.map((method, i) => {
                 const Icon = method.icon;
                 return (
@@ -282,63 +276,6 @@ export default function ImplantCostPage() {
                   </div>
                 );
               })}
-            </div>
-
-            {/* デンタルローンの例 */}
-            <div className="mt-8 bg-white rounded-2xl border border-[#C5A572]/30 p-6 md:p-8">
-              <h3 className="text-lg font-bold text-[#2d4835] mb-4 flex items-center gap-2">
-                <Calculator className="w-5 h-5 text-[#C5A572]" />
-                デンタルローン 分割払いの例
-              </h3>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-gray-200">
-                      <th className="px-4 py-3 text-left text-[#5A4D41] font-semibold">
-                        治療費総額
-                      </th>
-                      <th className="px-4 py-3 text-center text-[#5A4D41] font-semibold">
-                        分割回数
-                      </th>
-                      <th className="px-4 py-3 text-right text-[#5A4D41] font-semibold">
-                        月々のお支払い目安
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr className="border-b border-gray-100">
-                      <td className="px-4 py-3 text-[#5A4D41]">¥495,000</td>
-                      <td className="px-4 py-3 text-center text-[#5A4D41]">
-                        36回
-                      </td>
-                      <td className="px-4 py-3 text-right font-bold text-[#2d4835]">
-                        月々 約¥10,000〜
-                      </td>
-                    </tr>
-                    <tr className="border-b border-gray-100">
-                      <td className="px-4 py-3 text-[#5A4D41]">¥595,000</td>
-                      <td className="px-4 py-3 text-center text-[#5A4D41]">
-                        48回
-                      </td>
-                      <td className="px-4 py-3 text-right font-bold text-[#2d4835]">
-                        月々 約¥10,000〜
-                      </td>
-                    </tr>
-                    <tr>
-                      <td className="px-4 py-3 text-[#5A4D41]">¥990,000</td>
-                      <td className="px-4 py-3 text-center text-[#5A4D41]">
-                        84回
-                      </td>
-                      <td className="px-4 py-3 text-right font-bold text-[#2d4835]">
-                        月々 約¥10,000〜
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-xs text-gray-400 mt-3">
-                ※ 金利・手数料は分割回数により異なります。詳しくはスタッフまでお問い合わせください。
-              </p>
             </div>
           </div>
         </div>
@@ -465,84 +402,10 @@ export default function ImplantCostPage() {
                 保証制度
               </h2>
               <p className="text-gray-500 text-sm">
-                当院のインプラント治療には、安心の保証制度をご用意しています
+                {warrantyText}
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
-              {/* インプラント体 保証 */}
-              <div className="bg-white rounded-2xl border border-gray-100 p-6 md:p-8 text-center hover:shadow-md transition-shadow">
-                <div className="w-16 h-16 rounded-full bg-[#395b45]/10 flex items-center justify-center mx-auto mb-4">
-                  <ShieldCheck className="w-8 h-8 text-[#395b45]" />
-                </div>
-                <h3 className="text-lg font-bold text-[#2d4835] mb-2">
-                  インプラント体
-                </h3>
-                <p className="text-4xl font-bold text-[#395b45] mb-2">
-                  10<span className="text-lg">年保証</span>
-                </p>
-                <p className="text-sm text-[#5A4D41]">
-                  顎骨に埋入するインプラント体（人工歯根）に対して、10年間の保証をお付けしています。
-                </p>
-              </div>
-
-              {/* 上部構造 保証 */}
-              <div className="bg-white rounded-2xl border border-gray-100 p-6 md:p-8 text-center hover:shadow-md transition-shadow">
-                <div className="w-16 h-16 rounded-full bg-[#C5A572]/10 flex items-center justify-center mx-auto mb-4">
-                  <ShieldCheck className="w-8 h-8 text-[#C5A572]" />
-                </div>
-                <h3 className="text-lg font-bold text-[#2d4835] mb-2">
-                  上部構造（人工歯）
-                </h3>
-                <p className="text-4xl font-bold text-[#C5A572] mb-2">
-                  5<span className="text-lg">年保証</span>
-                </p>
-                <p className="text-sm text-[#5A4D41]">
-                  セラミック製の上部構造（人工歯）に対して、5年間の保証をお付けしています。
-                </p>
-              </div>
-            </div>
-
-            {/* 保証条件 */}
-            <div className="bg-white rounded-2xl border border-[#395b45]/20 p-6 md:p-8">
-              <h3 className="text-lg font-bold text-[#2d4835] mb-4 flex items-center gap-2">
-                <Info className="w-5 h-5 text-[#395b45]" />
-                保証の適用条件
-              </h3>
-              <ul className="space-y-3">
-                <li className="flex items-start gap-3 text-sm text-[#5A4D41]">
-                  <CheckCircle2 className="w-5 h-5 text-[#395b45] flex-shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-[#2d4835]">
-                      定期メンテナンスの受診
-                    </strong>
-                    ：当院が指定する間隔（3〜6ヶ月ごと）での定期メンテナンスを受診していること。
-                  </span>
-                </li>
-                <li className="flex items-start gap-3 text-sm text-[#5A4D41]">
-                  <CheckCircle2 className="w-5 h-5 text-[#395b45] flex-shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-[#2d4835]">
-                      適切なセルフケア
-                    </strong>
-                    ：歯科医師・歯科衛生士の指導に基づいた、日常的なブラッシング等のセルフケアを行っていること。
-                  </span>
-                </li>
-                <li className="flex items-start gap-3 text-sm text-[#5A4D41]">
-                  <CheckCircle2 className="w-5 h-5 text-[#395b45] flex-shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-[#2d4835]">
-                      通常使用の範囲内
-                    </strong>
-                    ：事故や外傷、故意による破損は保証対象外となります。
-                  </span>
-                </li>
-              </ul>
-              <p className="text-xs text-gray-400 mt-4">
-                ※
-                保証内容の詳細は、治療開始前に書面にてご説明いたします。ご不明な点はお気軽にスタッフまでお尋ねください。
-              </p>
-            </div>
           </div>
         </div>
 

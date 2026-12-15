@@ -1,3 +1,4 @@
+import { tel } from '@/data/clinic';
 import type { ReactNode } from 'react';
 import { ArrowRight, CalendarDays, Phone, ShieldCheck } from 'lucide-react';
 import { WEB_RESERVATION_URL } from '@/lib/reservation';
@@ -85,7 +86,7 @@ export function ReservationCta({
                 <span className="whitespace-nowrap">ネット予約をする</span>
                 <ArrowRight size={16} />
               </CtaButton>
-              <CtaButton href="tel:03-6204-2876" variant="secondary">
+              <CtaButton href={tel} variant="secondary">
                 <Phone size={19} />
                 <span className="whitespace-nowrap">電話で相談</span>
               </CtaButton>

@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Metadata } from 'next';
 import { ArrowRight, ChevronRight, Home, Calendar, Phone } from 'lucide-react';
 import { Header } from '@/components/Header';
@@ -67,6 +68,7 @@ export default function CrowdingDetailPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/kidsortho/types/crowding" />
 
         {/* Main Content */}
         <div className="container mx-auto px-4 py-2 pb-16">

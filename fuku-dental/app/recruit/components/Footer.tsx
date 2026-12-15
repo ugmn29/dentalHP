@@ -1,3 +1,4 @@
+import { clinic } from '@/data/clinic';
 export default function RecruitFooter() {
   return (
     <footer className="site-footer">
@@ -6,7 +7,7 @@ export default function RecruitFooter() {
           <div className="footer-brand-mark">☺︎</div>
           <div className="footer-brand-text">
             <div className="footer-brand-sub">Recruit</div>
-            <div className="footer-brand-name">Fデンタルオフィス 豊洲プライムスクエア院</div>
+            <div className="footer-brand-name">{clinic.name}</div>
           </div>
         </div>
         <div className="footer-cols">
@@ -27,8 +28,8 @@ export default function RecruitFooter() {
           <div className="footer-col">
             <div className="footer-col-head">お問い合わせ</div>
             <div>recruit@fshika.com</div>
-            <div>03-6204-2876</div>
-            <div className="muted">平日 10:00-18:30 / 土日 9:00-16:00</div>
+            <div>{clinic.phone}</div>
+            <div className="muted">採用窓口：平日 10:00-18:30 / 土日 9:00-16:00</div>
           </div>
         </div>
       </div>

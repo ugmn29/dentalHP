@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowUpRight, Check, ChevronRight, Plus } from 'lucide-react';
@@ -138,6 +139,7 @@ export default function NonExtractionContent({ preview = false }: { preview?: bo
         </div>
         <div className={styles.heroBottom}><span>NON-EXTRACTION ORTHODONTICS</span><span>F DENTAL OFFICE / TOYOSU</span></div>
       </section>
+      <TreatmentAnswer path="/orthodontics/non-extraction" />
 
       <nav className={styles.sectionNav} aria-label="このページの内容">
         {navigation.map(([number, label, href]) => <a key={href} href={href}><span>{number}</span>{label}<ArrowDown size={12} aria-hidden="true" /></a>)}

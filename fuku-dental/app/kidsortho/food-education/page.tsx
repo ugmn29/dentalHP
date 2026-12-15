@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronRight, BookOpen, AlertCircle, CheckCircle2, Clock, Utensils, Apple, TrendingUp, Home, ArrowRight } from 'lucide-react'
@@ -64,6 +65,7 @@ export default function FoodEducationPage() {
           <p className="text-[#8D8070] mt-3 font-sans">豊洲の矯正歯科が詳しく解説します</p>
         </div>
       </section>
+      <TreatmentAnswer path="/kidsortho/food-education" />
 
       {/* Conclusion Section */}
       <section className="py-8 bg-white">
@@ -145,7 +147,7 @@ export default function FoodEducationPage() {
           {/* Method Image */}
           <div className="mb-12">
             <KidsOrthoImage
-              name="/images/kidsortho/training/food-education-method"
+              name="food-education-method"
               alt="食育の実践方法 - 硬い食べ物を前歯で噛みちぎる練習"
               category="training"
             />
@@ -292,7 +294,7 @@ export default function FoodEducationPage() {
           {/* Effect Image */}
           <div className="mb-12">
             <KidsOrthoImage
-              name="/images/kidsortho/training/food-education-effect"
+              name="food-education-effect"
               alt="食育の効果 - 顎の発達と歯並びの改善"
               category="training"
             />

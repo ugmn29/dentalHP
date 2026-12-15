@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -96,6 +97,7 @@ export default function CeramicCostPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/ceramic/cost" />
 
         <section className="pt-8 pb-2 bg-[#FDFBF7]">
           <div className="container mx-auto px-4 max-w-5xl">

@@ -1,5 +1,6 @@
 'use client'
 
+import { clinic, tel, address, hoursText } from '@/data/clinic';
 import { useEffect } from 'react'
 import Link from 'next/link'
 import { WEB_RESERVATION_URL } from '@/lib/reservation'
@@ -87,10 +88,10 @@ export default function Error({
             </a>
             <span className="hidden sm:inline text-gray-300">|</span>
             <a
-              href="tel:03-6204-2876"
+              href={tel}
               className="text-[#395b45] hover:underline font-medium"
             >
-              お電話: 03-6204-2876
+              お電話: {clinic.phone}
             </a>
           </div>
         </div>
@@ -101,10 +102,10 @@ export default function Error({
             Fデンタルオフィス 豊洲プライムスクエア院
           </p>
           <p className="text-xs text-gray-600">
-            〒135-0061 東京都江東区豊洲5-6-36 豊洲プライムスクエア1階
+            〒{clinic.postalCode} {address} {clinic.building}
           </p>
           <p className="text-xs text-gray-500 mt-2">
-            平日 10:00-18:30 / 土日 9:00-16:00（火曜・祝日休診）
+            診療時間　{hoursText}
           </p>
         </div>
       </div>

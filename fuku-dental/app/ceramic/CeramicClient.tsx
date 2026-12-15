@@ -1,5 +1,7 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
+import { tel } from '@/data/clinic';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
 import { AuthorBio } from '../../components/AuthorBio';
@@ -64,7 +66,7 @@ export default function CeramicPage() {
                                     <ChevronRight size={20} className="transition-transform group-hover:translate-x-1" />
                                 </a>
                                 <a
-                                    href="tel:03-6204-2876"
+                                    href={tel}
                                     className="inline-flex min-h-14 w-full max-w-[320px] items-center justify-center gap-2 rounded-full border border-[#C5A572]/40 bg-white/80 px-6 py-4 text-[#5A4D41] shadow-sm backdrop-blur transition-colors hover:bg-white sm:w-auto"
                                 >
                                     <Phone size={20} className="flex-shrink-0 text-[#C5A572]" />
@@ -74,6 +76,7 @@ export default function CeramicPage() {
                         </div>
                     </div>
                 </section>
+                <TreatmentAnswer path="/ceramic" />
 
                 {/* Concept Message Section */}
                 <section className="bg-[#FDFBF7] px-4 py-10 md:py-14">

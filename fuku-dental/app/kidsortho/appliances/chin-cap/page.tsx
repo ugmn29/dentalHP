@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -46,6 +47,7 @@ export default function ChinCapPage() {
                     ]}
                     point="下顎の前方への成長を抑え、上下の顎のバランスを整える目的で使用します。"
                 />
+                <TreatmentAnswer path="/kidsortho/appliances/chin-cap" />
 
                 {/* Main Content */}
                 <div className="container mx-auto px-4 py-2 pb-16">

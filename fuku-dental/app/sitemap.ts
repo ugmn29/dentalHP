@@ -1,10 +1,11 @@
+import { clinic } from '@/data/clinic';
 import { MetadataRoute } from 'next';
 import { getArticles } from '@/lib/microcms';
 
 export const dynamic = 'force-static';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://fshika.com';
+  const baseUrl = clinic.url;
 
   const pages = [
     // トップページ
@@ -28,7 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: '/orthodontics', priority: 0.9, changeFrequency: 'weekly' as const },
     { url: '/orthodontics/types', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/orthodontics/duration', priority: 0.8, changeFrequency: 'monthly' as const },
-    { url: '/orthodontics/cost', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/orthodontics/adult', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/orthodontics/non-extraction', priority: 0.8, changeFrequency: 'monthly' as const },
     { url: '/orthodontics/teens', priority: 0.8, changeFrequency: 'monthly' as const },
@@ -104,7 +104,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // インプラント追加ページ
     { url: '/implant/about', priority: 0.7, changeFrequency: 'monthly' as const },
     { url: '/implant/bone-augmentation', priority: 0.7, changeFrequency: 'monthly' as const },
-    { url: '/implant/gallery', priority: 0.7, changeFrequency: 'weekly' as const },
     { url: '/implant/immediate-placement', priority: 0.7, changeFrequency: 'monthly' as const },
     { url: '/implant/iv-sedation', priority: 0.7, changeFrequency: 'monthly' as const },
     { url: '/implant/maintenance', priority: 0.7, changeFrequency: 'monthly' as const },
@@ -171,5 +170,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...articlePages];
+  return [...new Map([...staticPages, ...articlePages].map(entry => [entry.url, entry])).values()];
 }

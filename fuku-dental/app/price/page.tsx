@@ -1,5 +1,6 @@
 "use client";
 
+import { applianceChange } from '@/data/orthodontics-fees';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Header } from '../../components/Header';
@@ -186,7 +187,7 @@ export default function PricePage() {
                                     </div>
                                     {cat.id === 'kids-ortho' && (
                                         <div className="mt-4 rounded-2xl border border-[#0abab5]/20 bg-[#0abab5]/10 p-4 text-sm leading-relaxed text-[#6B6B68]">
-                                            これらの費用はいずれかの装置・治療で使用します。例えば、プレオルソから拡大床へ移行する場合、拡大床治療は差額で対応可能です。
+                                            {applianceChange}
                                         </div>
                                     )}
                                     {categoryLinks[cat.id] && (

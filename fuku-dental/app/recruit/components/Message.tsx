@@ -1,3 +1,4 @@
+import { clinic } from '@/data/clinic';
 export default function Message() {
   return (
     <section id="message" className="section message" data-screen-label="Message">
@@ -11,7 +12,7 @@ export default function Message() {
             decoding="async"
           />
           <div className="message-caption">
-            <div className="message-caption-name">院長 福永 真大</div>
+            <div className="message-caption-name">院長 {clinic.director}</div>
             <div className="message-caption-en">Masahiro Fukunaga, DDS</div>
           </div>
         </div>
@@ -37,7 +38,7 @@ export default function Message() {
               <div className="sign-line"/>
               <div className="sign-text">
                 <div className="sign-role">院長 / Director</div>
-                <div className="sign-name">福永 真大</div>
+                <div className="sign-name">{clinic.director}</div>
               </div>
             </div>
           </div>

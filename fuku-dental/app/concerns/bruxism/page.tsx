@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -40,6 +41,7 @@ export default function BruxismPage() {
 
           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
         </section>
+        <TreatmentAnswer path="/concerns/bruxism" />
 
         {/* Quick Navigation */}
         <section className="py-2 bg-gray-50">

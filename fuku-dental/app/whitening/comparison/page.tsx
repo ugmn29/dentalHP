@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -67,6 +68,7 @@ export default function WhiteningComparisonPage() {
           </div>
         </div>
       </section>
+      <TreatmentAnswer path="/whitening/comparison" />
 
       {/* --- パンくずリスト --- */}
       <section className="bg-white border-b">

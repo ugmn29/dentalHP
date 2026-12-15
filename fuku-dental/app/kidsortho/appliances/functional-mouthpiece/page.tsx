@@ -1,3 +1,5 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
+import { applianceChange } from '@/data/orthodontics-fees';
 import { RelatedKidsArticles } from '@/components/kids-articles/RelatedKidsArticles';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -75,6 +77,7 @@ export default function FunctionalMouthpiecePage() {
               ))}
             </div>
           </header>
+          <TreatmentAnswer path="/kidsortho/appliances/functional-mouthpiece" />
           <nav aria-label="このページの内容" className="mb-12 flex flex-wrap gap-x-6 gap-y-3 rounded-2xl bg-[#F1ECE3] p-5 text-sm">
             <a href="#comparison" className={linkStyle}>3つの比較</a><a href="#choice" className={linkStyle}>選ぶときのポイント</a><a href="#clinic" className={linkStyle}>当院の使い方・費用</a><a href="#faq" className={linkStyle}>よくある質問</a>
           </nav>
@@ -138,7 +141,7 @@ export default function FunctionalMouthpiecePage() {
               <dl className="divide-y divide-[#E6D8C5] rounded-2xl border border-[#E6D8C5] bg-white px-5">
                 {clinicPrices.map((item) => <div key={item.name} className="flex flex-wrap justify-between gap-2 py-4"><dt>{item.name}</dt><dd className="font-bold">{item.price}</dd></div>)}
               </dl>
-              <p className="mt-4 text-sm leading-7">プレオルソから拡大床へ移行する場合は差額で対応します。EFラインを用いる場合や追加治療の費用は、診察後の治療計画に沿ってご説明します。<Link href="/price#kids-ortho" className={linkStyle}>詳しい料金表を見る</Link></p>
+              <p className="mt-4 text-sm leading-7">{applianceChange}EFラインを用いる場合や追加治療の費用は、診察後の治療計画に沿ってご説明します。<Link href="/price#kids-ortho" className={linkStyle}>詳しい料金表を見る</Link></p>
               <h3 className="mb-3 mt-7 text-xl font-bold">治療期間と主なリスク</h3>
               <p>こども矯正は原則として自由診療です。期間・通院回数は、歯の生え替わりや治療範囲によって異なるため、検査後に目安をご説明します。装着時間や成長の経過によって、期間延長や計画変更、追加装置・2期治療が必要になる場合があります。</p>
               <p className="mt-3">一時的な痛み・違和感、発音しにくさ、唾液の増加、粘膜への刺激、装置の紛失・破損などが起こることがあります。清掃が不十分な場合はむし歯や歯肉炎のリスクがあり、治療後に後戻りする可能性もあります。強い痛み、傷、息苦しさがある場合は使用を中止してご相談ください。</p>
@@ -158,7 +161,7 @@ export default function FunctionalMouthpiecePage() {
               </ul>
               <p className="mt-3">お口の機能を確認する視点は、院内資料「咬合育成療法・完全統合レポート v4」の咀嚼・嚥下に関する講義資料も参考にしています。使用感と硬さを重視する使い分けは院長の臨床上の実感、装着時間と取り扱い装置は当院の診療方針として記載しています。</p>
             </section>
-            <AuthorBio lastUpdated="2026年11月13日" ctaTitle="お子さまに合う方法を、一緒に確認しましょう" ctaBody="豊洲でこども矯正をご検討の方へ。歯並びとお口の使い方を確認し、装置の必要性・費用・通院の見通しをご説明します。" />
+            <AuthorBio ctaTitle="お子さまに合う方法を、一緒に確認しましょう" ctaBody="豊洲でこども矯正をご検討の方へ。歯並びとお口の使い方を確認し、装置の必要性・費用・通院の見通しをご説明します。" />
           </div>
         </div>
       </main>

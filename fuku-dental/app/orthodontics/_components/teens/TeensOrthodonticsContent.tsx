@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, ChevronRight, MoveUpRight } from 'lucide-react';
@@ -67,6 +68,7 @@ export default function TeensOrthodonticsContent({ preview = false }: { preview?
       </nav>
 
       <TeensHero />
+      <TreatmentAnswer path="/orthodontics/teens" />
 
       <nav className={styles.sectionNav} aria-label="このページの内容">
         {navigation.map(([number, label, href]) => <a key={href} href={href}><span>{number}</span>{label}<ArrowDown size={12} aria-hidden="true" /></a>)}

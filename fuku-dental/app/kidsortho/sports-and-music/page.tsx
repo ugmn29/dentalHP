@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronRight, BookOpen, AlertCircle, CheckCircle2, Trophy, Music, HeartPulse, Wind, Home, ArrowRight } from 'lucide-react'
@@ -64,6 +65,7 @@ export default function SportsAndMusicPage() {
           <p className="text-[#8D8070] mt-3 font-sans">豊洲の矯正歯科が詳しく解説します</p>
         </div>
       </section>
+      <TreatmentAnswer path="/kidsortho/sports-and-music" />
 
       {/* Conclusion Section */}
       <section className="py-2 bg-white">

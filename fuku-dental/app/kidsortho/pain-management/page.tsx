@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronRight, BookOpen, AlertCircle, CheckCircle2, Clock, Heart, ThermometerSnowflake, Pill, Home, ArrowRight, Calendar, Phone } from 'lucide-react'
@@ -69,6 +70,7 @@ export default function PainManagementPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/kidsortho/pain-management" />
 
         {/* Main Content */}
         <div className="container mx-auto px-4 py-2 pb-16">
@@ -190,7 +192,7 @@ export default function PainManagementPage() {
               <div className="w-16 h-0.5 bg-[#C5A572] mb-8"></div>
 
               <KidsOrthoImage
-                name="/images/kidsortho/info/pain-management-content"
+                name="pain-management-content"
                 alt="痛みの対処法の種類"
                 category="info"
               />
@@ -318,7 +320,7 @@ export default function PainManagementPage() {
 
               <div className="mt-8">
                 <KidsOrthoImage
-                  name="/images/kidsortho/info/pain-management-solution"
+                  name="pain-management-solution"
                   alt="痛み対処の具体的方法"
                   category="info"
                 />

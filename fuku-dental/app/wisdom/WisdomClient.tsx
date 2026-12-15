@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -39,6 +40,7 @@ const WisdomToothPage = () => {
           </div>
         </div>
       </section>
+      <TreatmentAnswer path="/wisdom" />
 
       {/* Anxiety Relief Section */}
       <section className="py-6 md:py-6 px-4">

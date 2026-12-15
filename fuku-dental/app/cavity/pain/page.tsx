@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -77,6 +78,7 @@ export default function PainPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/cavity/pain" />
 
         {/* 結論 Section */}
         <section className="py-2 bg-gradient-to-br from-[#C5A572]/5 to-white">

@@ -1,3 +1,4 @@
+import { clinic, tel, address } from '@/data/clinic';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { MapPin, Phone, Train } from 'lucide-react';
@@ -94,9 +95,9 @@ export default function AccessPage() {
                     <div>
                       <h2 className="font-serif text-xl text-[#2C2C2A]">所在地</h2>
                       <p className="mt-2 text-sm leading-[2] text-[#6B6B68]">
-                        〒135-0061 東京都江東区豊洲5-6-36
+                        〒{clinic.postalCode} {address}
                         <br />
-                        豊洲プライムスクエア1階
+                        {clinic.building}
                       </p>
                     </div>
                   </div>
@@ -115,8 +116,8 @@ export default function AccessPage() {
                     <Phone className="mt-1 h-5 w-5 flex-shrink-0 text-[#0a8a85]" />
                     <div>
                       <h2 className="font-serif text-xl text-[#2C2C2A]">電話番号</h2>
-                      <a href="tel:03-6204-2876" className="mt-2 inline-block text-sm font-bold text-[#0a8a85]">
-                        03-6204-2876
+                      <a href={tel} className="mt-2 inline-block text-sm font-bold text-[#0a8a85]">
+                        {clinic.phone}
                       </a>
                     </div>
                   </div>

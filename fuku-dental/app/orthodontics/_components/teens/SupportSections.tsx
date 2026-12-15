@@ -1,3 +1,4 @@
+import { clinic, tel } from '@/data/clinic';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { priceCategories } from '@/data/price-list';
@@ -60,8 +61,8 @@ export function SupportSections({ preview = false }: { preview?: boolean }) {
             <a className={styles.bookingButton} href={WEB_RESERVATION_URL} target="_blank" rel="noopener noreferrer" data-analytics-location={preview ? "teens_preview_consultation" : "teens_consultation"}>
               <span>矯正相談を予約する<span className={styles.visuallyHidden}>（新しいタブで開きます）</span></span><ArrowRight size={20} strokeWidth={1.5} aria-hidden="true" />
             </a>
-            <a className={styles.phoneLink} href="tel:03-6204-2876"><span>03-6204-2876</span></a>
-            <p className={styles.clinicNote}>Fデンタルオフィス 豊洲プライムスクエア院<br />豊洲駅 6a出口から徒歩2分</p>
+            <a className={styles.phoneLink} href={tel}><span>{clinic.phone}</span></a>
+            <p className={styles.clinicNote}>{clinic.name}<br />豊洲駅 6a出口から徒歩2分</p>
           </div>
         </div>
       </section>

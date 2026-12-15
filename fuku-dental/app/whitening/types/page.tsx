@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -65,6 +66,7 @@ export default function WhiteningTypesPage() {
           </div>
         </div>
       </section>
+      <TreatmentAnswer path="/whitening/types" />
 
       {/* Main Content */}
       <section className="pt-8 pb-2 bg-[#FDFBF7]">

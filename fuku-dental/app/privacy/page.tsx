@@ -1,5 +1,6 @@
 "use client";
 
+import { clinic, address, hoursText } from '@/data/clinic';
 import React from 'react';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
@@ -240,11 +241,11 @@ export default function PrivacyPolicyPage() {
                 個人情報の取り扱いに関するお問い合わせは、以下までご連絡ください。
               </p>
               <div className="space-y-2 text-gray-700">
-                <p className="font-semibold text-[#2d4835]">Fデンタルオフィス 豊洲プライムスクエア院</p>
-                <p>個人情報保護管理責任者: 院長 福永 真大</p>
-                <p>住所: 〒135-0061 東京都江東区豊洲5-6-36 豊洲プライムスクエア1階</p>
-                <p>電話: 03-6204-2876（代表）</p>
-                <p>受付時間: 平日 10:00-19:00 / 土日 9:00-17:00（火曜定休）</p>
+                <p className="font-semibold text-[#2d4835]">{clinic.name}</p>
+                <p>個人情報保護管理責任者: 院長 {clinic.director}</p>
+                <p>住所: 〒{clinic.postalCode} {address} {clinic.building}</p>
+                <p>電話: {clinic.phone}（代表）</p>
+                <p>診療時間: {hoursText}</p>
               </div>
             </div>
           </section>

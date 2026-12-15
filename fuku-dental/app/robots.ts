@@ -1,3 +1,4 @@
+import { clinic } from '@/data/clinic';
 import { MetadataRoute } from 'next';
 
 export const dynamic = 'force-static';
@@ -9,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: '/',
       disallow: ['/api/', '/admin/'],
     },
-    sitemap: 'https://fshika.com/sitemap.xml',
+    sitemap: clinic.url + '/sitemap.xml',
   };
 }

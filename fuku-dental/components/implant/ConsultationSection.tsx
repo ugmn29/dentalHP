@@ -1,5 +1,6 @@
 'use client';
 
+import { clinic, tel } from '@/data/clinic';
 import React from 'react';
 import Link from 'next/link';
 import { Phone, Calendar } from 'lucide-react';
@@ -50,7 +51,7 @@ export function ConsultationSection() {
             <div className="absolute left-[20px] right-[20px] top-[547.86px] space-y-[10px] flex flex-col items-center">
               {/* 電話ボタン */}
               <Link
-                href="tel:03-6204-2876"
+                href={tel}
                 className="w-[195px] h-[57.19px] flex flex-col items-center justify-center rounded-sm"
                 style={{
                   background: 'linear-gradient(to top, #8f7a26, #aa912d)',
@@ -62,7 +63,7 @@ export function ConsultationSection() {
                 <div className="flex items-center gap-2">
                   <Phone className="w-[16px] h-[16px] text-white" fill="white" />
                   <div className="text-white text-[21.5px] font-bold tracking-[1.28px] leading-[32.17px]" style={{ fontFamily: 'Times New Roman, serif' }}>
-                    03-6204-2876
+                    {clinic.phone}
                   </div>
                 </div>
               </Link>
@@ -114,11 +115,11 @@ export function ConsultationSection() {
             </p>
             <div className="flex gap-4 justify-center">
               <Link
-                href="tel:03-6204-2876"
+                href={tel}
                 className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-b from-[#aa912d] to-[#8f7a26] text-white rounded-lg font-bold text-lg hover:opacity-90 transition-opacity"
               >
                 <Phone className="w-5 h-5" />
-                03-6204-2876
+                {clinic.phone}
               </Link>
               <a
                 href={WEB_RESERVATION_URL}

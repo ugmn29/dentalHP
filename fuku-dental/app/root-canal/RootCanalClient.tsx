@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { AuthorBio } from '@/components/AuthorBio';
@@ -24,6 +25,7 @@ export default function RootCanalPage() {
                     title="精密根管治療"
                     alt="歯を残すための、精密治療 精密根管治療"
                 />
+                <TreatmentAnswer path="/root-canal" />
 
                 {/* Concept Message Section */}
                 <section className="pt-6 md:pt-2 pb-2 md:pb-2 bg-[#FDFBF7] relative overflow-hidden">

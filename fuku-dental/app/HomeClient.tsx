@@ -1,5 +1,6 @@
 "use client";
 
+import { careerItems, clinic, tel } from '@/data/clinic';
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Phone, Calendar, ChevronDown, ChevronRight, MapPin, UserRound, ReceiptText, Images } from 'lucide-react';
@@ -358,7 +359,7 @@ export default function Home() {
                   <a
                     className="inline-flex min-h-14 items-center justify-center gap-2 rounded-full border bg-white px-8 text-sm font-bold tracking-widest transition hover:-translate-y-0.5"
                     style={{ borderColor: TEXT, color: TEXT }}
-                    href="tel:03-6204-2876"
+                    href={tel}
                   >
                     <Phone size={18} />
                     <span className="whitespace-nowrap">電話で空き状況を確認</span>
@@ -667,7 +668,7 @@ export default function Home() {
                 </div>
                 <p className="text-center mt-4 text-sm" style={{ color: TEXT_MUTED }}>
                   <span className="block text-xs mb-1" style={{ color: TEXT_MUTED }}>院長</span>
-                  <span className="font-serif text-lg" style={{ color: TEXT }}>福永 真大</span>
+                  <span className="font-serif text-lg" style={{ color: TEXT }}>{clinic.director}</span>
                 </p>
               </div>
 
@@ -675,10 +676,10 @@ export default function Home() {
                 <div className="mb-7 pb-6" style={{ borderBottom: `1px solid ${LINE}` }}>
                   <p className="text-xs tracking-[0.22em] mb-2" style={{ color: TEXT_MUTED }}>DIRECTOR / DENTIST</p>
                   <h3 className="font-serif text-2xl md:text-3xl" style={{ color: TEXT }}>
-                    福永 真大
+                    {clinic.director}
                   </h3>
                   <p className="text-xs md:text-sm mt-2" style={{ color: TEXT_MUTED }}>
-                    Masahiro Fukunaga / 院長・歯科医師
+                    {clinic.directorEnglish} / 院長・歯科医師
                   </p>
                 </div>
 
@@ -686,14 +687,7 @@ export default function Home() {
                   <div className="rounded-2xl p-5 md:p-6" style={{ background: SURFACE, border: `1px solid ${LINE}` }}>
                     <p className="text-xs tracking-[0.22em] font-medium mb-4" style={{ color: ACCENT_DARK }}>CAREER</p>
                     <ul className="space-y-2.5 text-sm md:text-[15px] leading-[1.9]" style={{ color: TEXT_MUTED }}>
-                      {[
-                        '大阪大学歯学部 卒業',
-                        '医療法人同仁会ワタナベ歯科医院にて研修医指導医・診療主任を歴任',
-                        '駒沢公園通り西垣歯科・矯正歯科 副院長',
-                        '小児矯正部門の立ち上げ',
-                        'Fデンタルオフィス 豊洲プライムスクエア院 開業',
-                        '咬合育成研究会監修 生活習慣改善アプリの開発',
-                      ].map((item) => (
+                      {careerItems.map((item) => (
                         <li key={item} className="flex gap-2.5">
                           <span className="mt-[0.7em] h-1.5 w-1.5 rounded-full flex-shrink-0" style={{ background: ACCENT_DARK }} />
                           <span>{item}</span>

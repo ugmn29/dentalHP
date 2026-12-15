@@ -1,7 +1,8 @@
+import { clinic } from '@/data/clinic';
 import type { Metadata } from 'next';
 
-export const siteName = 'Fデンタルオフィス 豊洲プライムスクエア院';
-const origin = 'https://fshika.com';
+export const siteName = clinic.name;
+const origin = clinic.url;
 export const articleInfo: Record<string, { path: string; label: string; description: string; image: string }> = {
   efline: { path: '/kidsortho/appliances/efline', label: 'EFライン', description: '子供のEFライン矯正の特徴、始める時期、装着時間、お手入れ、費用の確認方法を解説。舌や唇の練習との関係や、追加治療が必要になる場合もご紹介します。', image: 'tongue-position.jpg' },
   preortho: { path: '/kidsortho/appliances/preortho', label: 'プレオルソ', description: 'プレオルソの舌を支えるスコップ状の構造と3タイプの違いを解説。当院の装着時間・費用、洗っても白い場合や破れた場合の対応、お手入れ方法をご紹介します。', image: 'preortho-shape.jpg' },
@@ -27,7 +28,7 @@ export function articleMetadata(slug: string, title: string): Metadata {
     title: `${title}｜${siteName}`, description: info.description,
     alternates: { canonical: url }, robots: { index: true, follow: true },
     openGraph: { title, description: info.description, url, siteName, type: 'article', locale: 'ja_JP',
-      modifiedTime: '2026-12-03T00:00:00+09:00', images: [{ url: `${origin}/images/kidsortho/articles/${info.image}`, alt: info.label }] },
+      modifiedTime: '2026-12-15T00:00:00+09:00', images: [{ url: `${origin}/images/kidsortho/articles/${info.image}`, alt: info.label }] },
     twitter: { card: 'summary_large_image', title, description: info.description, images: [`${origin}/images/kidsortho/articles/${info.image}`] },
   };
 }
@@ -38,7 +39,7 @@ export function articleSchema(slug: string, title: string) {
   const organization = { '@type': 'Organization', name: siteName, url: origin };
   return { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', '@id': `${url}#article`, headline: title, description: info.description,
-      mainEntityOfPage: url, inLanguage: 'ja-JP', dateModified: '2026-12-03T00:00:00+09:00',
+      mainEntityOfPage: url, inLanguage: 'ja-JP', dateModified: '2026-12-15T00:00:00+09:00',
       ...(['timing', 'mft-training'].includes(slug) ? {} : { datePublished: '2026-12-03T00:00:00+09:00' }),
       author: organization, publisher: organization, image: `${origin}/images/kidsortho/articles/${info.image}` },
     { '@type': 'BreadcrumbList', itemListElement: breadcrumbItems(slug).map((item, index) => ({
