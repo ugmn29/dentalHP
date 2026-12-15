@@ -9,9 +9,16 @@ const key = 'f_dental_attribution_v2';
 const day = 86400000;
 
 function browser({ href = 'https://fshika.com/', enabled = false, storage = new Map(), blocked = false,
-  state = { nextState: 'preserve' }, now = 100000000, historyBlocked = false } = {}) {
+  ready = true, state = { nextState: 'preserve' }, now = 100000000, historyBlocked = false } = {}) {
   let clock = now;
+  const posts = [];
+  const checks = [];
   const window = {
+    FormDataEvent: function () {},
+    fetch(url, opts) {
+      checks.push({url, opts});
+      return Promise.resolve({ok:true, json:async () => ({ready})});
+    },
     location: new URL(href),
     history: {
       state,
@@ -29,13 +36,34 @@ function browser({ href = 'https://fshika.com/', enabled = false, storage = new 
   };
   runInNewContext(code, {
     window,
-    document: { currentScript: { dataset: { clickIds: enabled ? 'enabled' : 'disabled' } } },
+    AbortSignal,
+    document: {
+      currentScript: { dataset: { clickIds: enabled ? 'check' : 'disabled' } },
+      body: { appendChild() {} },
+      createElement(type) {
+        assert.equal(type, 'form');
+        return {
+          remove() {},
+          addEventListener(name, fn) { assert.equal(name, 'formdata'); this.capture = fn; },
+          submit() {
+            const formData = new Map();
+            this.capture({formData});
+            posts.push({data: Object.fromEntries(formData), action: this.action, target: this.target, method: this.method});
+          },
+        };
+      },
+    },
     URL, Date: { now: () => clock },
   });
-  return { window, storage, api: window.hubdentAttribution,
+  return { window, storage, posts, checks, api: window.hubdentAttribution,
     advance(ms) { clock += ms; },
     navigate(url) { window.location = new URL(url, window.location.origin); window.history.state = null; window.hubdentAttribution.refresh(); },
   };
+}
+const settle = () => new Promise(resolve => setImmediate(resolve));
+async function posted(b, href = bookingUrl) {
+  await settle();
+  return b.api.submit(href, true) ? b.posts.at(-1).data : {};
 }
 const decorated = (b, href = bookingUrl) => new URL(b.api.decorate(href));
 
@@ -53,38 +81,44 @@ test('default mode forwards all five UTMs, drops IDs, preserves clinic and booki
   assert.equal(b.storage.get(key).includes('TestOnly'), false);
 });
 
-for (const click of ['gclid', 'wbraid', 'gbraid']) test(`enabled mode preserves case-sensitive ${click} across navigation`, () => {
+for (const click of ['gclid', 'wbraid', 'gbraid']) test(`enabled mode preserves case-sensitive ${click} across navigation`, async () => {
   const b = browser({ enabled: true, href: `https://fshika.com/?${click}=AbC_123-test&utm_source=google` });
-  assert.equal(decorated(b).searchParams.get(click), 'AbC_123-test');
+  assert.equal(decorated(b).searchParams.has(click), false);
+  assert.equal((await posted(b))[click], 'AbC_123-test');
   assert.equal(b.window.location.searchParams.has(click), false);
   b.navigate('/access');
-  assert.equal(decorated(b).searchParams.get(click), 'AbC_123-test');
+  assert.equal(decorated(b).searchParams.has(click), false);
+  assert.equal((await posted(b))[click], 'AbC_123-test');
 });
 
-test('reload of cleaned landing URL keeps the same ID and does not extend its expiry', () => {
+test('reload of cleaned landing URL keeps the same ID and does not extend its expiry', async () => {
   const first = browser({ enabled: true, href: 'https://fshika.com/?utm_source=google&gclid=TestOnly' });
+  await settle();
   const again = browser({ enabled: true, href: first.window.location.href, state: first.window.history.state,
     storage: first.storage, now: 100000000 + day - 1 });
-  assert.equal(decorated(again).searchParams.get('gclid'), 'TestOnly');
+  assert.equal((await posted(again)).gclid, 'TestOnly');
   again.advance(1);
+  assert.equal(again.api.submit(bookingUrl, false), false);
   assert.equal(decorated(again).searchParams.has('gclid'), false);
   assert.equal(again.storage.has(key), false);
 });
 
-test('new UTM-only arrival, including the same campaign, never reuses an older click ID', () => {
+test('new UTM-only arrival, including the same campaign, never reuses an older click ID', async () => {
   const first = browser({ enabled: true, href: 'https://fshika.com/?utm_source=google&gclid=FirstClick' });
+  await settle();
   const second = browser({ enabled: true, href: 'https://fshika.com/?utm_source=google', storage: first.storage });
   assert.equal(decorated(second).searchParams.has('gclid'), false);
+  assert.deepEqual(await posted(second), {});
   second.navigate('/?utm_source=meta&utm_medium=paid_social');
   assert.equal(decorated(second).searchParams.get('utm_source'), 'meta');
   assert.equal(decorated(second).searchParams.has('gclid'), false);
 });
 
-test('new click-only arrival does not inherit campaign values or other click IDs', () => {
+test('new click-only arrival does not inherit campaign values or other click IDs', async () => {
   const b = browser({ enabled: true, href: 'https://fshika.com/?utm_source=google&gclid=First' });
   b.navigate('/?wbraid=Second');
   const url = decorated(b);
-  assert.equal(url.searchParams.get('wbraid'), 'Second');
+  assert.deepEqual(await posted(b), {clinic_id:new URL(bookingUrl).searchParams.get('clinic_id'), wbraid:'Second'});
   assert.equal(url.searchParams.has('gclid'), false);
   assert.equal(url.searchParams.has('utm_source'), false);
 });
@@ -107,17 +141,18 @@ test('does not touch other clinics, origins, paths, credentials or ambiguous cli
   }
 });
 
-test('turning the feature off purges persisted click IDs but retains valid UTMs', () => {
+test('turning the feature off purges persisted click IDs but retains valid UTMs', async () => {
   const first = browser({ enabled: true, href: 'https://fshika.com/?utm_source=google&gclid=TestOnly' });
+  await settle();
   const off = browser({ storage: first.storage });
   assert.equal(decorated(off).searchParams.get('utm_source'), 'google');
   assert.equal(off.storage.get(key).includes('TestOnly'), false);
 });
 
-test('blocked storage still permits booking and same-document forwarding', () => {
+test('blocked storage still permits booking and same-document forwarding', async () => {
   const b = browser({ enabled: true, blocked: true, href: 'https://fshika.com/?gclid=TestOnly' });
   b.navigate('/access');
-  assert.equal(decorated(b).searchParams.get('gclid'), 'TestOnly');
+  assert.equal((await posted(b)).gclid, 'TestOnly');
   b.advance(day);
   assert.equal(decorated(b).searchParams.has('gclid'), false);
 });
@@ -140,10 +175,10 @@ test('analytics URLs redact all click IDs while preserving other query parameter
   assert.equal(b.api.analyticsUrl('tel:0362042876'), 'tel:0362042876');
 });
 
-test('history failure disables analytics initialization without preventing reservation navigation', () => {
+test('history failure disables analytics initialization without preventing reservation navigation', async () => {
   const b = browser({ enabled: true, historyBlocked: true, href: 'https://fshika.com/?gclid=TestOnly' });
   assert.equal(b.api.analyticsReady(), false);
-  assert.equal(decorated(b).searchParams.get('gclid'), 'TestOnly');
+  assert.equal((await posted(b)).gclid, 'TestOnly');
 });
 
 test('real GA initialization and contact/page events exclude click IDs', async () => {
@@ -170,4 +205,40 @@ test('real GA initialization and contact/page events exclude click IDs', async (
   assert.equal(events.includes('PrivateClick'), false);
   assert.equal(events.includes('web_reservation_click'), true);
   assert.equal(events.includes('utm_source=google'), true);
+});
+
+test('pending or denied readiness never persists or forwards a click, with UTMs intact', async () => {
+  const b = browser({enabled:true, ready:false, href:'https://fshika.com/?gclid=TestOnly&utm_source=google'});
+  assert.equal(b.storage.get(key).includes('TestOnly'), false);
+  assert.equal(b.api.submit(bookingUrl, false), false);
+  assert.deepEqual(await posted(b), {});
+  assert.equal(b.storage.get(key).includes('TestOnly'), false);
+  assert.equal(decorated(b).searchParams.get('utm_source'), 'google');
+  assert.equal(b.checks.length, 1);
+  assert.equal(b.checks[0].opts.credentials, 'omit');
+  assert.equal(b.checks[0].opts.referrerPolicy, 'no-referrer');
+  assert.equal(JSON.stringify(b.checks).includes('TestOnly'), false);
+});
+
+test('only the exact clinic can receive a POST, never previews, unrelated links or custom booking options', async () => {
+  const preview = browser({enabled:true, href:'https://example.org/?gclid=TestOnly'});
+  assert.deepEqual(await posted(preview), {});
+  assert.equal(preview.checks.length, 0);
+  const b = browser({enabled:true, href:'https://fshika.com/?gclid=TestOnly'});
+  for (const link of [bookingUrl + '&token=reserved', bookingUrl.replace('hubdent.net','example.org'),
+      bookingUrl.replace('441da3dc','00112233'), bookingUrl + '&clinic_id=other']) {
+    assert.deepEqual(await posted(b, link), {});
+  }
+  assert.equal(b.api.submit(bookingUrl, false), true);
+  assert.equal(b.posts[0].action, 'https://hubdent.net/api/tracking/booking-entry');
+  assert.equal(b.posts[0].method, 'post');
+  assert.equal(b.posts[0].target, '_self');
+  assert.equal(b.posts.length, 1);
+});
+
+test('a stale positive reply cannot authorize the next UTM-only arrival', async () => {
+  const b = browser({enabled:true, href:'https://fshika.com/?gclid=First'});
+  b.navigate('/?utm_source=meta');
+  assert.deepEqual(await posted(b), {});
+  assert.equal(b.storage.get(key).includes('First'), false);
 });

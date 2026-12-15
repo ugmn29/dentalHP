@@ -1,6 +1,6 @@
 // The first-party runtime executes before hydration/analytics and owns capture,
 // expiry and URL cleanup. React only decorates the links it renders.
-export const CLICK_IDS_ENABLED = process.env.NEXT_PUBLIC_HUBDENT_CLICK_IDS_ENABLED === 'true';
+export const CHECK_CLICK_IDS = process.env.NEXT_PUBLIC_HUBDENT_CLICK_IDS_ENABLED !== 'false';
 
 declare global {
   interface Window {
@@ -10,7 +10,7 @@ declare global {
       isBookingUrl: (href: string) => boolean;
       analyticsUrl: (href: string) => string;
       analyticsReady: () => boolean;
-      clickIdsEnabled: boolean;
+      submit: (href: string, newTab: boolean) => boolean;
     };
   }
 }

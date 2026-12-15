@@ -81,6 +81,12 @@ function ContactClickTracker() {
         anchor.relList.add('noreferrer', 'noopener');
       }
 
+      if (isWebReservation && !event.defaultPrevented && event.cancelable &&
+          !event.shiftKey && !event.altKey && !anchor.hasAttribute('download')) {
+        const newTab = anchor.target === '_blank' || event.ctrlKey || event.metaKey || event.button === 1;
+        if (window.hubdentAttribution?.submit(resolvedHref, newTab)) event.preventDefault();
+      }
+
       trackContactClick({
         method: isWebReservation ? 'web_reservation' : 'phone',
         linkUrl: resolvedHref,

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { CLICK_IDS_ENABLED } from "@/lib/reservation-attribution";
+import { CHECK_CLICK_IDS } from "@/lib/reservation-attribution";
 import "@fontsource-variable/geist/wght.css";
 import "@fontsource-variable/geist-mono/wght.css";
 import "@fontsource-variable/noto-serif-jp/wght.css";
@@ -250,7 +250,7 @@ export default function RootLayout({
           id="reservation-attribution"
           src="/reservation-attribution.js"
           strategy="beforeInteractive"
-          data-click-ids={CLICK_IDS_ENABLED ? 'enabled' : 'disabled'}
+          data-click-ids={CHECK_CLICK_IDS ? 'check' : 'disabled'}
         />
         <AnalyticsScripts />
         <AnalyticsTracker />

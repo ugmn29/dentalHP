@@ -2,7 +2,10 @@
 (function () {
   'use strict';
   var script = document.currentScript;
-  var allowClicks = !!script && script.dataset.clickIds === 'enabled';
+  var allowClicks = !!script && script.dataset.clickIds === 'check' &&
+    window.location.origin === 'https://fshika.com';
+  var endpoint = 'https://hubdent.net/api/tracking/booking-entry';
+  var approved = null;
   var storageKey = 'f_dental_attribution_v2';
   var ttl = 24 * 60 * 60 * 1000;
   var clinic = '441da3dc-7bda-4bef-95d5-58d00638a0bf';
@@ -34,9 +37,44 @@
       Date.now() - value.capturedAt < ttl;
   }
 
+  function hasId(values) {
+    return clickKeys.some(function (key) { return !!values[key]; });
+  }
+
+  function withoutIds(values) {
+    var clean = {};
+    utmKeys.forEach(function (key) { if (values[key]) clean[key] = values[key]; });
+    return clean;
+  }
+
+  // The ID is never written to the DOM or kept in storage pending a decision.
+  // The endpoint only returns a boolean. Do not send the referrer or credentials.
+  function checkReady() {
+    var current = record;
+    approved = null;
+    persist();
+    if (!hasId(current.values)) return;
+    function decide(ok) {
+      if (record !== current) return;
+      if (ok && isFresh(current)) approved = current;
+      else current.values = withoutIds(current.values);
+      persist();
+    }
+    try {
+      window.fetch(endpoint + '?mode=f-dental-capability', {
+        credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+        redirect: 'error', signal: AbortSignal.timeout(2500)
+      }).then(function (response) {
+        return response.ok ? response.json() : null;
+      }).then(function (data) { decide(!!data && data.ready === true); })
+        .catch(function () { decide(false); });
+    } catch { decide(false); }
+  }
+
   function persist() {
     try {
-      if (Object.keys(record.values).length) window.sessionStorage.setItem(storageKey, JSON.stringify(record));
+      var safe = approved === record ? record.values : withoutIds(record.values);
+      if (Object.keys(safe).length) window.sessionStorage.setItem(storageKey, JSON.stringify({ values: safe, capturedAt: record.capturedAt }));
       else window.sessionStorage.removeItem(storageKey);
     } catch { /* Booking still works when storage is blocked. */ }
   }
@@ -47,8 +85,6 @@
     if (isFresh(stored)) record = { values: sanitize(stored.values), capturedAt: stored.capturedAt };
     // The old format has no timestamp. Do not revive attribution of unknown age.
   } catch { /* Keep this page's attribution in memory. */ }
-  persist();
-
   function analyticsUrl(href) {
     try {
       var url = new URL(href, window.location.origin);
@@ -82,7 +118,9 @@
     if (explicitArrival && !sameArrival) {
       // Replace the whole arrival. Never combine an old click ID with a new campaign.
       record = { values: sanitize(incoming), capturedAt: Date.now() };
-      persist();
+      checkReady();
+    } else if (!lastHref) {
+      checkReady();
     }
     var clean = analyticsUrl(url.href);
     if (clean !== url.href || explicitArrival) {
@@ -111,9 +149,43 @@
     var url = new URL(href);
     allKeys.forEach(function (key) {
       url.searchParams.delete(key);
-      if (record.values[key]) url.searchParams.set(key, record.values[key]);
+      if (utmKeys.includes(key) && record.values[key]) url.searchParams.set(key, record.values[key]);
     });
     return url.toString();
+  }
+
+  // Leave the real href intact (including modifier keys and the browser menu).
+  // Use a native form to preserve navigation semantics without exposing an ID
+  // in element attributes, outbound-click tracking or either redirect URL.
+  function submit(href, newTab) {
+    if (!isBookingUrl(href)) return false;
+    refresh();
+    if (approved !== record || !hasId(record.values) || !isFresh(record)) return false;
+    var url = new URL(href);
+    if (url.hash || Array.from(url.searchParams.keys()).some(function (key) {
+      return key !== 'clinic_id' && !utmKeys.includes(key);
+    })) return false;
+    var form;
+    try {
+      if (typeof window.FormDataEvent !== 'function') return false;
+      form = document.createElement('form');
+      form.hidden = true;
+      form.method = 'post';
+      form.action = endpoint;
+      form.target = newTab ? '_blank' : '_self';
+      form.rel = 'noopener';
+      var values = record.values;
+      form.addEventListener('formdata', function (event) {
+        event.formData.set('clinic_id', clinic);
+        allKeys.forEach(function (key) {
+          if (values[key]) event.formData.set(key, values[key]);
+        });
+      }, { once: true });
+      document.body.appendChild(form);
+      form.submit();
+      return true;
+    } catch { return false; }
+    finally { if (form) form.remove(); }
   }
 
   refresh();
@@ -123,6 +195,6 @@
     isBookingUrl: isBookingUrl,
     analyticsUrl: analyticsUrl,
     analyticsReady: function () { return analyticsUrl(window.location.href) === window.location.href; },
-    clickIdsEnabled: allowClicks
+    submit: submit
   };
 })();

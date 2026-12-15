@@ -1,7 +1,6 @@
 'use client';
 
 import Script from 'next/script';
-import { CLICK_IDS_ENABLED } from '@/lib/reservation-attribution';
 
 const GA_MEASUREMENT_ID = 'G-Z0SLHGM3JF';
 const CLARITY_PROJECT_ID = 'va333eq6a7';
@@ -36,8 +35,7 @@ export function AnalyticsScripts() {
           }
         `}
       </Script>
-      {/* Clarity captures clicked URLs; strict text masking does not redact them. */}
-      {!CLICK_IDS_ENABLED && <Script id="microsoft-clarity" strategy="afterInteractive">
+      <Script id="microsoft-clarity" strategy="afterInteractive">
         {`
           if (window.hubdentAttribution?.analyticsReady() && !['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)) {
             (function(c,l,a,r,i,t,y){
@@ -51,7 +49,7 @@ export function AnalyticsScripts() {
             })(window, document, "clarity", "script", "${CLARITY_PROJECT_ID}");
           }
         `}
-      </Script>}
+      </Script>
     </>
   );
 }
