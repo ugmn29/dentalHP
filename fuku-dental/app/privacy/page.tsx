@@ -151,7 +151,10 @@ export default function PrivacyPolicyPage() {
               7. Cookieの使用について
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              当院のウェブサイトでは、Google Analytics 4およびMicrosoft Clarityによるアクセス解析について、解析用Cookieを保存しない設定を使用します。Googleマップなどの外部サービスでは、提供者がCookie等を使用することがあります。
+              当院のウェブサイトとHubDentの当院WEB予約画面では、日本からのアクセスに限り、Google Analytics 4の解析用Cookieを使用します。保存期間はブラウザのセッション終了までです。ブラウザの設定でCookieを拒否したり、保存したCookieを削除したりできます。
+            </p>
+            <p className="text-gray-700 leading-relaxed mt-4">
+              Microsoft Clarityは解析用Cookieを保存しない設定で使用します。Googleマップなどの外部サービスでは、提供者がCookie等を使用することがあります。
             </p>
             <p className="text-gray-700 leading-relaxed mt-4">
               流入元・媒体・キャンペーンなどを示すUTMパラメータを、開いているタブの一時保存領域（sessionStorage）に保存し、WEB予約システムのHubDentへ引き継ぐことがあります。第10項のGoogle広告連携が有効な場合は、広告のクリックを識別するIDも同様に取り扱います。引き継ぎに使用するのは取得から24時間以内の情報です。
@@ -164,7 +167,7 @@ export default function PrivacyPolicyPage() {
               8. アクセス解析ツールについて
             </h2>
             <p className="text-gray-700 leading-relaxed mb-4">
-              当院のウェブサイトでは、Google Analytics 4およびMicrosoft ClarityをCookieを保存しない設定で使用します。閲覧したページ、参照元、端末・ブラウザ情報、クリックやスクロールなどの操作情報が各提供者へ送信されることがあります。氏名、電話番号、予約内容などを当院から解析イベントとして送信しません。
+              Google Analytics 4でページの閲覧数、WEB予約ボタンが押された回数、予約が成立した件数を集計します。当院のウェブサイトではMicrosoft Clarityも使用します。閲覧したページ、参照元、端末・ブラウザ情報、クリックやスクロールなどの操作情報が各提供者へ送信されることがあります。解析イベントに氏名、電話番号、メールアドレス、予約番号、来院予定日時、症状、診療内容は含めません。
             </p>
             <p className="text-gray-700 leading-relaxed mb-4">
               Clarityのセッション再現では入力欄の内容がマスクされます。当院は管理画面でも厳格なマスキングを使用し、サイト改善に必要な集計と操作傾向の確認に限定します。

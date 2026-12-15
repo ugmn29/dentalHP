@@ -183,7 +183,7 @@ test('history failure disables analytics initialization without preventing reser
 
 test('real GA initialization and contact/page events exclude click IDs', async () => {
   const ts = await import('typescript');
-  const b = browser({ enabled: true, href: 'https://fshika.com/?utm_source=google&gclid=PrivateClick_A' });
+  const b = browser({ enabled: true, href: 'https://fshika.com/?utm_source=google&gclid=PrivateClick_A&utm_term=PrivateClick_D&email=PrivateClick_E' });
   const document = {
     referrer: 'https://fshika.com/access?wbraid=PrivateClick_B',
     createElement: () => ({}),
@@ -191,19 +191,43 @@ test('real GA initialization and contact/page events exclude click IDs', async (
   };
   const source = readFileSync(new URL('../components/AnalyticsScripts.tsx', import.meta.url), 'utf8');
   const gaScript = source.split('<Script id="ga4-config"')[1].split('{`')[1].split('`}')[0]
-    .replaceAll('${GA_MEASUREMENT_ID}', 'G-LOCALTEST');
-  runInNewContext(gaScript, { window: b.window, document });
+    .replaceAll('${GA_MEASUREMENT_ID}', 'G-Z0SLHGM3JF');
+  runInNewContext(gaScript, { window: b.window, document, URL });
   assert.equal(typeof b.window.gtag, 'function');
   const exports = {};
   const analytics = readFileSync(new URL('../lib/analytics.ts', import.meta.url), 'utf8');
   const js = ts.default.transpileModule(analytics, { compilerOptions: { module: ts.default.ModuleKind.CommonJS } }).outputText;
   runInNewContext(js, { exports, require: () => ({ analyticsUrl: b.api.analyticsUrl }), window: b.window, document, URL });
-  exports.trackContactClick({ method: 'web_reservation', linkUrl: decorated(b).href,
+  exports.trackContactClick({ method: 'web_reservation',
     ctaText: 'ネット予約', ctaLocation: 'hero' });
   exports.trackPageView('/access?gbraid=PrivateClick_C&utm_source=google');
   const events = JSON.stringify(b.window.dataLayer);
   assert.equal(events.includes('PrivateClick'), false);
-  assert.equal(events.includes('web_reservation_click'), true);
+  const sent = b.window.dataLayer.filter(item => item[0] === 'event');
+  assert.deepEqual(Array.from(sent, item => item[1]), ['page_view', 'web_reservation_click', 'page_view']);
+  for (const item of sent) assert.equal(item[2].send_to, 'G-Z0SLHGM3JF');
+  assert.equal(sent[1][2].link_url, 'https://hubdent.net/web-booking');
+  assert.equal(events.includes('clinic_id'), false);
+  assert.equal(b.window.dataLayer[0][2].analytics_storage, 'granted');
+  assert.deepEqual(Array.from(b.window.dataLayer[0][2].region), ['JP']);
+  assert.equal(b.window.dataLayer[1][2].analytics_storage, 'denied');
+  for (const call of b.window.dataLayer.slice(0, 2)) {
+    for (const k of ['ad_storage', 'ad_personalization', 'ad_user_data']) assert.equal(call[2][k], 'denied');
+  }
+  const config = b.window.dataLayer.find(item => item[0] === 'config')[2];
+  assert.equal(config.cookie_expires, 0);
+  assert.equal(config.cookie_domain, 'none');
+  assert.equal(config.send_page_view, false);
+  assert.equal(config.page_referrer, 'https://fshika.com/');
+  for (const flag of ['previous', 'gpc', 'blocked', 'preview', 'admin']) {
+    const other = browser({blocked: flag === 'blocked', href: flag === 'preview' ? 'https://preview.pages.dev/' :
+      flag === 'admin' ? 'https://fshika.com/admin' : 'https://fshika.com/'});
+    if (flag === 'previous') other.window.localStorage = {getItem: () => JSON.stringify({version: 1, analytics: false})};
+    if (flag === 'gpc') other.window.navigator = {globalPrivacyControl: true};
+    runInNewContext(gaScript, {window: other.window, document, URL});
+    if (['preview','admin'].includes(flag)) assert.equal(other.window.gtag, undefined);
+    else assert.equal(JSON.stringify(other.window.dataLayer).includes('granted'), false);
+  }
   assert.equal(events.includes('utm_source=google'), true);
 });
 
