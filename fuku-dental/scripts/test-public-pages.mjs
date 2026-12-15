@@ -56,6 +56,9 @@ for (const path of publicPages) {
     assert(page.citation.length && page.citation.every(url => html.includes('href="' + url + '"')), path);
     assert(publicPages.has(guide.related) && guide.related !== path, path);
   }
+  if (['/cavity/cost', '/cavity/treatment-methods', '/price'].includes(path)) {
+    for (const amount of ['¥77,000', '¥132,000', '¥143,000', '¥220,000']) assert(main.includes(amount), path + ' ' + amount);
+  }
   if (path === '/kidsortho') {
     assert(main.includes('このトレーニングを行わないと必ず後戻りしてしまいます'));
     assert(main.includes('治療途中での追加費用は一切なし'));

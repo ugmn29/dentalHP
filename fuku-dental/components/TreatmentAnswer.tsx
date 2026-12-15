@@ -36,6 +36,9 @@ export function TreatmentAnswer({ path, heading, article }: Props) {
         {heading && <h1 className="mb-6 font-serif text-2xl font-bold md:text-3xl">{heading}</h1>}
         <h2 className="border-l-[3px] border-[#C5A572] pl-4 font-serif text-lg font-bold leading-relaxed md:text-xl">{question}</h2>
         <p className="mt-3 text-[15px] leading-8 md:text-base md:leading-8">{answer}</p>
+        {guide.treatmentNote && (
+          <p className="mt-3 border-l-2 border-[#ded8cb] pl-4 text-sm leading-7">{guide.treatmentNote}</p>
+        )}
         <TreatmentChoices path={path} />
         <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3 text-sm leading-6">
           <Link href={related} prefetch={false} className={linkStyle}>{treatmentGuides[related].title}を見る</Link>

@@ -16,6 +16,13 @@ export type PriceCategory = {
   items: PriceItem[];
 };
 
+export const restorationFees = {
+  emaxInlay: '¥77,000',
+  goldInlay: '¥132,000',
+  zirconiaCrown: '¥143,000',
+  goldMolarCrown: '¥220,000',
+} as const;
+
 export const priceCategories: PriceCategory[] = [
   {
     id: 'lab-work',
@@ -29,7 +36,7 @@ export const priceCategories: PriceCategory[] = [
     title: '前歯補綴',
     items: [
       { name: 'ジルコニアセラミック', price: '¥176,000' },
-      { name: 'ジルコニア', price: '¥143,000' },
+      { name: 'ジルコニア', price: restorationFees.zirconiaCrown },
     ],
   },
   {
@@ -37,16 +44,16 @@ export const priceCategories: PriceCategory[] = [
     title: '大臼歯補綴',
     items: [
       { name: 'ハイブリッド', price: '¥143,000' },
-      { name: 'ジルコニア', price: '¥143,000' },
-      { name: 'ゴールド', price: '¥220,000' },
+      { name: 'ジルコニア', price: restorationFees.zirconiaCrown },
+      { name: 'ゴールド', price: restorationFees.goldMolarCrown },
     ],
   },
   {
     id: 'inlay-onlay',
     title: 'インレー・アンレー',
     items: [
-      { name: 'e-max', price: '¥77,000' },
-      { name: 'ゴールド', price: '¥132,000' },
+      { name: 'e-max', price: restorationFees.emaxInlay },
+      { name: 'ゴールド', price: restorationFees.goldInlay },
     ],
   },
   {

@@ -35,6 +35,7 @@ type Guide = {
   title: string;
   question: string;
   answer: string;
+  treatmentNote?: string;
   sources: (keyof typeof references)[];
   related: string;
 };
@@ -67,7 +68,8 @@ export const treatmentGuides: Readonly<Record<string, Guide>> = {
     title: 'インプラントの費用と保証',
     question: '見積もりはどこまで含めて比べますか？',
     answer: '人工歯根だけでなく、土台と被せ物まで含めた金額をご確認ください。骨を増やす処置や静脈内鎮静法が必要な場合は、その費用と保証の条件も分けてお伝えします。',
-    sources: ['implant'],
+    treatmentNote: '自由診療です。相談から人工歯の装着までの目安は約4〜8か月、通院は約8〜12回です。骨造成が必要な場合は期間が延びることがあります。術後の腫れや痛み、感染、神経の損傷などのリスクがあります。',
+    sources: ['implant', 'complications'],
     related: '/implant/bone-augmentation',
   },
   '/implant/safety': {
@@ -270,6 +272,7 @@ export const treatmentGuides: Readonly<Record<string, Guide>> = {
     title: '小児矯正の費用と装置変更',
     question: 'トータルフィー制度には何が含まれますか？',
     answer: '当院では治療前に総額をご提示し、同じ治療計画での調整料を含めています。成長に伴い装置を変更する場合は、下の料金表と差額の計算例をご覧ください。',
+    treatmentNote: '自由診療です。当院の掲載症例では約1〜3年、月1回の通院が目安です。装置の違和感、むし歯や歯肉炎、歯根吸収、後戻りなどのリスクがあります。生え替わりの状況で期間は変わります。',
     sources: ['ortho'],
     related: '/kidsortho/appliances',
   },
@@ -508,6 +511,7 @@ export const treatmentGuides: Readonly<Record<string, Guide>> = {
     title: 'ホワイトニングの料金',
     question: '料金を比べるときに確認したいことは？',
     answer: '医院での施術回数、ご自宅で使う薬剤やトレーの有無をそろえて比較しましょう。すでにある被せ物の色を合わせる場合は、ホワイトニングとは別の治療になります。',
+    treatmentNote: '自由診療です。オフィスは1〜3回、ホームは1〜2回、併用は2〜4回の通院が目安です。ホームはご自宅で2〜4週間ほど続けます。歯がしみたり、歯ぐきに刺激を感じたりすることがあります。',
     sources: ['white'],
     related: '/whitening/duration',
   },
@@ -550,6 +554,7 @@ export const treatmentGuides: Readonly<Record<string, Guide>> = {
     title: '詰め物と被せ物の料金',
     question: '同じ白い歯でも料金が違うのはなぜですか？',
     answer: '歯の一部を補うインレーと全体を覆うクラウンでは、治療範囲と使う材料が違います。根の治療や土台、仮歯が必要かも含めて、1本あたりの金額をご確認ください。',
+    treatmentNote: '自由診療です。型取りから装着までは通常1〜2週間程度です。土台や根の治療が必要な場合は通院回数が増えます。歯を削るほか、治療後にしみたり、材料が欠けたりすることがあります。',
     sources: ['crown'],
     related: '/ceramic/types',
   },
@@ -585,6 +590,7 @@ export const treatmentGuides: Readonly<Record<string, Guide>> = {
     title: 'むし歯の費用の目安',
     question: '治療費が変わる境目はどこですか？',
     answer: '小さな範囲を詰める場合と、神経の治療をして被せ物を作る場合では、必要な処置と回数が異なります。治療する歯の本数、材料、保険の適用範囲をそろえて比較してください。',
+    treatmentNote: '自由診療の費用は材料と部位により異なります。e-maxやジルコニア、ゴールドは当院の料金表に合わせて掲載しています。料金表にない材料や処置については、適用と費用を診察時にご確認ください。',
     sources: ['caries'],
     related: '/ceramic/cost',
   },

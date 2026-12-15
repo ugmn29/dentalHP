@@ -1,3 +1,4 @@
+import { restorationFees } from '@/data/price-list';
 import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Metadata } from 'next';
 import Link from 'next/link';
@@ -272,18 +273,18 @@ export default function TreatmentMethodsPage() {
                           <h5 className="font-bold text-[#5A4D41] mb-3">自費診療の材質</h5>
                           <div className="space-y-3">
                             <div>
-                              <p className="font-bold text-sm text-[#5A4D41] mb-1">セラミックインレー</p>
+                              <p className="font-bold text-sm text-[#5A4D41] mb-1">セラミックインレー（e-max）</p>
                               <p className="text-sm text-[#5A4D41]">
                                 天然歯に近い色と透明感。変色せず、金属アレルギーの心配なし。
                               </p>
-                              <p className="text-xs text-[#8D8070] mt-1">費用目安：約30,000〜50,000円</p>
+                              <p className="text-xs text-[#8D8070] mt-1">費用目安：{restorationFees.emaxInlay}（税込）</p>
                             </div>
                             <div>
                               <p className="font-bold text-sm text-[#5A4D41] mb-1">ゴールドインレー</p>
                               <p className="text-sm text-[#5A4D41]">
                                 適合精度が高く、二次虫歯になりにくい。咬み心地が良い。
                               </p>
-                              <p className="text-xs text-[#8D8070] mt-1">費用目安：132,000円（税込）</p>
+                              <p className="text-xs text-[#8D8070] mt-1">費用目安：{restorationFees.goldInlay}（税込）</p>
                             </div>
                           </div>
                         </div>
@@ -384,7 +385,7 @@ export default function TreatmentMethodsPage() {
                               <p className="text-sm text-[#5A4D41]">
                                 セラミックの中で最も強度が高い。奥歯に最適。
                               </p>
-                              <p className="text-xs text-[#8D8070] mt-1">費用目安：約100,000〜180,000円</p>
+                              <p className="text-xs text-[#8D8070] mt-1">費用目安：{restorationFees.zirconiaCrown}（税込）</p>
                             </div>
                             <div>
                               <p className="font-bold text-sm text-[#5A4D41] mb-1">メタルボンドクラウン</p>
@@ -394,11 +395,11 @@ export default function TreatmentMethodsPage() {
                               <p className="text-xs text-[#8D8070] mt-1">費用目安：約80,000〜120,000円</p>
                             </div>
                             <div>
-                              <p className="font-bold text-sm text-[#5A4D41] mb-1">ゴールドクラウン</p>
+                              <p className="font-bold text-sm text-[#5A4D41] mb-1">ゴールドクラウン（大臼歯）</p>
                               <p className="text-sm text-[#5A4D41]">
                                 適合精度が最も高く、二次虫歯になりにくい。咬み心地が最良。
                               </p>
-                              <p className="text-xs text-[#8D8070] mt-1">費用目安：約60,000〜100,000円</p>
+                              <p className="text-xs text-[#8D8070] mt-1">費用目安：{restorationFees.goldMolarCrown}（税込）</p>
                             </div>
                           </div>
                         </div>
