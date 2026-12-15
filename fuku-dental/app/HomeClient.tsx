@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Phone, Calendar, ChevronDown, ChevronRight, MapPin, UserRound, ReceiptText, Images } from 'lucide-react';
 import { Header } from '../components/Header';
+import { OrthodonticsGuide } from '../components/OrthodonticsGuide';
 import { Footer } from '../components/Footer';
 import { ClinicHoursTable } from '@/components/ClinicHoursTable';
 import { PageImage } from '@/components/PageImage';
@@ -406,6 +407,8 @@ export default function Home() {
             </nav>
           </div>
         </section>
+
+        <OrthodonticsGuide />
 
         {/* ============ Section 2.5: Narrative Bridge（理念→根本治療への接続） ============ */}
         {false && (
