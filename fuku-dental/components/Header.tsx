@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Phone, Calendar, Menu, X, ChevronRight, ChevronUp, ChevronDown } from 'lucide-react';
 import { WEB_RESERVATION_URL } from '@/lib/reservation';
+import { OrthodonticsLinks } from './OrthodonticsGuide';
 
 const primaryNavLinks = [
     { name: "診療メニュー", href: "/#treatment-menu" },
@@ -101,6 +102,8 @@ export const Header = () => {
             {isMenuOpen && (
                 <div className="hamburger-mincho-menu bg-white/95 backdrop-blur-md px-4 py-6 space-y-4 shadow-xl fixed top-0 left-0 md:left-auto right-0 w-full md:max-w-md h-screen z-50 animate-fade-in-down overflow-y-auto pt-20" style={menuFontStyle}>
                     <Link href="/" className="flex items-center justify-between py-3 border-b border-dashed border-gray-200 font-bold text-[#5A4D41]">ホーム <ChevronRight size={16} className="text-gray-300" /></Link>
+
+                    <OrthodonticsLinks compact onSelect={() => setIsMenuOpen(false)} />
 
                     <div className="py-2">
                         <p className="text-xs font-bold text-gray-400 mb-2">専門サイト</p>
