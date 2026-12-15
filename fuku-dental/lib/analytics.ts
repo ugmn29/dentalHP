@@ -1,3 +1,5 @@
+import { analyticsUrl } from './reservation-attribution';
+
 type AnalyticsValue = string | number | boolean | null | undefined;
 
 type AnalyticsParams = Record<string, AnalyticsValue>;
@@ -22,7 +24,11 @@ export function trackEvent(eventName: string, params: AnalyticsParams = {}) {
     return;
   }
 
-  analyticsWindow.gtag?.('event', eventName, params);
+  analyticsWindow.gtag?.('event', eventName, {
+    ...params,
+    page_location: analyticsUrl(window.location.href),
+    page_referrer: document.referrer ? analyticsUrl(document.referrer) : '',
+  });
   analyticsWindow.clarity?.('event', eventName);
 }
 
@@ -33,9 +39,13 @@ export function trackPageView(path: string) {
     return;
   }
 
+  const cleanUrl = analyticsUrl(path);
+  if (!cleanUrl) return;
+  const cleanPath = new URL(cleanUrl);
   analyticsWindow.gtag?.('config', GA_MEASUREMENT_ID, {
-    page_path: path,
-    page_location: `${window.location.origin}${path}`,
+    page_path: cleanPath.pathname + cleanPath.search,
+    page_location: cleanUrl,
+    page_referrer: document.referrer ? analyticsUrl(document.referrer) : '',
   });
 }
 
@@ -54,7 +64,7 @@ export function trackContactClick({
 
   trackEvent(eventName, {
     contact_method: method,
-    link_url: linkUrl,
+    link_url: analyticsUrl(linkUrl),
     cta_text: ctaText,
     cta_location: ctaLocation,
     page_path: typeof window === 'undefined' ? undefined : window.location.pathname,

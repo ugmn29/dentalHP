@@ -153,7 +153,7 @@ export default function PrivacyPolicyPage() {
               当院のウェブサイトでは、Google Analytics 4およびMicrosoft Clarityによるアクセス解析について、解析用Cookieを保存しない設定を使用します。Googleマップなどの外部サービスでは、提供者がCookie等を使用することがあります。
             </p>
             <p className="text-gray-700 leading-relaxed mt-4">
-              広告経由でアクセスした場合、流入元・媒体・キャンペーンを示すUTMパラメータのみを、開いているタブのsessionStorageに一時保存し、WEB予約ページへ引き継ぐことがあります。この情報はタブを閉じると削除され、氏名、電話番号、予約内容、広告クリックIDは含みません。
+              流入元・媒体・キャンペーンなどを示すUTMパラメータを、開いているタブの一時保存領域（sessionStorage）に保存し、WEB予約システムのHubDentへ引き継ぐことがあります。第10項のGoogle広告連携が有効な場合は、広告のクリックを識別するIDも同様に取り扱います。引き継ぎに使用するのは取得から24時間以内の情報です。
             </p>
           </section>
 
@@ -199,7 +199,14 @@ export default function PrivacyPolicyPage() {
               10. 広告効果測定について
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              現在、Meta Pixelなどの広告媒体の計測タグは使用していません。Google Analytics 4でも広告用ストレージ、広告シグナルおよび広告パーソナライズを無効にしています。広告別のWEB予約件数は、個人を識別しないUTMパラメータを予約システムに引き継ぎ、当院内で集計します。診療内容、症状、予約内容、患者情報を広告媒体へ送信せず、医療に関する機微な情報を使ったオーディエンス作成は行いません。
+              当院は広告別のWEB予約件数とキャンセル件数をHubDentで集計します。Meta Pixelは使用しません。Google Analytics 4の広告用ストレージ、広告シグナルおよび広告パーソナライズは無効にしています。
+            </p>
+            <p className="text-gray-700 leading-relaxed mt-4">
+              Google広告との連携が有効な場合、広告経由で成立した予約の効果を測定するため、Googleに広告クリックID（gclid、wbraid、gbraidのいずれか）、予約が成立した時刻、重複防止用に発行した識別子を送信します。キャンセル時には、対応可能な場合に識別子と取消の日時を使って計測を取り消します。HubDentでは、クリックIDを暗号化し、予約手続き中は最長24時間、予約成立時は取得から最長90日間の利用期限を設け、期限後に定期削除します。
+            </p>
+            <p className="text-gray-700 leading-relaxed mt-4">
+              広告の効果測定に氏名、電話番号、メールアドレス、来院予定日時、症状、診療内容は送信しません。医療に関する情報を使った広告配信対象の作成も行いません。Googleによる情報の取り扱いについては、
+              <a className="underline underline-offset-2" href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener noreferrer">Googleの説明</a>をご覧ください。
             </p>
           </section>
 
@@ -246,7 +253,7 @@ export default function PrivacyPolicyPage() {
           <section className="mt-12 text-right">
             <p className="text-gray-600">
               制定日: 2024年1月1日<br />
-              最終更新日: 2026年9月23日
+              最終更新日　2026年12月15日
             </p>
           </section>
         </div>

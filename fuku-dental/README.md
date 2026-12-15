@@ -46,4 +46,7 @@ and phone links emit `web_reservation_click` and `phone_click` events
 through `components/AnalyticsTracker.tsx`. Meta Pixel and other advertising
 tags are not loaded. Allowlisted UTM parameters are kept in tab-scoped
 `sessionStorage` and appended to HubDent reservation links; advertising click
-identifiers are neither stored nor forwarded.
+identifiers are kept only after HubDent confirms that the clinic is enabled.
+The website posts them to HubDent separately from the visible link. No Google
+Ads uploader runs on the website. See [the release notes](docs/booking-attribution-activation.md)
+for verification and rollback.
