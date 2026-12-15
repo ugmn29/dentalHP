@@ -1,0 +1,28 @@
+.page { min-height: 100svh; background: #fbfaf5; }
+.everyday, .care { min-height: 100svh; }
+.typography { min-height: 100svh; background: #fffefa; }
+.typography > div:first-of-type { display: flex; align-items: center; justify-content: center; min-height: calc(100svh - 62px); padding-block: 70px; }
+.typography > div:first-of-type > div { width: 100%; max-width: 960px; text-align: center; }
+.typography p:first-child { justify-content: center; }
+.typography h1 { margin-top: 32px; }
+.typography h1 > span { font-size: clamp(32px, 3.3vw, 46px); }
+.typography h1 > strong { font-size: clamp(82px, 10vw, 144px); letter-spacing: .06em; margin-left: 0; }
+.typography h1 + p { margin-top: 25px; font-size: 24px; }
+.typography h1 + p + div { justify-content: center; margin-top: 34px; }
+.typography > div:last-child { color: #6d796b; border-top-color: #dce3d9; }
+.typography.integrated { min-height: 0; }
+.typography.integrated > div:first-of-type { min-height: 650px; }
+
+@media (max-width: 767px) {
+  .everyday > figure > img { object-position: 50% 35%; }
+  .care > figure > img { object-position: 50% 8%; }
+  .typography > div:first-of-type { min-height: calc(100svh - 52px); padding-block: 64px 50px; }
+  .typography > div:first-of-type > div { text-align: left; }
+  .typography p:first-child { justify-content: flex-start; }
+  .typography h1 { margin-top: 35px; }
+  .typography h1 > span { font-size: 32px; }
+  .typography h1 > strong { font-size: clamp(54px, 17vw, 100px); line-height: 1.35; letter-spacing: .035em; margin-left: -3px; }
+  .typography h1 + p { font-size: clamp(16px, 4.5vw, 22px); margin-top: 25px; }
+  .typography h1 + p + div { margin-top: 36px; }
+  .typography.integrated > div:first-of-type { min-height: 0; padding-block: 60px; }
+}

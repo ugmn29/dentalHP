@@ -1,0 +1,15 @@
+.skipLink {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 20px;
+  color: #163f35;
+  background: #fffefa;
+  border: 1px solid currentColor;
+  transform: translateY(-200%);
+}
+.skipLink:focus { transform: none; }
+@media (max-width: 767px) {
+  .footer { padding-bottom: calc(env(safe-area-inset-bottom) + 88px); background: #fafaf7; }
+}

@@ -1,0 +1,16 @@
+{
+  "asset": "public/images/pages/orthodontics/teens/oral-muscle-balance-v2.webp",
+  "tool": "built-in image_gen",
+  "mode": "edit",
+  "use_case": "style-transfer",
+  "purpose": "光沢やCG感を抑えた医療教材風のイラスト。舌と唇・頬による力の方向をコード側で描き分ける。",
+  "prompt": "Use the attached image only as an anatomical and layout reference. Redraw it as an elegant 2D medical atlas illustration made with fine pencil contours and restrained opaque watercolor washes on smooth ivory paper. This must clearly be a professionally drawn illustration, NOT a 3D render and NOT a photograph. Keep believable anatomy and dimensional shading, but REMOVE all photorealistic tongue pores, skin microtexture, wet highlights, glossy enamel, plastic surfaces, ambient occlusion, and heavy shadows. The lips and tongue should be smooth pale dusty rose with simple soft tonal shading and a few intentional drawn contours; tooth forms ivory with fine warm-gray outlines and modest drawn cusp details. Clinical explanatory textbook style with clean, minimal surface detail; mature, not cartoon. The tongue should be relatively slender within the lower horseshoe dental arch, not an inflated oversized mound; a small natural clearance from teeth for a readable teaching diagram. Healthy fourteen lower permanent teeth, distinct incisor, canine, premolar, molar shapes. Preserve the same near overhead frontal viewing direction: lower lip at bottom, posterior teeth at top, tongue inside, cheek walls on outer left and right. Full subject visible, square canvas with ivory margins. Absolutely no labels, no arrows, no text, no symbols, no frame.",
+  "reference": "public/images/design-review/teens-orthodontics/oral-muscle-balance-v1.webp",
+  "original": "/Users/fukunagashindai/.codex/generated_images/01a255fc-43d8-7312-a2ce-98f5e8e20c96/exec-9c054456-4937-4c37-b97e-e2a815d3c8f6.png",
+  "width": 1254,
+  "height": 1254,
+  "integration": "Gold-brown arrows point from the tongue toward the inner faces of the teeth. Green arrows point from the cheeks and lip toward the outer faces of the teeth. These indicate direction only, not magnitude, tooth displacement, or an exercise instruction.",
+  "clinical_reference": "https://www.aapd.org/media/Policies_Guidelines/BP_DevelopDentition.pdf",
+  "clinical_reference_note": "Oral habits, page 500: resting pressure from lips, cheeks and tongue relates to tooth position; force duration is important.",
+  "preview_asset": "public/images/design-review/teens-orthodontics/oral-muscle-balance-v2.webp"
+}
