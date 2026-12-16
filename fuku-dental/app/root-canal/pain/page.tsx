@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Home, ChevronRight, AlertCircle, Clock, Pill, Shield, CheckCircle, Phone, ArrowRight } from 'lucide-react';
@@ -66,6 +67,7 @@ export default function RootCanalPainPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/root-canal/pain" />
 
         {/* Main Content */}
         <section className="pt-8 pb-2 bg-[#FDFBF7]">

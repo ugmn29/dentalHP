@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -54,6 +55,7 @@ export default function WhiteningCostPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/whitening/cost" />
 
         <section className="pt-8 pb-2 bg-[#FDFBF7]">
           <div className="container mx-auto px-4 max-w-4xl">

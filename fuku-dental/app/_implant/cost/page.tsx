@@ -22,8 +22,8 @@ import {
 
 export const metadata: Metadata = {
   title: 'インプラント治療の費用・料金相場｜1本の値段は？｜Fデンタルオフィス 豊洲プライムスクエア院',
-  description: 'インプラント治療の費用を詳しく解説。1本あたりの料金、総額の内訳、医療費控除、デンタルローンなど。適正価格で安心の治療をご提供します。',
-  keywords: 'インプラント,費用,料金,値段,価格,相場,1本,総額,医療費控除,デンタルローン',
+  description: 'インプラント治療の費用を詳しく解説。1本あたりの料金、総額の内訳、医療費控除など。適正価格で安心の治療をご提供します。',
+  keywords: 'インプラント,費用,料金,値段,価格,相場,1本,総額,医療費控除',
 };
 
 export default function ImplantCostPage() {
@@ -80,7 +80,7 @@ export default function ImplantCostPage() {
                   <h3 className="font-bold text-gray-800 mb-2">インプラント治療は自費診療です</h3>
                   <p className="text-gray-700">
                     インプラント治療は保険適用外のため、全額自己負担となります。
-                    ただし、医療費控除の対象となり、デンタルローンもご利用いただけます。
+                    ただし、医療費控除の対象となる場合があります。
                   </p>
                 </div>
               </div>
@@ -142,7 +142,7 @@ export default function ImplantCostPage() {
                         </li>
                         <li className="flex items-start text-sm">
                           <CheckCircle2 className="w-4 h-4 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                          <span className="text-gray-700">10年保証付き</span>
+                          <span className="text-gray-700">10年保証 33,000円（対象・条件は書面で個別にご案内）</span>
                         </li>
                       </ul>
                     </div>
@@ -177,7 +177,7 @@ export default function ImplantCostPage() {
                         </li>
                         <li className="flex items-start text-sm">
                           <CheckCircle2 className="w-4 h-4 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                          <span className="text-gray-700">10年保証付き</span>
+                          <span className="text-gray-700">10年保証 33,000円（対象・条件は書面で個別にご案内）</span>
                         </li>
                       </ul>
                     </div>
@@ -397,98 +397,8 @@ export default function ImplantCostPage() {
                   </div>
                 </div>
 
-                {/* デンタルローン */}
-                <div className="bg-white rounded-xl shadow-lg p-6 text-center hover:shadow-xl transition-shadow border-2 border-indigo-200">
-                  <Calculator className="w-12 h-12 text-indigo-600 mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-gray-800 mb-2">デンタルローン</h3>
-                  <p className="text-gray-600 text-sm">
-                    分割払いで無理なく治療
-                  </p>
-                </div>
               </div>
 
-              {/* デンタルローン詳細 */}
-              <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-8 border-2 border-indigo-200">
-                <h3 className="text-2xl font-bold text-gray-800 mb-6 flex items-center">
-                  <Calculator className="w-8 h-8 text-indigo-600 mr-3" />
-                  デンタルローンのご案内
-                </h3>
-
-                <div className="mb-6">
-                  <h4 className="font-bold text-gray-800 mb-3">分割払いのシミュレーション</h4>
-                  <div className="bg-white rounded-lg p-6 space-y-4">
-                    <div className="border-b pb-4">
-                      <p className="text-sm text-gray-600 mb-2">インプラント1本（¥350,000）の場合</p>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">12回払い：</span>
-                          <span className="font-semibold">約¥30,500/月</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">24回払い：</span>
-                          <span className="font-semibold">約¥15,800/月</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">36回払い：</span>
-                          <span className="font-semibold">約¥10,800/月</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">60回払い：</span>
-                          <span className="font-semibold">約¥6,800/月</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <p className="text-sm text-gray-600 mb-2">インプラント3本（¥1,050,000）の場合</p>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">24回払い：</span>
-                          <span className="font-semibold">約¥47,500/月</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">36回払い：</span>
-                          <span className="font-semibold">約¥32,500/月</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">60回払い：</span>
-                          <span className="font-semibold">約¥20,500/月</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span className="text-gray-600">84回払い：</span>
-                          <span className="font-semibold">約¥15,000/月</span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <p className="text-xs text-gray-500 mt-4">
-                      ※ 金利は年率3.9%で計算した概算です。実際の金額は審査により異なります。
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mb-6">
-                  <h4 className="font-bold text-gray-800 mb-3">デンタルローンのメリット</h4>
-                  <ul className="space-y-2">
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">まとまった資金がなくても、すぐに治療を始められる</span>
-                    </li>
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">クレジットカードより低金利（年率3.9%〜）</span>
-                    </li>
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">月々の支払額を調整できる（6回〜84回）</span>
-                    </li>
-                    <li className="flex items-start">
-                      <CheckCircle2 className="w-5 h-5 text-green-500 mr-2 flex-shrink-0 mt-0.5" />
-                      <span className="text-gray-700">医療費控除の対象になる</span>
-                    </li>
-                  </ul>
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -636,31 +546,6 @@ export default function ImplantCostPage() {
                     </ul>
                     <p>
                       一般的な虫歯や歯周病で歯を失った場合は、保険適用外となります。
-                    </p>
-                  </div>
-                </details>
-
-                <details className="group bg-white rounded-lg shadow-md overflow-hidden">
-                  <summary className="flex justify-between items-center cursor-pointer p-6 hover:bg-gray-50 transition-colors">
-                    <h3 className="text-lg font-bold text-gray-800 pr-8">
-                      デンタルローンの審査は厳しいですか？
-                    </h3>
-                    <span className="text-green-600 group-open:rotate-180 transition-transform">▼</span>
-                  </summary>
-                  <div className="p-6 pt-0 text-gray-700 leading-relaxed">
-                    <p className="mb-3">
-                      デンタルローンは、一般的なローンと比べて<strong>審査が通りやすい</strong>傾向にあります。
-                    </p>
-                    <p className="mb-3">
-                      審査基準：
-                    </p>
-                    <ul className="space-y-1 ml-4 mb-3">
-                      <li>• 安定した収入があること（パート・アルバイトも可）</li>
-                      <li>• 過去に金融事故がないこと</li>
-                      <li>• 年齢が18歳以上であること</li>
-                    </ul>
-                    <p>
-                      審査には数日かかるため、お早めのお申し込みをおすすめします。
                     </p>
                   </div>
                 </details>

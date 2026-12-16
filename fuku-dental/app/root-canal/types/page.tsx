@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -67,6 +68,7 @@ export default function RootCanalTypesPage() {
           </div>
         </div>
       </section>
+      <TreatmentAnswer path="/root-canal/types" />
 
       {/* Main Content */}
       <section className="pt-8 pb-2 bg-[#FDFBF7]">

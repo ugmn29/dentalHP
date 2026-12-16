@@ -1,3 +1,4 @@
+import { clinic, tel } from '@/data/clinic';
 import React from 'react';
 import { Phone, Calendar } from 'lucide-react';
 import { WEB_RESERVATION_URL } from '@/lib/reservation';
@@ -40,7 +41,7 @@ export function ImplantCTA({
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <a
-            href="tel:03-6204-2876"
+            href={tel}
             className={`inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-bold text-lg transition-all ${
               isBlue
                 ? 'bg-white text-[#248cc4] hover:bg-gray-100 shadow-lg'
@@ -48,7 +49,7 @@ export function ImplantCTA({
             }`}
           >
             <Phone size={20} />
-            03-6204-2876
+            {clinic.phone}
           </a>
           <a
             href={WEB_RESERVATION_URL}

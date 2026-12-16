@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
@@ -70,6 +71,7 @@ export default function KidsOrthoDurationPage() {
                         </div>
                     </div>
                 </section>
+                <TreatmentAnswer path="/kidsortho/duration" />
 
                 {/* 結論 */}
                 <section className="py-2 bg-white">

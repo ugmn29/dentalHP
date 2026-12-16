@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Header } from '../../components/Header';
 import { Footer } from '../../components/Footer';
 import { AuthorBio } from '../../components/AuthorBio';
@@ -23,6 +24,7 @@ export default function OralEducationPage() {
                     title="0歳からのこども歯科・予防"
                     alt="はじめての歯医者を、楽しい経験に 0歳からのこども歯科・予防"
                 />
+                <TreatmentAnswer path="/oral-education" />
 
                 {/* Concept Message Section */}
                 <section className="pt-6 md:pt-2 pb-2 md:pb-2 bg-[#FDFBF7] relative overflow-hidden">
@@ -260,7 +262,7 @@ export default function OralEducationPage() {
                                 </p>
                                 <p>
                                     <span className="text-[#395b45] font-bold">早期に始めることで、将来的な矯正費用を抑えられる</span>可能性が高まります。
-                                    当院では、治療開始前に明確な費用をお伝えし、デンタルローンなどのお支払い方法もご相談いただけます。
+                                    当院では、治療開始前に明確な費用をお伝えし、お支払い方法もご説明します。
                                 </p>
                             </div>
                             <div className="text-center">

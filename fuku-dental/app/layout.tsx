@@ -1,3 +1,4 @@
+import { clinic, openingHoursSpecification } from '@/data/clinic';
 import type { Metadata } from "next";
 import Script from "next/script";
 import { CHECK_CLICK_IDS } from "@/lib/reservation-attribution";
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
     title: "豊洲駅徒歩2分の歯科・歯医者｜Fデンタルオフィス 豊洲プライムスクエア院",
     description: "豊洲で歯医者・歯科をお探しの方へ。虫歯・歯周病・定期検診・クリーニング・急な歯の痛みなど、お口のお悩みをご相談ください。",
     url: "https://fshika.com",
-    siteName: "Fデンタルオフィス 豊洲プライムスクエア院",
+    siteName: clinic.name,
     locale: "ja_JP",
     type: "website",
     images: [
@@ -81,30 +82,25 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://fshika.com/#website",
-        "url": "https://fshika.com",
-        "name": "Fデンタルオフィス 豊洲プライムスクエア院",
-        "alternateName": [
-          "Fデンタルオフィス",
-          "Fデンタルオフィス豊洲",
-          "豊洲の歯科 Fデンタルオフィス",
-          "豊洲の歯医者 Fデンタルオフィス"
-        ],
+        "@id": clinic.url + "/#website",
+        "url": clinic.url,
+        "name": clinic.name,
+        "alternateName": ["Fデンタルオフィス", "Fデンタルオフィス豊洲"],
         "inLanguage": "ja"
       },
       {
         "@type": "Dentist",
-        "@id": "https://fshika.com/#dentist",
-        "name": "Fデンタルオフィス 豊洲プライムスクエア院",
-        "url": "https://fshika.com",
-        "telephone": "+81-3-6204-2876",
+        "@id": clinic.url + "/#dentist",
+        "name": clinic.name,
+        "url": clinic.url,
+        "telephone": clinic.phone.replace(/^0/, '+81-'),
         "image": "https://fshika.com/images/building.avif",
         "address": {
           "@type": "PostalAddress",
-          "streetAddress": "豊洲5-6-36 豊洲プライムスクエア1階",
-          "addressLocality": "江東区",
-          "addressRegion": "東京都",
-          "postalCode": "135-0061",
+          "streetAddress": clinic.street + ' ' + clinic.building,
+          "addressLocality": clinic.city,
+          "addressRegion": clinic.region,
+          "postalCode": clinic.postalCode,
           "addressCountry": "JP"
         },
         "geo": {
@@ -113,27 +109,14 @@ export default function RootLayout({
           "longitude": 139.797686
         },
         "priceRange": "¥¥-¥¥¥",
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Wednesday", "Thursday", "Friday"],
-            "opens": "10:00",
-            "closes": "19:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Saturday", "Sunday"],
-            "opens": "09:00",
-            "closes": "17:00"
-          }
-        ],
+        openingHoursSpecification,
         "areaServed": [
           {
             "@type": "City",
             "name": "江東区"
           },
           {
-            "@type": "City",
+            "@type": "Place",
             "name": "豊洲"
           }
         ],
@@ -195,11 +178,13 @@ export default function RootLayout({
         "description": "豊洲で歯医者・歯科をお探しの方へ。虫歯・歯周病・定期検診・クリーニング・急な歯の痛みなど、お口のお悩みをご相談ください。Fデンタルオフィス 豊洲プライムスクエア院は、豊洲駅6a出口から徒歩2分、豊洲プライムスクエア1階の歯科医院です。",
         "founder": {
           "@type": "Person",
-          "name": "福永 真大",
+          "@id": clinic.url + "/doctor#director",
+          "url": clinic.url + "/doctor",
+          "name": clinic.director,
           "jobTitle": "院長・歯科医師",
           "image": "https://fshika.com/images/pages/homepage/%E8%B1%8A%E6%B4%B2%20%E6%AD%AF%E5%8C%BB%E8%80%85.png",
           "description": "大阪大学歯学部卒業。一般歯科・インプラント・矯正・審美治療など幅広い症例経験をもとに、科学的根拠に基づいた診療を提供。",
-          "credential": "歯科医師免許",
+          "hasCredential": { "@type": "EducationalOccupationalCredential", "name": "歯科医師免許" },
           "alumniOf": {
             "@type": "CollegeOrUniversity",
             "name": "大阪大学歯学部"
@@ -219,20 +204,8 @@ export default function RootLayout({
             }
           ]
         },
-        "employee": [
-          {
-            "@type": "Person",
-            "name": "福永 真大",
-            "jobTitle": "院長・歯科医師",
-            "credential": "歯科医師免許",
-            "alumniOf": {
-              "@type": "CollegeOrUniversity",
-              "name": "大阪大学歯学部"
-            },
-            "knowsAbout": ["矯正歯科", "小児歯科", "予防歯科", "審美歯科"]
-          }
-        ],
-        "sameAs": []
+        "employee": { "@id": clinic.url + "/doctor#director" },
+        "sameAs": [clinic.instagram]
       }
     ]
   };

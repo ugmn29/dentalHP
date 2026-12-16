@@ -1,7 +1,15 @@
+import { readdirSync } from "node:fs";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  env: {
+    PAGE_IMAGE_JPGS: JSON.stringify(
+      readdirSync('public/images/pages', { recursive: true, encoding: 'utf8' })
+        .filter(name => name.endsWith('.jpg'))
+        .map(name => '/images/pages/' + name.replaceAll('\\', '/').normalize('NFC'))
+        .sort(),
+    ),
+  },
   output: 'export', // Cloudflare Pages用の静的エクスポート
   reactCompiler: true,
   images: {

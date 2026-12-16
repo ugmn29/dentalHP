@@ -1,3 +1,5 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
+import { warrantyText } from '@/data/price-list';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -167,6 +169,7 @@ export default function ImplantFlowPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/implant/flow" />
 
         {/* Main Content */}
         <section className="pt-8 pb-2 bg-[#FDFBF7]">
@@ -368,20 +371,8 @@ export default function ImplantFlowPage() {
                     安心の保証制度
                   </h3>
                   <p className="text-sm text-[#5A4D41]/80 leading-relaxed mb-3">
-                    当院では、インプラント体に10年、上部構造（人工歯）に5年の保証をお付けしています。
-                    定期メンテナンスを継続されている患者様が対象となります。
-                    万が一トラブルが発生した場合も、保証期間内であれば無償で対応いたします。
+                    {warrantyText}
                   </p>
-                  <div className="flex flex-wrap gap-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#395b45]/10 text-[#395b45] px-3 py-1.5 rounded-full">
-                      <CheckCircle className="w-3.5 h-3.5" />
-                      インプラント体 10年保証
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold bg-[#C5A572]/10 text-[#C5A572] px-3 py-1.5 rounded-full">
-                      <CheckCircle className="w-3.5 h-3.5" />
-                      上部構造 5年保証
-                    </span>
-                  </div>
                 </div>
               </div>
             </div>

@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { RelatedKidsArticles } from '@/components/kids-articles/RelatedKidsArticles';
 import { Metadata } from 'next';
 import { AlertCircle, CheckCircle, ArrowRight, Users, Clock, TrendingUp, Shield, Calendar, Phone, ChevronRight, Home } from 'lucide-react';
@@ -74,6 +75,7 @@ export default function CrossBiteDetailPage() {
               </p>
           </div>
         </section>
+        <TreatmentAnswer path="/kidsortho/types/crossbite" />
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-2 md:py-2">

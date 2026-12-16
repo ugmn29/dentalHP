@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Home, ChevronRight, Clock, Calendar, CheckCircle, AlertCircle, Phone, ArrowRight } from 'lucide-react';
@@ -66,6 +67,7 @@ export default function RootCanalDurationPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/root-canal/duration" />
 
         {/* Main Content */}
         <section className="pt-8 pb-2 bg-[#FDFBF7]">

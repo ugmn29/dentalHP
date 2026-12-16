@@ -1,5 +1,6 @@
 "use client";
 
+import { clinic, tel, address } from '@/data/clinic';
 import Link from 'next/link';
 import { CalendarCheck, Phone } from 'lucide-react';
 import { FaInstagram, FaYoutube, FaTiktok } from 'react-icons/fa';
@@ -57,15 +58,15 @@ export const Footer = () => {
                                 <GoogleMapEmbed title="Fデンタルオフィス 豊洲プライムスクエア院 Googleマップ" />
                             </div>
                             <div className="mt-6">
-                                <p className="font-serif text-lg mb-2" style={{ color: TEXT }}>Fデンタルオフィス 豊洲プライムスクエア院</p>
+                                <p className="font-serif text-lg mb-2" style={{ color: TEXT }}>{clinic.name}</p>
                                 <p className="text-sm leading-[2]" style={{ color: TEXT_MUTED }}>
-                                    〒135-0061 東京都江東区豊洲5-6-36<br />
-                                    豊洲プライムスクエア1階<br />
+                                    〒{clinic.postalCode} {address}<br />
+                                    {clinic.building}<br />
                                     <span style={{ color: ACCENT_DARK }}>●</span> 豊洲駅 6a出口 徒歩2分
                                 </p>
-                                <a href="tel:03-6204-2876" className="inline-flex items-center gap-2 mt-4 text-sm font-medium" style={{ color: ACCENT_DARK }}>
+                                <a href={tel} className="inline-flex items-center gap-2 mt-4 text-sm font-medium" style={{ color: ACCENT_DARK }}>
                                     <Phone size={16} />
-                                    03-6204-2876
+                                    {clinic.phone}
                                 </a>
                             </div>
                         </div>
@@ -111,7 +112,7 @@ export const Footer = () => {
                             <div>
                                 <p className="text-[11px] tracking-[0.3em] mb-5" style={{ color: TEXT_MUTED }}>FOLLOW</p>
                                 <div className="flex gap-3 mb-6">
-                                    <a href="https://www.instagram.com/f.dentaloffice.toyosu" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+                                    <a href={clinic.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"
                                         className="w-10 h-10 rounded-full flex items-center justify-center transition" style={{ border: `1px solid ${LINE}`, color: TEXT }}
                                         onMouseOver={e => { e.currentTarget.style.background = ACCENT_DARK; e.currentTarget.style.color = '#fff'; e.currentTarget.style.borderColor = ACCENT_DARK; }}
                                         onMouseOut={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = TEXT; e.currentTarget.style.borderColor = LINE; }}>

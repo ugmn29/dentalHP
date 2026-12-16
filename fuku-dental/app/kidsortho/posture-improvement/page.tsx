@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ChevronRight, BookOpen, AlertCircle, CheckCircle2, Clock, Smartphone, TrendingUp, Users, Home, ArrowRight } from 'lucide-react'
@@ -64,6 +65,7 @@ export default function PostureImprovementPage() {
           <p className="text-[#8D8070] mt-3 font-sans">豊洲の矯正歯科が詳しく解説します</p>
         </div>
       </section>
+      <TreatmentAnswer path="/kidsortho/posture-improvement" />
 
       {/* Conclusion Section */}
       <section className="py-2 bg-white">
@@ -397,7 +399,7 @@ export default function PostureImprovementPage() {
           {/* Effect Image */}
           <div className="mb-12">
             <KidsOrthoImage
-              name="/images/kidsortho/training/posture-improvement-effect"
+              name="posture-improvement-effect"
               alt="姿勢改善の効果 - 咬合の改善と全身の健康への影響"
               category="training"
             />

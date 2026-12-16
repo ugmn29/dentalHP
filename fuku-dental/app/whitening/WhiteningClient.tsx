@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -26,6 +27,7 @@ export default function WhiteningPage() {
           title="ホワイトニング"
           alt="自然な白さで、口元に清潔感を ホワイトニング"
         />
+        <TreatmentAnswer path="/whitening" />
 
         {/* Concept Message Section */}
         <section className="pt-6 md:pt-2 pb-2 md:pb-2 bg-[#FDFBF7] relative overflow-hidden">

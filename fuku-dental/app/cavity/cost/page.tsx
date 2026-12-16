@@ -1,3 +1,5 @@
+import { restorationFees } from '@/data/price-list';
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -76,6 +78,7 @@ export default function CostPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/cavity/cost" />
 
         {/* 結論 Section */}
         <section className="py-2 bg-gradient-to-br from-[#C5A572]/5 to-white">
@@ -96,7 +99,7 @@ export default function CostPage() {
                   </p>
                   <p>
                     <strong className="text-[#C5A572]">自費診療</strong>では、審美性や耐久性に優れたセラミック治療を選択できます。
-                    インレーで約30,000〜50,000円、クラウンで約80,000〜180,000円が目安です。
+                    当院のe-maxインレーは{restorationFees.emaxInlay}、ジルコニアクラウンは{restorationFees.zirconiaCrown}です（税込）。
                     医療費控除の対象となるため、年間の医療費が10万円を超える場合は確定申告で還付を受けられます。
                   </p>
                 </div>
@@ -256,17 +259,17 @@ export default function CostPage() {
                       <div className="space-y-3">
                         <div className="flex justify-between items-center p-4 bg-white rounded-lg border border-[#E5E5E5]">
                           <div>
-                            <p className="font-bold text-[#5A4D41]">セラミックインレー</p>
+                            <p className="font-bold text-[#5A4D41]">セラミックインレー（e-max）</p>
                             <p className="text-sm text-[#8D8070]">天然歯に近い色、変色しない</p>
                           </div>
-                          <p className="text-2xl font-bold text-[#C5A572]">約30,000〜50,000円</p>
+                          <p className="text-2xl font-bold text-[#C5A572]">{restorationFees.emaxInlay}（税込）</p>
                         </div>
                         <div className="flex justify-between items-center p-4 bg-white rounded-lg border border-[#E5E5E5]">
                           <div>
                             <p className="font-bold text-[#5A4D41]">ゴールドインレー</p>
                             <p className="text-sm text-[#8D8070]">適合精度が高い、二次虫歯になりにくい</p>
                           </div>
-                          <p className="text-2xl font-bold text-[#C5A572]">132,000円（税込）</p>
+                          <p className="text-2xl font-bold text-[#C5A572]">{restorationFees.goldInlay}（税込）</p>
                         </div>
                         <div className="bg-green-50 p-4 rounded-lg border border-green-200">
                           <p className="text-sm text-[#5A4D41]">
@@ -294,7 +297,7 @@ export default function CostPage() {
                             <p className="font-bold text-[#5A4D41]">ジルコニアクラウン</p>
                             <p className="text-sm text-[#8D8070]">最も強度が高い、奥歯に最適</p>
                           </div>
-                          <p className="text-2xl font-bold text-[#C5A572]">約100,000〜180,000円</p>
+                          <p className="text-2xl font-bold text-[#C5A572]">{restorationFees.zirconiaCrown}（税込）</p>
                         </div>
                         <div className="flex justify-between items-center p-4 bg-white rounded-lg border border-[#E5E5E5]">
                           <div>
@@ -305,10 +308,10 @@ export default function CostPage() {
                         </div>
                         <div className="flex justify-between items-center p-4 bg-white rounded-lg border border-[#E5E5E5]">
                           <div>
-                            <p className="font-bold text-[#5A4D41]">ゴールドクラウン</p>
+                            <p className="font-bold text-[#5A4D41]">ゴールドクラウン（大臼歯）</p>
                             <p className="text-sm text-[#8D8070]">適合精度が最良、咬み心地が良い</p>
                           </div>
-                          <p className="text-2xl font-bold text-[#C5A572]">約60,000〜100,000円</p>
+                          <p className="text-2xl font-bold text-[#C5A572]">{restorationFees.goldMolarCrown}（税込）</p>
                         </div>
                         <div className="bg-green-50 p-4 rounded-lg border border-green-200">
                           <p className="text-sm text-[#5A4D41]">
@@ -609,7 +612,7 @@ export default function CostPage() {
                     <div>
                       <h3 className="text-lg font-bold text-[#5A4D41] mb-2">各種お支払い方法対応</h3>
                       <p className="text-sm text-[#5A4D41] leading-relaxed">
-                        現金のほか、クレジットカード、デンタルローンなど、各種お支払い方法に対応しています。
+                        現金またはクレジットカードでお支払いいただけます。
                       </p>
                     </div>
                   </div>
@@ -645,26 +648,6 @@ export default function CostPage() {
                     </p>
                   </div>
                 </div>
-
-                <div className="bg-[#FDFBF7] p-6 rounded-xl border border-[#E5E5E5]">
-                  <div className="flex items-start mb-3">
-                    <div className="w-8 h-8 rounded-full bg-[#C5A572] text-white flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                      Q
-                    </div>
-                    <p className="text-lg font-bold text-[#5A4D41] mt-0.5">
-                      分割払いはできますか?
-                    </p>
-                  </div>
-                  <div className="flex items-start ml-12">
-                    <div className="w-8 h-8 rounded-full bg-[#8D8070] text-white flex items-center justify-center font-bold mr-4 flex-shrink-0">
-                      A
-                    </div>
-                    <p className="text-[#5A4D41] leading-relaxed mt-0.5">
-                      はい、可能です。クレジットカードでの分割払いや、デンタルローンをご利用いただけます。デンタルローンは月々の支払額を抑えられるため、高額な自費診療でも無理なくお支払いいただけます。詳しくは受付スタッフにお尋ねください。
-                    </p>
-                  </div>
-                </div>
-
                 <div className="bg-[#FDFBF7] p-6 rounded-xl border border-[#E5E5E5]">
                   <div className="flex items-start mb-3">
                     <div className="w-8 h-8 rounded-full bg-[#C5A572] text-white flex items-center justify-center font-bold mr-4 flex-shrink-0">

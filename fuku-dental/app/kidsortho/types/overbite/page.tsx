@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { RelatedKidsArticles } from '@/components/kids-articles/RelatedKidsArticles';
 import { Metadata } from 'next';
 import { AlertCircle, CheckCircle, ArrowRight, Users, Clock, TrendingUp, Shield, Calendar, Phone, ChevronRight, Home } from 'lucide-react';
@@ -69,6 +70,7 @@ export default function OverbiteDetailPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/kidsortho/types/overbite" />
 
       {/* Main Content */}
       <div className="container mx-auto px-4 py-2 pb-16">
@@ -246,7 +248,9 @@ export default function OverbiteDetailPage() {
                 </p>
                 <p>
                   <span className="text-[#395b45] font-bold">拡大床装置で顎を広げ、永久歯のスペースを確保します</span>。
-
+                  タンガードなどで舌癖や指しゃぶりを改善します。
+                  <span className="font-bold bg-yellow-100">永久歯が正しく生えるための土台作りと、上下の顎のバランスを整えることが目標です</span>。
+                </p>
                 {/* 治療装置の画像 */}
                 <div className="my-6">
                   <KidsOrthoImage
@@ -256,10 +260,6 @@ export default function OverbiteDetailPage() {
                     className="max-w-xl mx-auto"
                   />
                 </div>
-
-                  タンガードなどで舌癖や指しゃぶりを改善します。
-                  <span className="font-bold bg-yellow-100">永久歯が正しく生えるための土台作りと、上下の顎のバランスを整えることが目標です</span>。
-                </p>
                 <p>
                   <span className="text-[#395b45] font-bold">この段階でしっかり治療することで、2期治療が不要になったり、簡単になったりします</span>。
                 </p>

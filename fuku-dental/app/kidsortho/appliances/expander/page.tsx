@@ -1,3 +1,5 @@
+import { WEB_RESERVATION_URL } from '@/lib/reservation';
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
@@ -66,6 +68,7 @@ export default function ExpanderPage() {
                     ]}
                     point="装置中央のネジを調整し、上顎・下顎の歯列を少しずつ横に広げます。"
                 />
+                <TreatmentAnswer path="/kidsortho/appliances/expander" />
 
                 {/* 拡大床とは */}
                 <section className="bg-white py-10 md:py-14">
@@ -742,7 +745,7 @@ export default function ExpanderPage() {
 
                             <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
                                 <Link
-                                    href="/#contact"
+                                    href={WEB_RESERVATION_URL}
                                     className="inline-flex items-center justify-center gap-2 bg-[#C5A572] hover:bg-[#B39562] text-white font-bold py-4 px-8 rounded-full transition-all transform hover:scale-105 shadow-lg"
                                 >
                                     無料相談を予約する

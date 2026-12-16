@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { AuthorBio } from '@/components/AuthorBio';
@@ -26,6 +27,7 @@ export default function OrthoGeneralPage() {
                     title="ワイヤー矯正"
                     alt="噛み合わせまで、丁寧に整える ワイヤー矯正"
                 />
+                <TreatmentAnswer path="/orthodontics" />
 
                 {/* Concept Message */}
                 <section className="pt-6 md:pt-2 pb-2 md:pb-2 bg-[#FDFBF7] relative overflow-hidden">
@@ -168,7 +170,7 @@ export default function OrthoGeneralPage() {
                                 </p>
                                 <p>
                                     メタルブラケットは比較的費用を抑えられ、<span className="text-[#2E8B57] font-bold">審美ブラケットは見た目を重視する分、費用が高くなります</span>。
-                                    詳しい料金や分割払いのご相談は、お気軽にお問い合わせください。
+                                    料金についてご不明な点は、お気軽にお問い合わせください。
                                 </p>
                             </div>
                             <div className="text-center mt-8">

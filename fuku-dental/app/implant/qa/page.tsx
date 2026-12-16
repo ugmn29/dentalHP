@@ -1,3 +1,5 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
+import { faqCategories } from './questions';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -12,7 +14,7 @@ import { implantRelatedPages } from '@/data/related-pages';
 export const metadata: Metadata = {
   title: 'インプラントQ&A よくある質問 | Fデンタルオフィス 豊洲プライムスクエア院',
   description:
-    'インプラント治療に関するよくある質問を25問以上掲載。治療前の疑問、手術について、費用・支払い、治療後のメンテナンス、トラブル対処まで、カテゴリー別にわかりやすく回答しています。',
+    'インプラント治療に関するよくある質問を掲載。治療前の疑問、手術について、費用・支払い、治療後のメンテナンス、トラブル対処まで、カテゴリー別にわかりやすく回答しています。',
   keywords:
     'インプラント,よくある質問,FAQ,Q&A,インプラント治療,費用,痛み,メンテナンス,骨造成,歯科',
   alternates: {
@@ -20,7 +22,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'インプラントQ&A よくある質問 | Fデンタルオフィス 豊洲プライムスクエア院',
-    description: 'インプラント治療に関するよくある質問を25問以上掲載。治療前の疑問、費用・支払い、メンテナンス、トラブル対処までカテゴリー別に回答。',
+    description: 'インプラント治療に関するよくある質問を掲載。治療前の疑問、費用・支払い、メンテナンス、トラブル対処までカテゴリー別に回答。',
     type: 'website',
     locale: 'ja_JP',
     url: 'https://fshika.com/implant/qa',
@@ -32,64 +34,11 @@ export const metadata: Metadata = {
 const faqJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'インプラント治療に年齢制限はありますか？',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: '骨の成長が完了する18歳以降であれば、基本的に年齢制限はありません。高齢の方でも全身状態が良好であればインプラント治療は可能です。',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '手術は痛いですか？',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: '手術中は局所麻酔を行うため、痛みはほとんどありません。静脈内鎮静法もご用意しており、ウトウトと眠っているような状態で手術を受けていただけます。',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'インプラント1本あたりの費用はいくらですか？',
-      acceptedAnswer: {
-      '@type': 'Answer',
-      text: 'インプラント治療は、簡単なケースで¥495,000、難症例で¥595,000（税込）です。',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '保険は適用されますか？',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'インプラント治療は自費診療（保険適用外）となります。ただし、医療費控除の対象ですので、確定申告により税金の一部が還付されます。',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'インプラントはどれくらい持ちますか？',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: '適切なメンテナンスを行えば、インプラントは10年以上お使いいただけます。研究データでは10年生存率が90%以上と報告されています。',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '骨が足りないと言われました。インプラントはできませんか？',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: '骨が不足している場合でも、骨造成手術（GBR法、サイナスリフト、ソケットリフトなど）を行うことで対応可能です。',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: '金属アレルギーでもインプラントはできますか？',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'インプラント体に使用するチタンは生体親和性が非常に高く、金属アレルギーが起こりにくい素材です。ご心配な方にはパッチテストも可能です。',
-      },
-    },
-  ],
+  mainEntity: faqCategories.flatMap(category => category.faqs.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
+  }))),
 };
 
 export default function ImplantQAPage() {
@@ -128,11 +77,12 @@ export default function ImplantQAPage() {
                 患者様からよくいただくご質問にお答えします
               </p>
               <p className="text-lg text-[#5A4D41] leading-relaxed">
-                25問以上のQ&Aをカテゴリー別にまとめました
+                知りたい内容をカテゴリーから選べます
               </p>
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/implant/qa" />
 
         <QAContent />
 
@@ -161,7 +111,7 @@ export default function ImplantQAPage() {
         {/* FAQ Structured Data */}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c') }}
         />
       </main>
       <Footer />

@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -64,6 +65,7 @@ export default function PreventiveCostPage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/preventive/cost" />
 
         {/* 結論 Section */}
         <section className="py-2 bg-gradient-to-b from-yellow-50 to-white">
@@ -397,9 +399,6 @@ export default function PreventiveCostPage() {
                   <div className="text-[#8D8070] leading-relaxed">
                     <p className="mb-3">
                       <strong className="text-[#C5A572]">A.</strong> <span className="font-bold">現金、各種クレジットカードでのお支払いが可能</span>です。予防歯科の費用は比較的少額のため、通常は都度払いとなります。
-                    </p>
-                    <p className="text-sm bg-yellow-50 p-4 rounded-lg">
-                      自費診療のPMTCを複数回まとめて契約する場合など、状況によっては分割払いのご相談も可能です。お気軽にお問い合わせください。
                     </p>
                   </div>
                 </div>

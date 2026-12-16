@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import { ORTHODONTIC_FEES } from '@/data/orthodontics-fees';
 import Link from 'next/link';
@@ -64,6 +65,7 @@ export default function OrthodonticsTypesPage() {
           </div>
           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-amber-50 to-transparent"></div>
         </section>
+        <TreatmentAnswer path="/orthodontics/types" />
 
         {/* Overview Section */}
         <section className="py-2 bg-white">

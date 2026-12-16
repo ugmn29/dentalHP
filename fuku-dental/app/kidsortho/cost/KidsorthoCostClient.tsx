@@ -1,5 +1,7 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
+import { applianceChange } from '@/data/orthodontics-fees';
 import React from 'react';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -48,6 +50,7 @@ export default function KidsOrthoCostPage() {
                         </div>
                     </div>
                 </section>
+                <TreatmentAnswer path="/kidsortho/cost" />
 
                 <section className="py-8 bg-[#FDFBF7]">
                     <div className="container mx-auto px-4 max-w-4xl">
@@ -70,7 +73,8 @@ export default function KidsOrthoCostPage() {
                             </table>
                         </div>
                         <div className="mt-4 rounded-2xl border border-[#C5A572]/20 bg-white p-4 text-sm leading-relaxed text-[#8D8070]">
-                            これらの費用はいずれかの装置・治療で使用します。例えば、プレオルソから拡大床へ移行する場合、拡大床治療は差額で対応可能です。
+                            <h2 className="mb-2 font-bold text-[#5A4D41]">装置を変更するときの差額</h2>
+                            {applianceChange}
                         </div>
                     </div>
                 </section>

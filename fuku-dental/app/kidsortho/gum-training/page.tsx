@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -66,6 +67,7 @@ export default function GumTrainingPage() {
               </figure>
             </div>
           </header>
+          <TreatmentAnswer path="/kidsortho/gum-training" />
           <nav aria-label="このページの内容" className="mb-12 flex flex-wrap gap-x-6 gap-y-3 rounded-2xl bg-[#F1ECE3] p-5 text-sm"><a href="#purpose" className={linkStyle}>練習の目的</a><a href="#before" className={linkStyle}>始める前に</a><a href="#steps" className={linkStyle}>練習の流れ</a><a href="#faq" className={linkStyle}>よくある質問</a></nav>
           <div className="space-y-14 text-base leading-8">
             <section id="purpose" className="scroll-mt-28">
@@ -124,7 +126,7 @@ export default function GumTrainingPage() {
               <p className="mt-4">口腔機能の治療と矯正治療の違い、顎に症状がある場合の注意は、以下の学会の一般向け情報も参照しています（2026年11月13日確認）。</p>
               <ul className="mt-3 space-y-2"><li><a href="https://www.jspd.or.jp/recommendation/article26/" className={linkStyle}>日本小児歯科学会：口腔機能を育てる治療と矯正治療との関係</a></li><li><a href="https://www.jsoms.or.jp/public/soudan/gaku/itai/" className={linkStyle}>日本口腔外科学会：あごの痛み・口の開けにくさについて</a></li></ul>
             </section>
-            <AuthorBio lastUpdated="2026年11月13日" ctaTitle="お子さまの噛み方・食べ方をご相談ください" ctaBody="豊洲のFデンタルオフィスで、お口の動きと噛み合わせを確認します。必要な練習と家庭での取り組み方を、実際に動きを見ながらご説明します。" />
+            <AuthorBio ctaTitle="お子さまの噛み方・食べ方をご相談ください" ctaBody="豊洲のFデンタルオフィスで、お口の動きと噛み合わせを確認します。必要な練習と家庭での取り組み方を、実際に動きを見ながらご説明します。" />
           </div>
         </div>
       </main>

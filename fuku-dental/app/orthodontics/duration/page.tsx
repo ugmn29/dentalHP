@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import Link from 'next/link';
 import { Metadata } from 'next';
@@ -63,6 +64,7 @@ export default function OrthodonticsDurationPage() {
           </div>
           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-amber-50 to-transparent"></div>
         </section>
+        <TreatmentAnswer path="/orthodontics/duration" />
 
         {/* Overview */}
         <section className="py-2 bg-white">

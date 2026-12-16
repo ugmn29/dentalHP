@@ -1,3 +1,4 @@
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
@@ -70,6 +71,7 @@ export default function MaintenancePage() {
             </div>
           </div>
         </section>
+        <TreatmentAnswer path="/implant/maintenance" />
 
         {/* Main Content */}
         <section className="pt-8 pb-2 bg-[#FDFBF7]">

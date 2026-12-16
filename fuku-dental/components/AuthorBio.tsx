@@ -1,3 +1,4 @@
+import { careerItems, clinic } from '@/data/clinic';
 import React from 'react';
 import { PageImage } from '@/components/PageImage';
 import { ReservationCta, type ReservationCtaTone } from '@/components/ReservationCta';
@@ -11,15 +12,6 @@ interface AuthorBioProps {
   ctaBody?: string;
 }
 
-const careerItems = [
-  '大阪大学歯学部 卒業',
-  '医療法人同仁会ワタナベ歯科医院にて研修医指導医・診療主任を歴任',
-  '駒沢公園通り西垣歯科・矯正歯科 副院長',
-  '小児歯科部門の立ち上げ',
-  'Fデンタルオフィス 豊洲プライムスクエア院 開業',
-  '咬合育成研究会監修 生活習慣改善アプリの開発',
-] as const;
-
 export function AuthorBio({
   showLastUpdated = true,
   lastUpdated,
@@ -28,12 +20,6 @@ export function AuthorBio({
   ctaTitle,
   ctaBody,
 }: AuthorBioProps) {
-  const currentDate = lastUpdated || new Date().toLocaleDateString('ja-JP', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  });
-
   return (
     <>
       {showCta && (
@@ -60,13 +46,13 @@ export function AuthorBio({
             <PageImage
               path="/homepage"
               imageId="doctor"
-              alt="院長 福永真大"
+              alt={'院長 ' + clinic.director}
               className="w-full h-full object-cover"
             />
           </div>
           <p className="mt-4 text-center text-sm text-[#6B6B68]">
             <span className="mb-1 block text-xs">院長</span>
-            <span className="font-serif text-lg text-[#2C2C2A]">福永 真大</span>
+            <span className="font-serif text-lg text-[#2C2C2A]">{clinic.director}</span>
           </p>
         </div>
 
@@ -75,13 +61,13 @@ export function AuthorBio({
           <div className="mb-7 border-b border-[#E6E3DC] pb-6">
             <p className="mb-2 text-xs tracking-[0.22em] text-[#6B6B68]">DIRECTOR / DENTIST</p>
             <h4 className="font-serif text-2xl text-[#2C2C2A] md:text-3xl">
-              福永 真大
+              {clinic.director}
             </h4>
             <p className="mt-2 text-xs text-[#6B6B68] md:text-sm">
-              Masahiro Fukunaga / 院長・歯科医師
+              {clinic.directorEnglish} / 院長・歯科医師
             </p>
             <p className="mt-1 text-xs text-[#6B6B68] md:text-sm">
-              Fデンタルオフィス 豊洲プライムスクエア院
+              {clinic.name}
             </p>
           </div>
 
@@ -135,18 +121,8 @@ export function AuthorBio({
         </div>
       </div>
 
-      {/* 更新日・監修日 */}
-      {showLastUpdated && (
-        <div className="mt-6 pt-4 border-t border-[#E6E3DC]">
-          <div className="flex flex-wrap gap-4 text-sm text-[#6B6B68]">
-            <p>
-              <span className="font-semibold text-[#0a8a85]">監修日:</span> {currentDate}
-            </p>
-            <p>
-              <span className="font-semibold text-[#0a8a85]">最終更新日:</span> {currentDate}
-            </p>
-          </div>
-        </div>
+      {showLastUpdated && lastUpdated && (
+        <p className="mt-6 border-t border-[#E6E3DC] pt-4 text-sm text-[#6B6B68]">最終更新日：{lastUpdated}</p>
       )}
       </section>
     </>

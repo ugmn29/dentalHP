@@ -1,5 +1,6 @@
 "use client";
 
+import { TreatmentAnswer } from '@/components/TreatmentAnswer';
 import React from 'react';
 import { Metadata } from 'next';
 import { Header } from '../../../components/Header';
@@ -51,6 +52,7 @@ export default function OpenMouthPage() {
                         </div>
                     </div>
                 </section>
+                <TreatmentAnswer path="/oral-education/open-mouth" />
 
                 {/* 結論セクション */}
                 <section className="py-2 bg-white">

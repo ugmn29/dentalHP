@@ -1,3 +1,4 @@
+import { clinic } from '@/data/clinic';
 import { useState, useEffect } from 'react';
 
 export default function RecruitHeader() {
@@ -20,7 +21,7 @@ export default function RecruitHeader() {
           <span className="brand-mark">☺︎</span>
           <span className="brand-text">
             <span className="brand-sub">Recruit —</span>
-            <span className="brand-name">Fデンタルオフィス 豊洲プライムスクエア院</span>
+            <span className="brand-name">{clinic.name}</span>
           </span>
         </a>
         <nav className="site-nav">
