@@ -10,29 +10,56 @@ export function AnalyticsScripts() {
     <>
       <Script id="ga4-config" strategy="afterInteractive">
         {`
-          if (window.hubdentAttribution?.analyticsReady()) {
-          window.dataLayer = window.dataLayer || [];
-          window.gtag = function(){window.dataLayer.push(arguments);};
-          window.gtag('consent', 'default', {
-            analytics_storage: 'denied',
-            ad_storage: 'denied',
-            ad_user_data: 'denied',
-            ad_personalization: 'denied',
-            wait_for_update: 500
-          });
-          window.gtag('set', 'ads_data_redaction', true);
-          window.gtag('js', new Date());
-          window.gtag('config', '${GA_MEASUREMENT_ID}', {
-            page_location: window.hubdentAttribution.analyticsUrl(window.location.href),
-            page_referrer: document.referrer ? window.hubdentAttribution.analyticsUrl(document.referrer) : '',
-            allow_google_signals: false,
-            allow_ad_personalization_signals: false
-          });
-          var loader = document.createElement('script');
-          loader.async = true;
-          loader.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';
-          document.head.appendChild(loader);
-          }
+          (function () {
+            if (window.location.origin !== 'https://fshika.com' ||
+                window.location.pathname.startsWith('/admin') ||
+                !window.hubdentAttribution?.analyticsReady()) return;
+
+            window.fDentalPageInfo = function (href) {
+              var url = new URL(href, window.location.origin);
+              if (url.origin !== window.location.origin || url.pathname.startsWith('/admin')) return null;
+              var clean = new URL(window.location.origin);
+              clean.pathname = url.pathname;
+              var source = url.searchParams.get('utm_source');
+              var medium = url.searchParams.get('utm_medium');
+              if (['google','meta','facebook','instagram','yahoo','line','bing'].includes(source)) clean.searchParams.set('utm_source', source);
+              if (['cpc','ppc','paid_social','social','organic','referral'].includes(medium)) clean.searchParams.set('utm_medium', medium);
+              var referrer = '';
+              try {
+                if (document.referrer) referrer = new URL(document.referrer).origin + '/';
+              } catch {}
+              return {page_location: clean.href, page_referrer: referrer, page_path: url.pathname};
+            };
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){window.dataLayer.push(arguments);};
+            var adsOff = {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied'};
+            try {
+              var previous = JSON.parse(window.localStorage?.getItem('fshika-cookie-consent') || 'null');
+              if (!window.navigator?.globalPrivacyControl && previous?.analytics !== false &&
+                  window.sessionStorage?.getItem('fshika.ga4.v1') !== 'no') {
+                window.gtag('consent', 'default', {
+                  ...adsOff, region: ['JP'], analytics_storage: 'granted'
+                });
+              }
+            } catch { /* Keep the restrictive default if storage is unavailable. */ }
+            window.gtag('consent', 'default', { ...adsOff, analytics_storage: 'denied' });
+            window.gtag('set', 'ads_data_redaction', true);
+            window.gtag('set', 'allow_google_signals', false);
+            window.gtag('set', 'allow_ad_personalization_signals', false);
+            window.gtag('js', new Date());
+            var page = window.fDentalPageInfo(window.location.href);
+            window.gtag('config', '${GA_MEASUREMENT_ID}', {
+              ...page, send_page_view: false, allow_google_signals: false,
+              allow_ad_personalization_signals: false, cookie_expires: 0,
+              cookie_domain: 'none', cookie_prefix: 'fd', cookie_flags: 'SameSite=Lax;Secure'
+            });
+            window.gtag('event', 'page_view', {...page, send_to: '${GA_MEASUREMENT_ID}'});
+            var loader = document.createElement('script');
+            loader.async = true;
+            loader.referrerPolicy = 'no-referrer';
+            loader.src = 'https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}';
+            document.head.appendChild(loader);
+          })();
         `}
       </Script>
       <Script id="microsoft-clarity" strategy="afterInteractive">

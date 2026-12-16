@@ -39,10 +39,11 @@ publication, verification, and recovery steps.
 
 ## Analytics
 
-GA4 and Microsoft Clarity run without analytics or advertising cookie storage.
+The production site enables GA4 session cookies only for Japan, with a denied
+fallback and advertising storage off. Clarity remains cookieless.
 Microsoft Clarity also uses strict masking in the project settings. Embedded
-Google Maps load automatically and may use Google-managed storage. Reservation
-and phone links emit `web_reservation_click` and `phone_click` events
+Google Maps load automatically and may use Google-managed storage. GA4 tracks page views and `web_reservation_click`. Clarity also receives
+`phone_click`
 through `components/AnalyticsTracker.tsx`. Meta Pixel and other advertising
 tags are not loaded. Allowlisted UTM parameters are kept in tab-scoped
 `sessionStorage` and appended to HubDent reservation links; advertising click

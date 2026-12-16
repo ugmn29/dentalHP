@@ -4,7 +4,6 @@ import { Suspense, useEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { trackContactClick, trackPageView } from '@/lib/analytics';
 import {
-  analyticsUrl,
   decorateHubDentReservationUrl,
   isHubDentReservationUrl,
 } from '@/lib/reservation-attribution';
@@ -29,7 +28,7 @@ function normalizeLabel(anchor: HTMLAnchorElement) {
   const ariaLabel = anchor.getAttribute('aria-label');
   const visibleText = anchor.textContent?.replace(/\s+/g, ' ').trim();
 
-  return (ariaLabel || visibleText || analyticsUrl(anchor.href)).slice(0, 120);
+  return (ariaLabel || visibleText || 'contact').slice(0, 120);
 }
 
 function inferCtaLocation(anchor: HTMLAnchorElement) {
@@ -89,7 +88,6 @@ function ContactClickTracker() {
 
       trackContactClick({
         method: isWebReservation ? 'web_reservation' : 'phone',
-        linkUrl: resolvedHref,
         ctaText: normalizeLabel(anchor),
         ctaLocation: inferCtaLocation(anchor),
       });
