@@ -40,7 +40,7 @@ const aboutLinks = [
     { name: "採用情報", link: "/recruit" },
 ];
 
-export const Footer = () => {
+export const Footer = ({ closed }: { closed?: string }) => {
     return (
         <>
             <footer className="font-sans" style={{ background: PAGE_BG, color: TEXT, borderTop: `1px solid ${LINE}` }}>
@@ -72,7 +72,7 @@ export const Footer = () => {
                         </div>
 
                         {/* Schedule */}
-                        <ClinicHoursTable />
+                        <ClinicHoursTable closed={closed} />
                     </div>
                 </div>
 

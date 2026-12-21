@@ -1,5 +1,5 @@
 "use client";
-import { hours, sessionText, closedDay, hoursText } from '@/data/clinic';
+import { hours, sessionText, closedDay, formatHours } from '@/data/clinic';
 
 const ACCENT_DARK = '#0a8a85';
 const SURFACE = '#FFFFFF';
@@ -9,9 +9,10 @@ const LINE = '#E6E3DC';
 
 type ClinicHoursTableProps = {
   className?: string;
+  closed?: string;
 };
 
-export const ClinicHoursTable = ({ className = '' }: ClinicHoursTableProps) => {
+export const ClinicHoursTable = ({ className = '', closed = closedDay }: ClinicHoursTableProps) => {
   return (
     <div
       className={`rounded-2xl p-5 sm:p-6 md:p-8 ${className}`}
@@ -19,7 +20,7 @@ export const ClinicHoursTable = ({ className = '' }: ClinicHoursTableProps) => {
     >
       <h3 className="font-serif text-xl mb-6 text-center" style={{ color: TEXT }}>診療時間</h3>
       <table className="w-full table-fixed border-collapse text-center text-sm">
-        <caption className="sr-only">{hoursText}</caption>
+        <caption className="sr-only">{formatHours(closed)}</caption>
         <thead>
           <tr style={{ borderBottom: `1px solid ${LINE}` }}>
             <th className="w-[28%] px-1 py-3 text-[10px] font-normal sm:text-xs" style={{ color: TEXT_MUTED }}>診療時間</th>
@@ -45,7 +46,7 @@ export const ClinicHoursTable = ({ className = '' }: ClinicHoursTableProps) => {
       </table>
       <div className="mt-5 space-y-1 text-center text-xs" style={{ color: TEXT_MUTED }}>
         <p>★ 土日：{sessionText(hours[1])}</p>
-        <p style={{ color: ACCENT_DARK, fontWeight: 600 }}>休診日：{closedDay}</p>
+        <p style={{ color: ACCENT_DARK, fontWeight: 600 }}>休診日：{closed}</p>
       </div>
     </div>
   );

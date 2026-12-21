@@ -22,7 +22,8 @@ export const hours = [
 export const closedDay = '火曜日';
 export const sessionText = (day: typeof hours[number]) =>
   day.sessions.map(([start, end]) => start.replace(/^0/, '') + '–' + end).join(' / ');
-export const hoursText = hours.map(day => day.label + ' ' + sessionText(day)).join('、') + '（' + closedDay + '休診）';
+export const formatHours = (closed: string) => hours.map(day => day.label + ' ' + sessionText(day)).join('、') + '（' + closed + '休診）';
+export const hoursText = formatHours(closedDay);
 export const openingHoursSpecification = hours.flatMap(({ days, sessions }) =>
   sessions.map(([opens, closes]) => ({
     '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens, closes,

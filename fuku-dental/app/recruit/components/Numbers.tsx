@@ -1,7 +1,9 @@
+import { dh } from '../hygienist';
+
 export default function Numbers() {
   const items = [
-    { n: '30', unit: '分/日', label: '平均残業', sub: '固定残業代内に収まる設計' },
-    { n: '100', unit: '%', label: 'マニュアル完備', sub: '入職初日から迷わず動ける' },
+    { n: String(dh.overtimeHoursActual), unit: '時間程度', label: '月の総残業時間', sub: '歯科衛生士の場合' },
+    { n: String(dh.visits), unit: '人程度／日', label: 'メンテナンスの担当人数', sub: 'お一人あたり' + dh.maintenance },
     { n: '6', unit: 'ヶ月', label: '評価サイクル', sub: '○△×の明確な基準' },
     { n: '50', unit: '%', label: 'セミナー補助', sub: '医院承認分' },
     { n: '100,000', unit: '円', label: '出産／復職祝い金', sub: '各100,000円' },
@@ -10,10 +12,9 @@ export default function Numbers() {
     <section className="numbers" data-screen-label="Numbers">
       <div className="numbers-inner">
         <div className="numbers-head">
-          <div className="eyebrow">A Letter from the Director</div>
+          <div className="eyebrow">Working at F Dental</div>
           <h2 className="numbers-title">
-            ここで働いてよかった。<br/>
-            そう<em>思える場所</em>に、します。
+            数字で見る<em>働き方</em>
           </h2>
         </div>
         <div className="numbers-grid">
