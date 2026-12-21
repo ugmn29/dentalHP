@@ -3,12 +3,20 @@
   --teal: #056c6b;
   --line: #d2e0dd;
   --number: 'Baskerville', 'Times New Roman', serif;
-}
-.stage {
   container-type: inline-size;
   max-width: 100%;
   margin: auto;
   background: white;
+  font:
+    15px/1.8 'Hiragino Kaku Gothic ProN',
+    'Yu Gothic',
+    var(--font-noto-sans-jp),
+    sans-serif;
+  --serif: 'Hiragino Mincho ProN', 'Yu Mincho', var(--font-noto-serif-jp), serif;
+  font-feature-settings: normal;
+  color: var(--ink);
+  word-break: normal;
+  text-wrap: wrap;
 }
 .nav,
 .intro,
@@ -125,7 +133,7 @@
   color: #47736d;
 }
 .hero h1 {
-  font: 600 clamp(31px, 3.35cqw, 48px)/1.48 var(--serif);
+  font: 600 clamp(31px, 3.35cqw, 46px)/1.48 var(--serif);
   letter-spacing: 0.025em;
   margin: 24px 0 20px;
   white-space: nowrap;
@@ -593,18 +601,6 @@
     margin: 0 0 20px 5px;
   }
 }
-.stage {
-  font:
-    15px/1.8 'Hiragino Kaku Gothic ProN',
-    'Yu Gothic',
-    var(--font-noto-sans-jp),
-    sans-serif;
-  --serif: 'Hiragino Mincho ProN', 'Yu Mincho', var(--font-noto-serif-jp), serif;
-  font-feature-settings: normal;
-  color: var(--ink);
-  word-break: normal;
-  text-wrap: wrap;
-}
 .stage :is(button, summary, a):focus-visible {
   outline: 3px solid #d29843;
   outline-offset: 3px;
@@ -701,11 +697,9 @@
   .hero h1 {
     font-size: min(7.3cqw, 38px);
   }
-  .hero p br {
-    display: none;
-  }
   .hero p {
     line-break: strict;
+    font-size: min(3.85cqw, 14px);
   }
   .fact .holiday {
     line-height: 2.2;
@@ -717,6 +711,12 @@
   }
   .title {
     font-size: min(6.45cqw, 29px);
+  }
+  .contact .title {
+    font-size: min(6cqw, 29px);
+  }
+  .contact p span {
+    display: block;
   }
   .contact p br {
     display: none;

@@ -53,7 +53,8 @@ export default function Entry() {
       <div className={s.narrow}>
         <h2 className={s.title}>まずは、見学に来ませんか。</h2>
         <p>
-          「週休3日のシフトを知りたい」「診療室を見てみたい」
+          <span>「週休3日のシフトを知りたい」</span>
+          <span>「診療室を見てみたい」</span>
           <br />
           気になることから、お気軽にどうぞ。
         </p>
