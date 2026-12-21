@@ -1,0 +1,750 @@
+.stage {
+  --ink: #173748;
+  --teal: #056c6b;
+  --line: #d2e0dd;
+  --number: 'Baskerville', 'Times New Roman', serif;
+}
+.stage {
+  container-type: inline-size;
+  max-width: 100%;
+  margin: auto;
+  background: white;
+}
+.nav,
+.intro,
+.stats,
+.job {
+  width: min(88cqw, 1210px);
+  margin-inline: auto;
+}
+.nav,
+.word,
+.nav nav,
+.button,
+.kicker,
+.action,
+.intro,
+.stats,
+.job,
+.tabs,
+.fact {
+  display: flex;
+  align-items: center;
+}
+.nav {
+  height: 92px;
+  justify-content: space-between;
+}
+.word {
+  gap: 13px;
+  font-family: var(--serif);
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  line-height: 1.35;
+  font-size: 18px;
+}
+.word img {
+  width: 45px;
+  border-radius: 50%;
+}
+.word small {
+  font:
+    500 11px/1.6 'Hiragino Kaku Gothic ProN',
+    sans-serif;
+  letter-spacing: 0.13em;
+  display: block;
+  margin-top: 2px;
+}
+.nav nav {
+  gap: clamp(15px, 2.8cqw, 42px);
+  font-weight: 600;
+  font-size: 13px;
+}
+.button {
+  background: var(--teal);
+  color: white;
+  gap: 20px;
+  padding: 15px 26px;
+  border-radius: 100px;
+  justify-content: center;
+  line-height: 1.5;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.button svg {
+  width: 19px;
+  height: 19px;
+}
+.nav .button {
+  padding: 12px 23px;
+  font-size: 13px;
+}
+.kicker {
+  gap: 12px;
+  color: var(--teal);
+  font-size: 14px;
+  letter-spacing: 0.09em;
+  font-weight: 600;
+}
+.kicker:before {
+  content: '';
+  height: 1px;
+  background: currentColor;
+  width: 27px;
+}
+.hero {
+  position: relative;
+  background: linear-gradient(102deg, #fcfbf7 34%, #eff7f4);
+}
+.intro {
+  padding-block: clamp(40px, 4.5cqw, 68px);
+  gap: 4.5%;
+  position: relative;
+}
+.text {
+  flex: 1;
+  min-width: 0;
+}
+.group {
+  width: 52%;
+  position: relative;
+}
+.group img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px 95px 4px 4px;
+}
+.group figcaption {
+  font: italic 18px/1.3 var(--number);
+  letter-spacing: 0.025em;
+  position: absolute;
+  right: 0;
+  bottom: -30px;
+  color: #47736d;
+}
+.hero h1 {
+  font: 600 clamp(31px, 3.35cqw, 48px)/1.48 var(--serif);
+  letter-spacing: 0.025em;
+  margin: 24px 0 20px;
+  white-space: nowrap;
+}
+.hero h1 em {
+  color: var(--teal);
+  font-style: normal;
+  background: linear-gradient(transparent 82%, #cfe8e2 0);
+}
+.hero p {
+  font-size: clamp(14px, 1.13cqw, 16px);
+  line-height: 2.05;
+  color: #45616a;
+  letter-spacing: 0.02em;
+}
+.action {
+  gap: 24px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.minor {
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  gap: 14px;
+  align-items: center;
+  border-bottom: 1px solid currentColor;
+  padding: 5px 0;
+}
+.minor svg {
+  height: 15px;
+  width: 15px;
+  transform: rotate(90deg);
+}
+.stats {
+  padding: 32px 0;
+  justify-content: space-around;
+  border-bottom: 1px solid var(--line);
+}
+.fact {
+  flex: 1;
+  flex-direction: column;
+  line-height: 1.4;
+  gap: 6px;
+  position: relative;
+  text-align: center;
+}
+.fact + .fact:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6%;
+  height: 88%;
+  width: 1px;
+  background: var(--line);
+}
+.fact span {
+  font-size: 13px;
+  color: #536b73;
+  letter-spacing: 0.07em;
+}
+.fact strong {
+  font-size: clamp(17px, 1.6cqw, 23px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.fact b,
+.pay b {
+  font: 500 39px/1.15 var(--number);
+  color: var(--teal);
+  letter-spacing: -0.02em;
+  margin: 0 4px;
+}
+.job,
+.pale,
+.qa,
+.contact {
+  padding-block: clamp(60px, 7.2cqw, 98px);
+}
+.job {
+  gap: 8%;
+}
+.job img {
+  width: 41%;
+  aspect-ratio: 1.15;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.job > div {
+  flex: 1;
+}
+.label {
+  font:
+    600 11px/1.5 Arial,
+    sans-serif;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.label:before {
+  content: '';
+  display: inline-block;
+  flex: 0 0 22px;
+  height: 1px;
+  background: currentColor;
+}
+.title {
+  font: 600 clamp(26px, 2.6cqw, 38px)/1.55 var(--serif);
+  letter-spacing: 0.025em;
+  margin: 0 0 20px;
+}
+.job p,
+.copy {
+  color: #435c65;
+  line-height: 2.05;
+}
+.job p + p {
+  margin-top: 14px;
+}
+.pale {
+  background: #f3f7f6;
+}
+.narrow,
+.qa {
+  width: min(85cqw, 884px);
+  margin: auto;
+}
+.tabs {
+  gap: 15px;
+  margin-top: 24px;
+}
+.tabs button {
+  padding: 8px 24px;
+  border: 1px solid var(--teal);
+  font-size: 14px;
+  border-radius: 30px;
+  color: var(--teal);
+}
+.tabs button[aria-pressed='true'] {
+  background: var(--teal);
+  color: #fff;
+}
+.pay {
+  padding: 28px 0 8px;
+  line-height: 1.6;
+  font-size: 21px;
+  font-weight: 500;
+}
+.pay b {
+  font-size: 52px;
+}
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 20px 0 12px;
+  border: 1px solid var(--line);
+  background: white;
+}
+.breakdown > div {
+  padding: 19px 8px;
+  text-align: center;
+}
+.breakdown > div + div {
+  border-left: 1px solid var(--line);
+}
+.breakdown dt {
+  font-size: 12px;
+  color: #48645e;
+}
+.breakdown dd {
+  font-size: 17px;
+  font-weight: 600;
+}
+.fine {
+  font-size: 13px;
+  color: #52676c;
+  line-height: 1.9;
+}
+.conditions {
+  margin-top: 27px;
+}
+.conditions div {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  padding: 20px 0;
+  border-bottom: 1px solid #cadcd9;
+}
+.conditions div:first-child {
+  border-top: 1px solid #cadcd9;
+}
+.conditions dt {
+  font-weight: 600;
+}
+.conditions dd {
+  white-space: pre-line;
+}
+.qa details {
+  border-top: 1px solid var(--line);
+}
+.qa details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.qa summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  list-style: none;
+  font-weight: 600;
+  padding: 21px 3px;
+}
+.qa summary::-webkit-details-marker {
+  display: none;
+}
+.qa summary:before {
+  content: 'Q';
+  font: italic 25px var(--number);
+  color: var(--teal);
+}
+.qa summary:after {
+  content: '＋';
+  margin-left: auto;
+}
+.qa details[open] summary:after {
+  content: '−';
+}
+.qa details p {
+  margin: 0 15px 24px 41px;
+  line-height: 2;
+}
+.contact {
+  background: #14394a;
+  color: white;
+  text-align: center;
+}
+.contact p {
+  color: #e2eded;
+}
+.contact .button {
+  display: inline-flex;
+  background: #a6e5d4;
+  color: #14394a;
+  margin: 25px auto;
+}
+.contact small {
+  display: block;
+  color: #e4eeee;
+}
+@container (max-width:1000px) {
+  .nav,
+  .intro,
+  .stats,
+  .job {
+    width: 91cqw;
+  }
+  .nav nav > a:not(.button) {
+    display: none;
+  }
+  .intro {
+    gap: 3%;
+  }
+  .hero h1 {
+    font-size: 3.6cqw;
+    margin: 16px 0;
+  }
+  .group {
+    width: 49%;
+  }
+  .action {
+    gap: 13px;
+    margin-top: 20px;
+  }
+  .action .button {
+    padding: 13px 18px;
+  }
+  .hero p {
+    font-size: 13px;
+  }
+  .fact b {
+    font-size: 33px;
+  }
+  .group img {
+    border-radius: 4px 55px 4px 4px;
+  }
+  .word {
+    font-size: 16px;
+  }
+}
+@container (max-width:760px) {
+  .nav {
+    height: 67px;
+  }
+  .word {
+    font-size: 14px;
+    gap: 7px;
+  }
+  .word small {
+    font-size: 9px;
+  }
+  .word img {
+    width: 31px;
+  }
+  .nav .button {
+    padding: 10px 13px;
+    font-size: 11px;
+    gap: 6px;
+  }
+  .nav .button svg {
+    display: none;
+  }
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 26px 0 0;
+    gap: 0;
+  }
+  .text {
+    display: contents;
+  }
+  .kicker {
+    order: 0;
+    font-size: 12px;
+    letter-spacing: 0.025em;
+  }
+  .kicker:before {
+    width: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(25px, 7.3cqw, 38px);
+    margin: 13px 0 18px;
+    line-height: 1.42;
+    order: 1;
+  }
+  .group {
+    width: 100%;
+    order: 2;
+  }
+  .group figcaption {
+    display: none;
+  }
+  .group img {
+    border-radius: 2px 42px 2px 2px;
+  }
+  .hero p {
+    order: 3;
+    margin-top: 14px;
+    line-height: 1.85;
+  }
+  .intro .action {
+    order: 4;
+    margin: 17px 0 23px;
+    justify-content: flex-start;
+    gap: 18px;
+  }
+  .action .button {
+    font-size: 13px;
+    padding: 12px 19px;
+    gap: 11px;
+  }
+  .minor {
+    font-size: 12px;
+    gap: 8px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 10px 0;
+  }
+  .fact {
+    padding: 15px 0;
+    gap: 3px;
+  }
+  .fact span {
+    font-size: 11px;
+  }
+  .fact b {
+    font-size: 31px;
+  }
+  .fact strong {
+    font-size: 16px;
+  }
+  .fact:nth-child(odd):before {
+    display: none;
+  }
+  .fact:nth-child(even):before {
+    display: block;
+  }
+  .job,
+  .pale,
+  .qa,
+  .contact {
+    padding-block: 48px;
+  }
+  .job {
+    flex-direction: column;
+    align-items: start;
+    gap: 22px;
+  }
+  .job img {
+    width: 100%;
+    aspect-ratio: 1.5;
+    order: 2;
+  }
+  .job p,
+  .copy,
+  .conditions,
+  .qa,
+  .contact p {
+    font-size: 14px;
+  }
+  .title {
+    font-size: 25px;
+  }
+  .breakdown {
+    display: block;
+    padding: 10px 15px;
+  }
+  .breakdown > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px;
+  }
+  .breakdown > div + div {
+    border-left: 0;
+    border-top: 1px solid #dfebea;
+  }
+  .breakdown dt {
+    font-size: 12px;
+  }
+  .breakdown dd {
+    font-size: 14px;
+  }
+  .conditions div {
+    display: block;
+    padding: 14px 0;
+  }
+  .conditions dt {
+    margin-bottom: 5px;
+    color: var(--teal);
+  }
+  .pay {
+    font-size: 16px;
+  }
+  .pay b {
+    font-size: 42px;
+  }
+  .fine {
+    font-size: 12px;
+  }
+  .tabs button {
+    padding: 7px 15px;
+    font-size: 13px;
+  }
+  .tabs {
+    gap: 8px;
+  }
+  .qa summary {
+    gap: 12px;
+  }
+  .qa details p {
+    margin: 0 0 20px 5px;
+  }
+}
+.stage {
+  font:
+    15px/1.8 'Hiragino Kaku Gothic ProN',
+    'Yu Gothic',
+    var(--font-noto-sans-jp),
+    sans-serif;
+  --serif: 'Hiragino Mincho ProN', 'Yu Mincho', var(--font-noto-serif-jp), serif;
+  font-feature-settings: normal;
+  color: var(--ink);
+  word-break: normal;
+  text-wrap: wrap;
+}
+.stage :is(button, summary, a):focus-visible {
+  outline: 3px solid #d29843;
+  outline-offset: 3px;
+}
+.stage :is(a, button):hover {
+  opacity: 0.82;
+}
+.stage svg {
+  stroke-width: 1.6;
+}
+.holiday {
+  line-height: 1.98;
+}
+.word img {
+  height: auto;
+}
+.more {
+  padding-top: clamp(42px, 5cqw, 70px);
+}
+.more > details > summary,
+.extra > summary {
+  list-style: none;
+  padding: 20px 2px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 600;
+  color: var(--teal);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.more > details > summary {
+  width: min(85cqw, 884px);
+  margin: auto;
+}
+.more > details:first-child > summary {
+  border-top: 1px solid var(--line);
+}
+.more > details > summary::-webkit-details-marker,
+.extra > summary::-webkit-details-marker {
+  display: none;
+}
+.more > details > summary:after,
+.extra > summary:after {
+  content: '＋';
+}
+.more > details[open] > summary:after,
+.extra[open] > summary:after {
+  content: '−';
+}
+.extra[open] {
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.extra ul {
+  list-style: disc;
+  padding-left: 1.4em;
+  font-size: 14px;
+  margin-top: 20px;
+}
+.extra .conditions {
+  margin: 0;
+}
+.extra .conditions div:first-child {
+  border: 0;
+}
+.email {
+  display: block;
+  margin: 18px auto 0;
+  color: white;
+  border-bottom: 1px solid currentColor;
+  font-size: 13px;
+}
+.contact form {
+  background: white;
+  color: var(--ink);
+  text-align: left;
+  margin-top: 25px;
+}
+.contact form p {
+  color: #465f67;
+}
+.contact form a {
+  text-decoration: underline;
+}
+.contact form span {
+  white-space: normal;
+}
+.contact .button {
+  white-space: normal;
+}
+@container (max-width:760px) {
+  .hero h1 {
+    font-size: min(7.3cqw, 38px);
+  }
+  .hero p br {
+    display: none;
+  }
+  .hero p {
+    line-break: strict;
+  }
+  .fact .holiday {
+    line-height: 2.2;
+  }
+  .tabs button {
+    font-size: clamp(11px, 3.32cqw, 14px);
+    padding: 8px 3cqw;
+    white-space: nowrap;
+  }
+  .title {
+    font-size: min(6.45cqw, 29px);
+  }
+  .contact p br {
+    display: none;
+  }
+  .stage .pay {
+    font-size: clamp(14px, 4cqw, 16px);
+  }
+  .contact .button {
+    font-size: 13px;
+    padding-inline: 17px;
+  }
+  .more > details > summary,
+  .extra > summary {
+    font-size: 14px;
+  }
+}
+@container (max-width:365px) {
+  .intro .action {
+    gap: 12px;
+  }
+  .action .button {
+    padding-inline: 13px;
+    gap: 7px;
+  }
+  .kicker {
+    font-size: 11px;
+  }
+  .fact strong {
+    font-size: 14px;
+  }
+}
