@@ -1,10 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, ClipboardList,
-  Compass, MapPin, MessageCircleQuestion, Phone, Wallet,
-} from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { clinic, tel } from '@/data/clinic';
@@ -31,18 +27,16 @@ export const metadata: Metadata = {
 };
 
 const contents = [
-  { id: 'whitening-methods', label: '選び方', icon: Compass },
-  { id: 'whitening-cost', label: '料金・プラン', icon: Wallet },
-  { id: 'flow', label: '施術の流れ', icon: ClipboardList },
-  { id: 'faq', label: 'よくある質問', icon: MessageCircleQuestion },
+  { id: 'whitening-methods', label: '選び方' },
+  { id: 'whitening-cost', label: '料金・プラン' },
+  { id: 'flow', label: '施術の流れ' },
+  { id: 'faq', label: 'よくある質問' },
 ];
 
 function BookingLink() {
   return (
     <a href={WEB_RESERVATION_URL} className={styles.book} target="_blank" rel="noopener noreferrer">
-      <CalendarDays aria-hidden="true" />
       {bookingLabel}
-      <ArrowUpRight aria-hidden="true" />
     </a>
   );
 }
@@ -58,24 +52,20 @@ function WhiteningHero() {
           </h1>
           <p className={styles.headline}><em>自然な白さ</em>で、<br />もっと笑顔に。</p>
           <div className={styles.intro}>
-            <p><MapPin size={18} aria-hidden="true" />豊洲駅 6a出口 徒歩2分</p>
+            <p>豊洲駅 6a出口 徒歩2分</p>
             <p>オフィス {whiteningFees.office} <span>／</span> ホーム {whiteningFees.home} <small>（税込）</small></p>
           </div>
           <div className={styles.actions}>
             <BookingLink />
             <a href="#whitening-cost" className={styles.priceLink}>
-              料金・プランを見る <ChevronDown aria-hidden="true" />
+              料金・プランを見る
             </a>
           </div>
         </div>
       </section>
       <nav aria-label="ホワイトニングのページ内メニュー" className={styles.nav}>
-        {contents.map(({ id, label, icon: Icon }) => (
-          <a key={id} href={'#' + id}>
-            <Icon strokeWidth={1.45} aria-hidden="true" />
-            {label}
-            <ChevronDown size={16} aria-hidden="true" />
-          </a>
+        {contents.map(({ id, label }) => (
+          <a key={id} href={'#' + id}>{label}</a>
         ))}
       </nav>
     </>
@@ -156,8 +146,8 @@ function Questions() {
           ))}
         </div>
         <div className={styles.links}>
-          <Link href="/whitening/safety" className={styles.textLink}>しみる症状と注意点<ArrowRight aria-hidden="true" /></Link>
-          <Link href="/whitening/duration" className={styles.textLink}>白さの変化と持続期間<ArrowRight aria-hidden="true" /></Link>
+          <Link href="/whitening/safety" className={styles.textLink}>しみる症状と注意点</Link>
+          <Link href="/whitening/duration" className={styles.textLink}>白さの変化と持続期間</Link>
         </div>
       </div>
     </section>
@@ -174,7 +164,7 @@ function Consultation() {
           <p>どの方法にするかは、受診後に決められます。<br />お急ぎの方は、お電話でご相談ください。</p>
           <div className={styles.actions}>
             <BookingLink />
-            <a className={styles.priceLink} href={tel}><Phone aria-hidden="true" />{clinic.phone}</a>
+            <a className={styles.priceLink} href={tel}>{clinic.phone}</a>
           </div>
         </div>
       </section>
@@ -182,11 +172,10 @@ function Consultation() {
         <Link href="/doctor">
           <Image width={74} height={74} src="/images/pages/homepage/豊洲-歯科-院長-福永真大.webp" alt="" />
           <span>この記事の監修者<strong>院長・歯科医師　{clinic.director}</strong></span>
-          <ArrowRight size={17} aria-hidden="true" />
         </Link>
         <div>
           <p>参考文献</p>
-          {sources.map(source => <a key={source.url} href={source.url}>{source.title}<ArrowUpRight size={14} aria-hidden="true" /></a>)}
+          {sources.map(source => <a key={source.url} href={source.url}>{source.title}</a>)}
         </div>
       </aside>
     </>
@@ -202,7 +191,7 @@ export default function WhiteningPage() {
   };
   return (
     <>
-      <Header />
+      <Header textOnlyActions />
       <main className={styles.page}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
         <WhiteningHero />
@@ -212,7 +201,7 @@ export default function WhiteningPage() {
         <Questions />
         <Consultation />
       </main>
-      <Footer bookingLabel={bookingLabel} />
+      <Footer bookingLabel={bookingLabel} textOnlyActions />
     </>
   );
 }

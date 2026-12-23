@@ -15,7 +15,7 @@ const primaryNavLinks = [
     { name: "アクセス", href: "/access" },
 ];
 
-export const Header = () => {
+export const Header = ({ textOnlyActions = false }: { textOnlyActions?: boolean }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isMobileTreatmentOpen, setIsMobileTreatmentOpen] = useState(false);
     const [isMobileConcernsOpen, setIsMobileConcernsOpen] = useState(false);
@@ -181,10 +181,10 @@ export const Header = () => {
                             rel="noopener noreferrer"
                             className="w-full bg-[#395b45] text-white py-4 rounded-full font-bold shadow-[0_4px_0_#2d4835] active:shadow-none active:translate-y-[4px] transition-all flex justify-center items-center gap-2 text-lg"
                         >
-                            <Calendar size={22} /> ネット予約をする
+                            {!textOnlyActions && <Calendar size={22} />}ネット予約をする
                         </a>
                         <a href={tel} className="w-full bg-white border-2 border-[#395b45] text-[#395b45] py-4 rounded-full font-bold shadow-sm flex justify-center items-center gap-2 text-lg">
-                            <Phone size={22} /> {clinic.phone}
+                            {!textOnlyActions && <Phone size={22} />}{clinic.phone}
                         </a>
                     </div>
                 </div>

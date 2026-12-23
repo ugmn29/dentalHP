@@ -10,9 +10,10 @@ const LINE = '#E6E3DC';
 type ClinicHoursTableProps = {
   className?: string;
   closed?: string;
+  weekendMark?: string;
 };
 
-export const ClinicHoursTable = ({ className = '', closed = closedDay }: ClinicHoursTableProps) => {
+export const ClinicHoursTable = ({ className = '', closed = closedDay, weekendMark = '★' }: ClinicHoursTableProps) => {
   return (
     <div
       className={`rounded-2xl p-5 sm:p-6 md:p-8 ${className}`}
@@ -38,14 +39,14 @@ export const ClinicHoursTable = ({ className = '', closed = closedDay }: ClinicH
             <tr key={start} style={index === 0 ? { borderBottom: '1px solid ' + LINE } : undefined}>
               <td className="whitespace-nowrap px-1 py-4 text-[10px] sm:text-xs" style={{ color: TEXT_MUTED }}>{start}–{end}</td>
               <td>●</td><td style={{ opacity: 0.4 }}>−</td><td>●</td><td>●</td><td>●</td>
-              <td className="text-xs sm:text-sm" style={{ color: ACCENT_DARK }}>★</td>
-              <td className="text-xs sm:text-sm" style={{ color: ACCENT_DARK }}>★</td>
+              <td className="text-xs sm:text-sm" style={{ color: ACCENT_DARK }}>{weekendMark}</td>
+              <td className="text-xs sm:text-sm" style={{ color: ACCENT_DARK }}>{weekendMark}</td>
             </tr>
           ))}
         </tbody>
       </table>
       <div className="mt-5 space-y-1 text-center text-xs" style={{ color: TEXT_MUTED }}>
-        <p>★ 土日：{sessionText(hours[1])}</p>
+        <p>{weekendMark} 土日：{sessionText(hours[1])}</p>
         <p style={{ color: ACCENT_DARK, fontWeight: 600 }}>休診日：{closed}</p>
       </div>
     </div>

@@ -40,7 +40,13 @@ const aboutLinks = [
     { name: "採用情報", link: "/recruit" },
 ];
 
-export const Footer = ({ closed, bookingLabel = 'ネット予約をする' }: { closed?: string; bookingLabel?: string }) => {
+type FooterProps = {
+    closed?: string;
+    bookingLabel?: string;
+    textOnlyActions?: boolean;
+};
+
+export const Footer = ({ closed, bookingLabel = 'ネット予約をする', textOnlyActions = false }: FooterProps) => {
     return (
         <>
             <footer className="font-sans" style={{ background: PAGE_BG, color: TEXT, borderTop: `1px solid ${LINE}` }}>
@@ -65,14 +71,14 @@ export const Footer = ({ closed, bookingLabel = 'ネット予約をする' }: { 
                                     <span style={{ color: ACCENT_DARK }}>●</span> 豊洲駅 6a出口 徒歩2分
                                 </p>
                                 <a href={tel} className="inline-flex items-center gap-2 mt-4 text-sm font-medium" style={{ color: ACCENT_DARK }}>
-                                    <Phone size={16} />
+                                    {!textOnlyActions && <Phone size={16} />}
                                     {clinic.phone}
                                 </a>
                             </div>
                         </div>
 
                         {/* Schedule */}
-                        <ClinicHoursTable closed={closed} />
+                        <ClinicHoursTable closed={closed} weekendMark={textOnlyActions ? '※' : undefined} />
                     </div>
                 </div>
 
@@ -162,7 +168,7 @@ export const Footer = ({ closed, bookingLabel = 'ネット予約をする' }: { 
                     className="flex h-[56px] w-full max-w-[520px] items-center justify-center gap-3 rounded-[18px] px-5 text-[16px] font-bold tracking-[0.08em] text-white shadow-[0_8px_0_#066b67] transition active:translate-y-[3px] active:shadow-[0_5px_0_#066b67]"
                     style={{ background: ACCENT_DARK }}
                 >
-                    <CalendarCheck size={24} />
+                    {!textOnlyActions && <CalendarCheck size={24} />}
                     <span className="whitespace-nowrap">{bookingLabel}</span>
                 </a>
             </div>
