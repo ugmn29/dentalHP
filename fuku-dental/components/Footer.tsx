@@ -40,7 +40,7 @@ const aboutLinks = [
     { name: "採用情報", link: "/recruit" },
 ];
 
-export const Footer = ({ closed }: { closed?: string }) => {
+export const Footer = ({ closed, bookingLabel = 'ネット予約をする' }: { closed?: string; bookingLabel?: string }) => {
     return (
         <>
             <footer className="font-sans" style={{ background: PAGE_BG, color: TEXT, borderTop: `1px solid ${LINE}` }}>
@@ -163,7 +163,7 @@ export const Footer = ({ closed }: { closed?: string }) => {
                     style={{ background: ACCENT_DARK }}
                 >
                     <CalendarCheck size={24} />
-                    <span className="whitespace-nowrap">ネット予約をする</span>
+                    <span className="whitespace-nowrap">{bookingLabel}</span>
                 </a>
             </div>
         </>

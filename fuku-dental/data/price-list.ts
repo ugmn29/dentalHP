@@ -23,6 +23,14 @@ export const restorationFees = {
   goldMolarCrown: '¥220,000',
 } as const;
 
+export const whiteningFees = {
+  officeThree: '¥99,000',
+  dual: '¥66,000',
+  home: '¥36,500',
+  office: '¥36,500',
+  internal: '¥44,000',
+} as const;
+
 export const priceCategories: PriceCategory[] = [
   {
     id: 'lab-work',
@@ -112,11 +120,11 @@ export const priceCategories: PriceCategory[] = [
     id: 'whitening',
     title: 'ホワイトニング',
     items: [
-      { name: 'オフィスホワイトニング３回', price: '¥99,000' },
-      { name: 'オフィスホワイトニング＋ホームホワイトニング', price: '¥66,000' },
-      { name: 'ホームホワイトニング', price: '¥36,500' },
-      { name: 'オフィスホワイトニング', price: '¥36,500' },
-      { name: 'ウォーキングブリーチ', price: '¥44,000' },
+      { name: 'オフィスホワイトニング３回', price: whiteningFees.officeThree },
+      { name: 'オフィスホワイトニング＋ホームホワイトニング', price: whiteningFees.dual },
+      { name: 'ホームホワイトニング', price: whiteningFees.home },
+      { name: 'オフィスホワイトニング', price: whiteningFees.office },
+      { name: 'ウォーキングブリーチ', price: whiteningFees.internal },
     ],
   },
   {
