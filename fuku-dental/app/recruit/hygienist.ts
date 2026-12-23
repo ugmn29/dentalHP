@@ -11,7 +11,7 @@ export const dh = {
   overtimePay: 25000,
   overtimeHours: 10,
   plans: [
-    { daysOff: 2, base: 220000, merit: 50000, position: 10000, attendance: 10000 },
+    { daysOff: 2, base: 220000, merit: 55000, position: 10000, attendance: 10000 },
     { daysOff: 3, base: 176000, merit: 58000, position: 8000, attendance: 8000 },
   ],
 } as const;
