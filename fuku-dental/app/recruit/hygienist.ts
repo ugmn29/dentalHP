@@ -5,6 +5,7 @@ export const dh = {
   weekday: ['9:40', '19:00'],
   weekend: ['8:40', '17:10'],
   trial: '試用期間6ヶ月。期間中も給与・支給条件は同じです。',
+  minimumAnnualDaysOff: 120,
   overtimeHoursActual: 1,
   visits: 8,
   maintenance: '45〜60分',
