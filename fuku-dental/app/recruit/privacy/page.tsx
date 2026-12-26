@@ -15,13 +15,13 @@ export default function RecruitPrivacyPage() {
           <h1 className="text-4xl md:text-5xl font-bold text-[#0a8a85] mb-4">
             プライバシーポリシー
           </h1>
-          <p className="text-gray-600">採用応募者向け 個人情報保護方針</p>
+          <p className="text-gray-600">見学・採用応募者向け 個人情報保護方針</p>
         </div>
 
         <div className="prose prose-lg max-w-none">
           <section className="mb-12">
             <p className="text-gray-700 leading-relaxed">
-              Fデンタルオフィス 豊洲プライムスクエア院（以下「当院」といいます。）は、当院の採用応募フォームを通じて取得する個人情報を、以下のとおり適切に取り扱います。
+              Fデンタルオフィス 豊洲プライムスクエア院（以下「当院」といいます。）は、当院の見学・応募フォームを通じて取得する個人情報を、以下のとおり適切に取り扱います。
             </p>
           </section>
 
@@ -30,7 +30,7 @@ export default function RecruitPrivacyPage() {
               1. 取得する個人情報
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              氏名、メールアドレス、電話番号、歯科衛生士免許情報、臨床経験、希望雇用形態、その他応募者がフォームに記入した情報を取得します。
+              見学・応募のご希望、希望職種、お名前、返信先メールアドレス、任意でご記入いただいたメッセージを取得します。
             </p>
           </section>
 
@@ -39,7 +39,7 @@ export default function RecruitPrivacyPage() {
               2. 利用目的
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              取得した個人情報は、当院の採用選考および応募者への連絡のみに利用し、それ以外の目的には使用いたしません。
+              取得した個人情報は、見学の日程調整、ご質問への回答、採用選考およびこれらに関するご連絡のみに利用します。見学のお申し込みだけで選考を始めることはありません。
             </p>
           </section>
 
@@ -48,7 +48,7 @@ export default function RecruitPrivacyPage() {
               3. 第三者への提供
             </h2>
             <p className="text-gray-700 leading-relaxed">
-              法令に基づく場合を除き、応募者の同意なく第三者に提供することはありません。
+              受付と院内へのメール通知には、Cloudflare および Google のサービスを利用します。法令に基づく場合を除き、ご本人の同意なく第三者に提供することはありません。
             </p>
           </section>
 
@@ -87,7 +87,7 @@ export default function RecruitPrivacyPage() {
 
           <section className="mt-12 text-right">
             <p className="text-gray-600">
-              制定日: 2026年5月1日
+              2026年5月1日 制定　2026年12月26日 改定
             </p>
           </section>
         </div>

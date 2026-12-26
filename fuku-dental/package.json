@@ -9,7 +9,7 @@
     "postbuild": "node scripts/write-deployment-metadata.mjs",
     "start": "next start",
     "lint": "eslint",
-    "test:attribution": "node --test --experimental-strip-types scripts/reservation-attribution.test.mjs"
+    "test:attribution": "node --test --experimental-strip-types scripts/reservation-attribution.test.mjs scripts/recruit-*.test.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",

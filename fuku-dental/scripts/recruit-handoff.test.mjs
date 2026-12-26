@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import { test, afterEach } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
-import { trackRecruitLineClick } from '../lib/analytics.ts';
+import { trackRecruitLineClick, trackRecruitReceipt } from '../lib/analytics.ts';
 
 afterEach(() => { delete globalThis.window; });
 
@@ -67,4 +67,21 @@ test('respect analytics opt-out or unavailable storage without interrupting appl
     trackRecruitLineClick();
     assert.deepEqual(events,[]);
   }
+});
+
+test('only a confirmed hygienist application counts towards the DH goal', () => {
+  const {w, events} = setup('/recruit');
+  const receipt = { id:'test', accepted:true, intent:'apply', job:'dh' };
+  trackRecruitReceipt({...receipt, accepted:false},'test');
+  trackRecruitReceipt(receipt, 'another');
+  trackRecruitReceipt({...receipt, job:'unknown'},'test');
+  assert.equal(events.length,0);
+  trackRecruitReceipt({...receipt,intent:'visit'}, 'test');
+  trackRecruitReceipt({...receipt,job:'assistant'}, 'test');
+  trackRecruitReceipt(receipt, 'test');
+  assert.deepEqual(events.map(e=>e[1]),['recruit_visit_complete','assistant_application_complete','dh_application_complete']);
+  assert.ok(!JSON.stringify(events).includes('test'));
+  w.navigator.globalPrivacyControl = true;
+  trackRecruitReceipt(receipt,'test');
+  assert.equal(events.length,3);
 });

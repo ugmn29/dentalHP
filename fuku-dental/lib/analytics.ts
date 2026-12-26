@@ -65,6 +65,24 @@ export function trackContactClick({
 // This contact button is shared by applicants and visitors, not a completed application.
 // No message, applicant data, outbound URL or raw search parameters are accepted here.
 export function trackRecruitLineClick() {
+  sendRecruitEvent('recruit_line_click');
+}
+
+export function trackRecruitReceipt(receipt: {
+  accepted: boolean; id: string; job: string; intent: string;
+}, expectedId: string) {
+  if (receipt.accepted !== true || !expectedId || receipt.id !== expectedId) return;
+  if (receipt.intent === 'apply' && receipt.job === 'dh') {
+    sendRecruitEvent('dh_application_complete');
+  } else if (receipt.intent === 'apply' && receipt.job === 'assistant') {
+    sendRecruitEvent('assistant_application_complete');
+  } else if (receipt.intent === 'visit') {
+    sendRecruitEvent('recruit_visit_complete');
+  }
+}
+
+function sendRecruitEvent(event: 'recruit_line_click' | 'dh_application_complete' |
+  'assistant_application_complete' | 'recruit_visit_complete') {
   try {
     const w = getAnalyticsWindow();
     if (!w?.gtag || !w.fDentalPageInfo || w.location.origin !== 'https://fshika.com' ||
@@ -74,7 +92,7 @@ export function trackRecruitLineClick() {
         (w.navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return;
     const page = w.fDentalPageInfo(w.location.href);
     if (!page || page.page_path !== '/recruit') return;
-    w.gtag('event', 'recruit_line_click', { ...page, send_to: GA_MEASUREMENT_ID });
+    w.gtag('event', event, { ...page, send_to: GA_MEASUREMENT_ID });
   } catch {
     // Analytics failures must not interrupt the native link.
   }
