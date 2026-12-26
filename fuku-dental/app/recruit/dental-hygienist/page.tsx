@@ -6,12 +6,14 @@ import { RecruitFrame, GuideLinks, publisher, pageMeta } from '../components/Rec
 import Entry from '../components/Entry';
 import Requirements from '../components/Requirements';
 import { jobPath, guidePath, team, guides, guideHref } from '../guide/catalog';
-import { dh, dhPlans, dhDescription, dhPay, dhFixed } from '../hygienist';
+import { dh, dhPlans, dhPay, dhFixed } from '../hygienist';
 import s from '../hiring.module.css';
 import g from '../guide/editorial.module.css';
 
 const title = '豊洲の歯科衛生士求人（正職員）｜週休2日・3日を選べます';
-export const metadata = pageMeta(jobPath, title, dhDescription, team);
+const description = '東京都江東区・豊洲駅徒歩2分。歯科衛生士の正職員を' + dh.openings + '名募集。'
+  + dhPay + '、歩合給は別途支給。担当制のメンテナンス、小児矯正のMFTやホワイトニングの仕事を紹介します。LINE・フォームから医院見学も申し込めます。';
+export const metadata = pageMeta(jobPath, title, description, team);
 
 const schema = {
   '@type': 'JobPosting',
