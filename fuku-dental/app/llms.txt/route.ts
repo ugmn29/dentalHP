@@ -1,3 +1,4 @@
+import { guides, guideHref, guidePath, guideTitle, jobPath } from '../recruit/guide/catalog';
 import { clinic, address, hoursText } from '@/data/clinic';
 import { treatmentGuides } from '@/data/treatment-guides';
 
@@ -41,6 +42,12 @@ export function GET() {
       lines.push(link(path, guide.title, guide.question));
     }
   }
+  lines.push('', '## 採用情報', '',
+    link('/recruit', '採用トップ', '募集職種と医院の紹介'),
+    link(jobPath, '歯科衛生士の求人', '豊洲院の正職員の募集要項、仕事内容、見学・応募窓口'),
+    link(guidePath, guideTitle, '医院見学と働き方の記事一覧'),
+    ...guides.map(g => link(guideHref(g.slug), g.heading.join(''), g.summary)),
+  );
   lines.push('', '## Optional', '', link('/facilities', '院内設備', '診療環境と検査機器'), link('/blog', 'ブログ', '医院からのお知らせと解説'), '');
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

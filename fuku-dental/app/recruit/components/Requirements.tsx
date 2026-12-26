@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, type ReactNode } from 'react';
 import { address, clinic } from '@/data/clinic';
 import { dh, dhPlans, yen } from '../hygienist';
@@ -18,7 +20,7 @@ function Conditions({ rows }: { rows: Row[] }) {
   );
 }
 
-export default function Requirements() {
+export default function Requirements({ hygienistOnly = false }: { hygienistOnly?: boolean }) {
   const [index, setIndex] = useState(0);
   const plan = dhPlans[index];
   const location = clinic.name + '（変更の範囲：医院が指定する場所）';
@@ -140,11 +142,13 @@ export default function Requirements() {
           <Conditions rows={[['通勤手当', '実費（上限20,000円）'], ...benefits]} />
           <Benefits />
         </details>
-        <details className={s.extra} id="assistant">
-          <summary>歯科助手・受付の募集要項</summary>
-          <Conditions rows={[...assistant, ...benefits]} />
-          <Benefits />
-        </details>
+        {!hygienistOnly && (
+          <details className={s.extra} id="assistant">
+            <summary>歯科助手・受付の募集要項</summary>
+            <Conditions rows={[...assistant, ...benefits]} />
+            <Benefits />
+          </details>
+        )}
       </div>
     </section>
   );

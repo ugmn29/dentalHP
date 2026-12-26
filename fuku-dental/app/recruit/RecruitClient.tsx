@@ -18,6 +18,8 @@ import Career from './components/Career';
 import Honest from './components/Honest';
 import FAQ from './components/FAQ';
 import Entry from './components/Entry';
+import { guidePath, jobPath } from './guide/catalog';
+import g from './guide/editorial.module.css';
 import s from './hiring.module.css';
 
 export default function RecruitClient() {
@@ -42,6 +44,10 @@ export default function RecruitClient() {
         </header>
         <main>
           <Hero />
+          <nav aria-label="歯科衛生士の求人" className={g.hub}>
+            <Link href={jobPath}>歯科衛生士の採用ページ <ArrowRight aria-hidden /></Link>
+            <Link href={guidePath}>歯科衛生士の求人ガイド <ArrowRight aria-hidden /></Link>
+          </nav>
           <section id="job" className={s.job}>
             <Image
               src="/images/pages/facilities/private-treatment-room.webp"
