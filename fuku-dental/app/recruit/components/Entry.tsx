@@ -22,7 +22,7 @@ export default function Entry() {
   const requestId = useRef('');
   const visit = intent === 'visit';
   const topic = visit ? '見学の希望日・ご質問' : '入職希望時期・ご質問';
-  const kind = visit ? '見学' : '応募';
+  const submitLabel = visit ? '見学を申し込む' : '応募する';
 
   function jump() {
     requestAnimationFrame(() => {
@@ -64,6 +64,10 @@ export default function Entry() {
         body: JSON.stringify({ ...data, id, intent, job, consent }),
         signal: AbortSignal.timeout(30000),
       });
+      if (response.status === 429) {
+        setError('ただいま受付が混み合っています。少し時間をおくか、LINEからご連絡ください。');
+        return;
+      }
       if (response.status === 400) {
         setError('入力内容を確認し、お名前とメールアドレスを修正してください。');
         return;
@@ -89,7 +93,7 @@ export default function Entry() {
       <div className={f.layout}>
         <div className={f.intro}>
           <h2 className={s.title}>見学だけでも、<br />お待ちしています。</h2>
-          <p>「週休3日のシフトを知りたい」<br />「小児矯正の現場を見てみたい」</p>
+          <p><span>「週休3日のシフトを知りたい」</span><br /><span>「小児矯正の現場を見てみたい」</span></p>
           <p>気になることから、お気軽にどうぞ。</p>
           <a href="https://lin.ee/7d04P9x" className={s.button} target="_blank" rel="noopener noreferrer"
             onClick={trackRecruitLineClick}
@@ -160,7 +164,7 @@ export default function Entry() {
               </dl>
               {error && <p role="alert">{error}</p>}
               <button className={f.primary} type="button" disabled={pending} onClick={send}>
-                {pending ? '送信中…' : kind + (visit ? 'を申し込む' : 'する')}<ArrowRight aria-hidden />
+                {pending ? '送信中…' : submitLabel}<ArrowRight aria-hidden />
               </button>
               <button className={f.edit} type="button" disabled={pending} onClick={() => change('edit')}>入力内容を修正する</button>
             </div>
