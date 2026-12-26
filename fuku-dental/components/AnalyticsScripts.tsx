@@ -24,6 +24,12 @@ export function AnalyticsScripts() {
               var medium = url.searchParams.get('utm_medium');
               if (['google','meta','facebook','instagram','yahoo','line','bing'].includes(source)) clean.searchParams.set('utm_source', source);
               if (['cpc','ppc','paid_social','social','organic','referral'].includes(medium)) clean.searchParams.set('utm_medium', medium);
+              // Allow only the named recruitment campaign on its own landing page.
+              if (url.pathname === '/recruit' && source === 'google' && medium === 'cpc' &&
+                  ['utm_source', 'utm_medium', 'utm_campaign'].every(function(k) { return url.searchParams.getAll(k).length === 1; }) &&
+                  url.searchParams.get('utm_campaign') === 'toyosu_dh_202701') {
+                clean.searchParams.set('utm_campaign', 'toyosu_dh_202701');
+              }
               var referrer = '';
               try {
                 if (document.referrer) referrer = new URL(document.referrer).origin + '/';

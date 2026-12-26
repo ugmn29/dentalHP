@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
+import { trackRecruitLineClick } from '@/lib/analytics';
 import { clinic } from '@/data/clinic';
 import { dh } from '../hygienist';
 import s from '../hiring.module.css';
@@ -58,7 +59,16 @@ export default function Entry() {
           <br />
           気になることから、お気軽にどうぞ。
         </p>
-        <a href={LINE_URL} className={s.button} target="_blank" rel="noopener noreferrer">
+        <a
+          href={LINE_URL}
+          className={s.button}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={trackRecruitLineClick}
+          onAuxClick={(event) => {
+            if (event.button === 1) trackRecruitLineClick();
+          }}
+        >
           LINEで見学・応募を相談する <ArrowRight aria-hidden />
         </a>
         <small>
