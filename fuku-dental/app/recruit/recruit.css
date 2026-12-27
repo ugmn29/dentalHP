@@ -1652,12 +1652,14 @@ html[data-dark="1"] .year-body { background: var(--white); }
   }
 }
 
+/* Patient booking must not overlap recruiting controls on tablets either. */
+.recruit-page > .fixed.bottom-0.left-0.right-0 {
+  display: none !important;
+}
+
 @media (max-width: 560px) {
   .recruit-page {
     padding-bottom: 96px;
-  }
-  .recruit-page > .fixed.bottom-0.left-0.right-0 {
-    display: none !important;
   }
   .floating-line {
     left: 14px;

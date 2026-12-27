@@ -1,7 +1,7 @@
 export const jobPath = '/recruit/dental-hygienist';
 export const guidePath = '/recruit/guide';
 export const guideTitle = '歯科衛生士の求人ガイド';
-export const team = { src: '/images/recruit/team.jpg', alt: '待合室に集まった豊洲院のスタッフと院長' };
+export const team = { src: '/images/recruit/team-1440.webp', alt: '待合室に集まった豊洲院のスタッフと院長' };
 export const room = {
   src: '/images/pages/facilities/private-treatment-room.webp', alt: '豊洲院の個室診療室',
 };

@@ -28,8 +28,8 @@ export const publisher = {
   '@type': 'Dentist', '@id': clinic.url + '/#dentist', name: clinic.name, url: clinic.url,
 };
 
-export function RecruitFrame({ path, title, schema, children }: {
-  path: string; title: string; schema: Record<string, unknown>; children: ReactNode;
+export function RecruitFrame({ path, title, schema, children, pageStyle }: {
+  path: string; title: string; schema: Record<string, unknown>; children: ReactNode; pageStyle?: string;
 }) {
   const isJob = path === jobPath;
   const crumbs = [
@@ -49,30 +49,34 @@ export function RecruitFrame({ path, title, schema, children }: {
       { url: clinic.url + path, ...schema },
     ],
   };
+  const trail = (
+    <nav className={g.crumbs} aria-label="パンくず">
+      {crumbs.map(([name, href]) => href === path
+        ? <span key={href} aria-current="page">{name}</span>
+        : <Link key={href} href={href}>{name}</Link>)}
+    </nav>
+  );
   return (
     <div className="recruit-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(json).replace(/</g, '\\u003c') }} />
-      <div className={s.stage}>
-        <header className={s.nav}>
+      <div className={[s.stage, pageStyle].filter(Boolean).join(' ')}>
+        {!isJob && <header className={s.nav}>
           <Link href="/" className={s.word}>
             <Image src={icon} width={45} height={45} alt="" />
             <span>Fデンタルオフィス<small>豊洲プライムスクエア院</small></span>
           </Link>
           <nav aria-label="採用情報">
             <Link href="/recruit">採用トップ</Link>
-            {isJob ? <a href="#requirements">募集要項</a> : <Link href={jobPath}>歯科衛生士の募集</Link>}
+            <Link href={jobPath}>歯科衛生士の募集</Link>
             <Link href={guidePath}>求人ガイド</Link>
-            <a className={s.button} href={(isJob ? '' : jobPath) + '#entry'}>見学・応募 <ArrowRight aria-hidden /></a>
+            <a className={s.button} href={jobPath + '#entry'}>見学・応募 <ArrowRight aria-hidden /></a>
           </nav>
-        </header>
+        </header>}
         <main>
-          <nav className={g.crumbs} aria-label="パンくず">
-            {crumbs.map(([name, href]) => href === path
-              ? <span key={href} aria-current="page">{name}</span>
-              : <Link key={href} href={href}>{name}</Link>)}
-          </nav>
+          {!isJob && trail}
           {children}
         </main>
+        {isJob && trail}
       </div>
       <Footer closed={dh.closed} />
     </div>

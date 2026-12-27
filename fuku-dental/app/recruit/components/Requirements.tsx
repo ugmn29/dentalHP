@@ -20,8 +20,15 @@ function Conditions({ rows }: { rows: Row[] }) {
   );
 }
 
-export default function Requirements({ hygienistOnly = false }: { hygienistOnly?: boolean }) {
-  const [index, setIndex] = useState(0);
+type Props = {
+  hygienistOnly?: boolean;
+  selection?: { index: number; onSelect: (index: number) => void };
+};
+
+export default function Requirements({ hygienistOnly = false, selection }: Props) {
+  const [localIndex, setLocalIndex] = useState(0);
+  const index = selection?.index ?? localIndex;
+  const setIndex = selection?.onSelect ?? setLocalIndex;
   const plan = dhPlans[index];
   const location = clinic.name + '（変更の範囲：医院が指定する場所）';
   const pay: Row[] = [

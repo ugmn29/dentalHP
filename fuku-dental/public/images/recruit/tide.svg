@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="tint" x1="250" y1="290" x2="600" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#89c9e5" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#70ded1" stop-opacity=".34"/>
+      <stop offset=".65" stop-color="#f8ffff" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#b0dcf0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="light" x1="100" y1="0" x2="1480" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".8"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".29"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <path d="M-20 320C260 678 500 672 846 385S1410 48 1620 170V800H-20Z" fill="url(#tint)"/>
+  <path d="M-20 394C245 630 548 668 838 380S1376 112 1620 64V800H-20Z" fill="url(#wash)"/>
+  <g stroke="url(#light)" stroke-width="1.2">
+    <path d="M-20 390C266 696 552 604 827 377S1355 138 1620 62"/>
+    <path d="M-20 414C311 712 611 536 831 357S1390 203 1620 89" opacity=".6"/>
+    <path d="M-20 475C270 638 481 625 876 346S1480 280 1620 101" opacity=".55"/>
+    <path d="M-20 611C307 378 745 829 1158 476S1444 236 1620 171" opacity=".65"/>
+  </g>
+</svg>
