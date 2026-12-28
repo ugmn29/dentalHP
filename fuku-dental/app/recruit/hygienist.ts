@@ -12,15 +12,17 @@ export const dh = {
   overtimePay: 25000,
   overtimeHours: 10,
   plans: [
-    { daysOff: 2, base: 220000, merit: 55000, position: 10000, attendance: 10000 },
-    { daysOff: 3, base: 176000, merit: 58000, position: 8000, attendance: 8000 },
+    { daysOff: 2, base: 220000, merit: 55000, position: 10000, attendance: 10000, monthlyMax: 350000 },
+    { daysOff: 3, base: 176000, merit: 58000, position: 8000, attendance: 8000, monthlyMax: null },
   ],
 } as const;
 
 export const yen = (amount: number) => amount.toLocaleString('ja-JP') + '円';
 export const dhPlans = dh.plans.map((p) => {
   const monthly = p.base + p.merit + p.position + p.attendance + dh.overtimePay;
-  return { ...p, monthly, summary: `週休${p.daysOff}日で月給${monthly / 10000}万円〜` };
+  const amount = p.monthlyMax ? `${monthly / 10000}〜${p.monthlyMax / 10000}` : String(monthly / 10000);
+  const unit = p.monthlyMax ? '万円' : '万円〜';
+  return { ...p, monthly, amount, unit, summary: `週休${p.daysOff}日で月給${amount}${unit}` };
 });
 export const actualOvertime = `月の総残業時間は${dh.overtimeHoursActual}時間程度です。`;
 export const dhTitle = `【歯科衛生士${dh.openings}名募集】祝日休み`;
