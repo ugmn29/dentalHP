@@ -48,7 +48,7 @@ export default function Hero() {
           <div key={plan.daysOff} className={s.fact}>
             <span>週休{plan.daysOff}日・月給</span>
             <strong>
-              <b>{plan.monthly / 10000}</b>万円〜
+              <b>{plan.amount}</b>{plan.unit}
             </strong>
           </div>
         ))}

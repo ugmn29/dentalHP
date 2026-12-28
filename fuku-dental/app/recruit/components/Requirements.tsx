@@ -118,9 +118,9 @@ export default function Requirements() {
         </div>
         <div aria-live="polite" aria-atomic="true">
           <div className={s.pay}>
-            月給 <b>{plan.monthly / 10000}</b>万円〜 ＋ 歩合給
+            月給 <b>{plan.amount}</b>{plan.unit} ＋ 歩合給
           </div>
-          <dl className={s.breakdown}>
+          <dl className={s.breakdown} aria-label="月給下限の内訳">
             {pay.map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
@@ -130,7 +130,8 @@ export default function Requirements() {
           </dl>
         </div>
         <p className={s.fine}>
-          通常勤務の場合、上記の月給を最低保証します。固定残業代は残業の有無にかかわらず支給します。月
+          上記は月給{yen(plan.monthly)}の内訳です。通常勤務の場合、この金額を最低保証します。
+          月給は経験・能力を考慮して決定します。固定残業代は残業の有無にかかわらず支給します。月
           {dh.overtimeHours}
           時間の超過分、法定計算による不足額、法定休日労働・深夜労働の割増賃金は別途支給します。
         </p>
