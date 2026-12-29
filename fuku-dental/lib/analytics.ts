@@ -86,12 +86,12 @@ function sendRecruitEvent(event: 'recruit_line_click' | 'dh_application_complete
   try {
     const w = getAnalyticsWindow();
     if (!w?.gtag || !w.fDentalPageInfo || w.location.origin !== 'https://fshika.com' ||
-        w.location.pathname !== '/recruit') return;
+        !['/recruit', '/recruit/dental-hygienist'].includes(w.location.pathname)) return;
     const prefs = JSON.parse(w.localStorage.getItem('fshika-cookie-consent') || 'null');
     if (prefs?.analytics === false || w.sessionStorage.getItem('fshika.ga4.v1') === 'no' ||
         (w.navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl) return;
     const page = w.fDentalPageInfo(w.location.href);
-    if (!page || page.page_path !== '/recruit') return;
+    if (!page || page.page_path !== w.location.pathname) return;
     w.gtag('event', event, { ...page, send_to: GA_MEASUREMENT_ID });
   } catch {
     // Analytics failures must not interrupt the native link.

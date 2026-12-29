@@ -1,3 +1,5 @@
+'use client';
+
 import { useRef, useState } from 'react';
 import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { trackRecruitLineClick, trackRecruitReceipt } from '@/lib/analytics';
@@ -9,7 +11,7 @@ import f from './Entry.module.css';
 const roles = { dh: '歯科衛生士', assistant: '歯科助手・受付' };
 const blank = { name: '', email: '', message: '', website: '' };
 
-export default function Entry() {
+export default function Entry({ hygienistOnly = false }: { hygienistOnly?: boolean }) {
   const [intent, setIntent] = useState<'visit' | 'apply'>('visit');
   const [job, setJob] = useState<keyof typeof roles>('dh');
   const [data, setData] = useState(blank);
@@ -125,11 +127,13 @@ export default function Entry() {
                 </div>
                 <p aria-live="polite">{visit ? '見学のみのお申し込みで、選考は始まりません。' : '応募受付後に、選考の流れをご案内します。'}</p>
               </fieldset>
-              <label className={f.field}>希望職種
-                <select value={job} onChange={e => setJob(e.target.value === 'dh' ? 'dh' : 'assistant')}>
-                  <option value="dh">{roles.dh}</option><option value="assistant">{roles.assistant}</option>
-                </select>
-              </label>
+              {hygienistOnly ? <p>希望職種　<strong>{roles.dh}</strong></p> : (
+                <label className={f.field}>希望職種
+                  <select value={job} onChange={e => setJob(e.target.value === 'dh' ? 'dh' : 'assistant')}>
+                    <option value="dh">{roles.dh}</option><option value="assistant">{roles.assistant}</option>
+                  </select>
+                </label>
+              )}
               <label className={f.field}>お名前
                 <input required autoComplete="name" maxLength={80} placeholder="山田 花子"
                   value={data.name} onChange={e => setData({ ...data, name: e.target.value })} />

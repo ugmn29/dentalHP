@@ -1,3 +1,4 @@
+import { guides, guideHref, guidePath, jobPath } from './recruit/guide/catalog';
 import { clinic } from '@/data/clinic';
 import { MetadataRoute } from 'next';
 import { getArticles } from '@/lib/microcms';
@@ -146,6 +147,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // 採用情報
     { url: '/recruit', priority: 0.8, changeFrequency: 'monthly' as const },
+    { url: jobPath, priority: 0.8, changeFrequency: 'monthly' as const },
+    { url: guidePath, priority: 0.7, changeFrequency: 'monthly' as const },
+    ...guides.map(({ slug }) => ({ url: guideHref(slug), priority: 0.6, changeFrequency: 'monthly' as const })),
     { url: '/recruit/privacy', priority: 0.5, changeFrequency: 'yearly' as const },
 
     // 追加ページ（孤立解消）

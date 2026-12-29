@@ -85,3 +85,22 @@ test('only a confirmed hygienist application counts towards the DH goal', () => 
   trackRecruitReceipt(receipt,'test');
   assert.equal(events.length,3);
 });
+
+test('the hygienist form measures only confirmed applications separately from visits and LINE', () => {
+  const path = '/recruit/dental-hygienist';
+  const {events} = setup(path, '?name=private&email=private#entry');
+  const receipt = {accepted:true, id:'test', job:'dh', intent:'apply'};
+  trackRecruitLineClick();
+  trackRecruitReceipt({...receipt, accepted:false}, 'test');
+  trackRecruitReceipt(receipt, 'different');
+  trackRecruitReceipt({...receipt, intent:'visit'}, 'test');
+  trackRecruitReceipt(receipt, 'test');
+  assert.deepEqual(events.map(e => e[1]), ['recruit_line_click', 'recruit_visit_complete', 'dh_application_complete']);
+  assert.ok(events.every(e => e[2].page_location === 'https://fshika.com' + path));
+  for (const other of [setup(path, '', 'https://preview.invalid'), setup('/recruit/guide')]) {
+    globalThis.window = other.w;
+    trackRecruitReceipt(receipt, 'test');
+    trackRecruitLineClick();
+    assert.equal(other.events.length, 0);
+  }
+});
